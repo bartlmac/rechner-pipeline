@@ -105,6 +105,8 @@ SCHICHT_ERLAUBT: Dict[str, Set[str]] = {
     # Vertrag mit Kern und Bestandsfuehrung; ausserhalb von kern/, weil
     # der abgenommene Kernstand das Paket kern bindet (A-K2).
     "plv": {"plv", "kern", "bestand", "models", "zielsystem"},
+    # ADR-033: eigenes System der PLV, nur interne Importe.
+    "cashflow": {"cashflow"},
     "fall": set(),
     "__init__": set(),                               # Paketwurzel
 }
@@ -124,7 +126,7 @@ EBENE_JE_SCHICHT: Dict[str, str] = {
     "qa": "tool", "quellen": "tool", "fall": "tool", "zielsystem": "tool",
     "__init__": "tool",
     "kern": "vorzeige", "bestand": "vorzeige", "betrieb": "vorzeige",
-    "plv": "vorzeige",
+    "plv": "vorzeige", "cashflow": "vorzeige",
 }
 
 #: Module der Ebene 4 innerhalb von src: Sie erzeugen synthetische

@@ -38,6 +38,7 @@ ist ihre Lesefassung und muss mit ihr uebereinstimmen.
 | `betrieb/` | Tagesbetrieb der Vorzeige (Neugeschaeft, Tageslauf, Tagesjournal); Betraege aus dem Kern, Wache ueber die P-B1-Engine | eigene Ereignis-Engine; Import aus `gates/` |
 | `models/` | paketuebergreifende Datenvertraege | Verhaltenslogik |
 | `qa/` | deterministische Vergleichs-Engines (Golden Master, aktuarieller Test, Migrationssuite, Abzugsabgleich) | LLM-Pfade |
+| `cashflow/` | eigenes Cashflow-System der PLV; Bestand und Produktdokumentation als Daten (ADR-033) | Importe aus anderen Schichten; Nutzung des Bestandskerns |
 | `fall.py` | Fall-Arbeitsbereich (Eingang unantastbar, ADR-002) | Aufraeumlogik fuer `eingang/` oder `entscheide/` |
 | `zielsystem/` | der Zielvertrag (ADR-030): Protokolle je Faehigkeit, Version, Konformitaet; `anbieter.py` ist die EINE Stelle, die die Implementierung kennt | Import aus der Vorzeige ausserhalb `anbieter.py`; Fachlogik |
 | `plv/` | die PLV als Zielsystem: erfuellt den Vertrag mit Kern und Bestandsfuehrung (Ebene 3, Objekt PLV) | Aenderungen an `kern/` (A-K2); Import aus `gates/` |

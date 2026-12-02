@@ -2,7 +2,9 @@
 
 Kein Rechenwerk: Die Funktion summiert eine Beitragsspalte je Jahr, ohne
 Zins und ohne Sterblichkeit. Sie liest ihre Eingabe nur und importiert
-nichts aus dem Paket des Systems (tests/test_landeplatz_cashflow.py).
+nichts aus anderen Schichten (tests/test_landeplatz_cashflow.py).
+
+Knoten: system/cashflow
 """
 
 from pathlib import Path
