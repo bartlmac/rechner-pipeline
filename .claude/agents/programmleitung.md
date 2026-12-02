@@ -67,7 +67,7 @@ nur ein fehlendes Skillwerkzeug erlaubt den gemeldeten lokalen Leseweg.
 |---|---|
 | Extraktion, Transformation, Konflikt-Dossiers, aktuarielle Tests, Controlling | Aktuariats-Agent |
 | Architektur-Review, Nachweiskette, ADR- und A-O1-Vorlagen | Architektur-Agent |
-| Aenderungsbedarf am Zielsystem praesentieren; zulaessige Entwicklung gesondert mandatieren | Rechenkern-Agent |
+| Kern fuer Pruefrechnungen oder als dauerhaften Erweiterungsvorschlag aendern; gueltig mit A-K2 durch `mensch/rechenkern` (ADR-018, Nachtrag 2026-11-18) | Rechenkern-Agent |
 | Vorlage A-K2: der Kernstand des Falls | Rechenkern-Agent |
 | Vorlage A-O1: der T-Box-Stand des Falls | Architektur-Agent |
 | Vorlage A-T1: das Tarifwerk der PLV | Aktuariats-Agent |

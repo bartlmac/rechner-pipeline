@@ -5,8 +5,10 @@ Option B für die Stufen 0 bis 2; die Stufen 3 bis 5 waren zunächst nicht
 beauftragt). Das lesende Stück der Stufe 3 wurde für A-058 vorgezogen.
 Ort der Implementierung entschieden am 02.11.2026 (eigenes Paket `plv/`).
 Stufe 0 und Stufe 1 umgesetzt am 02.11.2026, Stufe 2 in drei Commits ab
-dem 02.11.2026 (2a: die Prüfstrecke). Entwurf vom 22.10.2026 aus Auftrag
-A-020, Befund A29-01 der externen Prüfrunde vom 14.10.2026.
+dem 02.11.2026 (2a: die Prüfstrecke). Die Stufen 3 und 4 wurden am
+07.11.2026 beauftragt (A-078), am 08.11.2026 umgesetzt und mit #61 und #63
+gemergt. Entwurf vom 22.10.2026 aus Auftrag A-020, Befund A29-01 der
+externen Prüfrunde vom 14.10.2026.
 
 ## Kontext
 
@@ -170,9 +172,9 @@ Reihenfolge der Stufen, nach Nutzen und Größe:
 | 0 | Gerüst: Paket `zielsystem/` mit Version 0.1.0, Katalog der Fähigkeiten, Wurzelprotokoll, Konformität, Anbieter; Paket `plv/` mit der PLV, die noch keine Fähigkeit anbietet; Regel und Zähltest in der Schichtenkarte; Skill, ADR-017, ADR-028, README | umgesetzt 02.11.2026 |
 | 1 | Rechnungsgrundlagen (11 Namen): Der Vertrag liefert den wirksamen Parametersatz einer Generation bzw. einer Police vollständig, einschließlich der Defaults. Führungsprobe, Prüfstrecke und `models/bestand.py` lesen ihn von dort. Das schließt die Klasse von T28-04, nicht nur den einen Befund. | umgesetzt 02.11.2026 (unten) |
 | 2 | Bewertung (23 Namen): Werte, Verlauf und Vorgänge je Vertrag für `qa/aktuarieller_test`, `qa/migrationssuite` und `qa/abzugsabgleich`. Hier gehört die Komponentenzahl eines gelieferten Werts hin (T28-01). Spiegelt der Vertrag die Kern-Schnittstellen 1:1, ist er die Fassade aus Option C; er muss schmaler sein und dieselben Werte liefern. | 2a (Vertrag, PLV, Prüfstrecke), 2b (die Gates) und 2c (Schichtbeleg an den Bestand binden) umgesetzt 02.11.2026 |
-| 3 | Bestandsdaten (10 Namen) | Die lesende Verankerungsrolle für A-058 vorgezogen; übrige Namen nicht beauftragt |
-| 4 | Bestandsprüfung (6 Namen) | nicht beauftragt |
-| 5 | Zugang (16 Namen), zuletzt. Er ist am stärksten PLV-eigen. Vorher ist zu klären, welcher Teil der Ableitung Prüfstrecke (Tool) und welcher Führung (PLV) ist. | nicht beauftragt |
+| 3 | Bestandsdaten (10 Namen) | Die lesende Verankerungsrolle für A-058 vorgezogen; der Rest umgesetzt 08.11.2026 (#61, unten) |
+| 4 | Bestandsprüfung (6 Namen) | umgesetzt 08.11.2026 (#63, unten) |
+| 5 | Zugang (16 Namen), zuletzt. Er ist am stärksten PLV-eigen. Vorher ist zu klären, welcher Teil der Ableitung Prüfstrecke (Tool) und welcher Führung (PLV) ist. | beschlossen am 10.11.2026, Umsetzung bis Ende Dezember 2026; setzt das Fachkonzept der Bestandsführung voraus |
 
 Je Fähigkeit trägt die Stufe ihr Protokoll in `PROTOKOLL_JE_FAEHIGKEIT`
 ein. Bis dahin darf kein Zielsystem die Fähigkeit anbieten, weil der
@@ -347,7 +349,65 @@ Bestand ohne beide Dateien ist daher auch ein ordentlicher Zustand. Ein
 späterer Anker könnte der Übernahmebeleg aus `bestand_uebernehmen` sein,
 dem Produzenten der `verankerung.parquet`. Dieser Auftrag schließt die
 Grenze nicht. Die übrigen Bestandsdaten-Namen der Stufe 3 und die Stufen
-4 und 5 bleiben unbeauftragt. Die Altlast-Ratsche bleibt bei 14 Kanten.
+4 und 5 waren zu diesem Zeitpunkt unbeauftragt. Die Altlast-Ratsche blieb
+damals bei 14 Kanten.
+
+### Stufe 3: Bestandsdaten und Führungsgrundlagen (A-078)
+
+Der Zielvertrag 0.5.0 bindet Tabellen und Laufmanifeste über
+`bestandsdaten`. Das Tool übergibt bereits gebundene Tabellenbytes an den
+Parser und erhält nach Spalten- und Typprüfung die Tabelle. Schreibende
+Gates übergeben Tabelle, Zielpfad und gegebenenfalls den Exklusivmodus;
+die PLV verwendet den bestehenden atomaren Schreibweg. Für ein
+Laufmanifest liefert die PLV den Inhalt und SHA-256 aus genau denselben,
+einmal gelesenen Bytes. Die Eingangsrollen und beide Erzeuger bleiben
+ausdrücklich benannt. Der bisherige Fall ohne Manifest und ohne
+Verankerungsdatei bleibt gültig.
+
+Die Führungsprobe übergibt den eingangsgebundenen Config-Text an
+`bestandsdaten`. Sie erhält eine validierte, neutrale `Fuehrungsansicht`:
+Generationennamen, Tarifwerk und die für die Buchungsbindung benötigten
+Erfahrungsannahmen dritter Ordnung sind strukturierte Werte. Die
+ursprüngliche PLV-Config wird nicht als `object` durchgereicht. Der
+gebundene Text bleibt in der Ansicht, damit `rechnungsgrundlagen` die
+wirksame Tarifzelle je Police mit ihren Merkmalsausprägungen nach den
+bisherigen PLV-Regeln auflöst. Fehlt die Merkmalszelle, wird weiter
+verweigert. Die Erfahrungsannahmen sind keine Rechnungsgrundlagen erster
+Ordnung; die Aufteilung der Zuständigkeit folgt Weg C des Entscheids
+zu A-078.
+
+Damit entfallen neun direkte Gate-Kanten nach `bestand/`: sieben für
+Tabellen und Manifeste, zwei für Config und Tarifzellenauflösung. Die
+Altlast-Ratsche steht nach Stufe 3 bei fünf Kanten plus der Anbieter-Kante.
+Nach Stufe 3 blieb die Bestandsprüfung in `bestand_validate` für Stufe 4
+offen, die Anfangszustandsregel in `migrationszugang` für Stufe 5; ebenso ist ein Anschluss
+eines zweiten Zielsystems erst Gegenstand von Stufe 5. Die Grenze des
+vorgezogenen Verankerungsstücks bleibt bestehen: Ein Bestand ohne
+Laufmanifest und ohne Verankerungsdatei gilt als nicht verankert. Stufe 3
+ändert weder den Kern noch Tarifwerk, Referenzwerte, Gate-Versionen oder
+die signierte Fall-3-Erwartung.
+
+### Stufe 4: Bestandsprüfung als Vertragsfähigkeit (A-078)
+
+Der Zielvertrag 0.6.0 bietet `bestandspruefung` mit der Rollenbeschreibung
+der einen P-B1-Engine an. Die PLV leitet Eingangsprüfung, Prüfung der
+Fortschreibung, Manifestnachrechnung und Bestandszeilenzahl an die
+bestehende Bestandsführung weiter. Die Eingangsantwort trägt dieselben
+geprüften Tabellen und SHA-256-Werte, die der Beleg verwendet; das Gate
+liest zwischen Prüfung und Belegbau keine Eingabe erneut. Die Rollenliste
+und die Dateinamen stammen aus der Engine, nicht aus einer Abschrift im
+Tool. Andere Zielsysteme müssen die Protokollantworten und die
+Konformitätsproben erfüllen.
+
+`bestand_validate` und `abnahmebericht` beziehen diese Antworten über den
+Anbieter. Ihre zwei direkten Kanten zu `bestand/vorbedingungen.py` entfallen;
+die Altlast-Ratsche sinkt von fünf auf drei Kanten plus Anbieter-Kante.
+Die beiden Gates behalten ihre Versionen 4.0.0 und 14.0.0 sowie ihre
+Beleg- und Verweigerungsregeln. Der Tagesbetrieb und die übrigen direkten
+Aufrufer der P-B1-Engine bleiben in der Bestandsführung. Die drei
+verbleibenden Altlastkanten nach `bestand/migrationszugang.py` gehören zu
+Stufe 5, dem Zugang. Stufe 4 ändert weder Kern noch signierte
+Tarifwerke, Referenzwerte oder die Fall-3-Erwartung.
 
 ## Nachweis je Stufe
 

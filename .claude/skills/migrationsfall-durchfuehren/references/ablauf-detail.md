@@ -89,7 +89,9 @@ Normativ: [Stufe 3 in Spezifikation und Parametrierung](spezifikation-und-parame
 <a id="stand"></a>
 ## Stand des Falls — A-K2, A-O1, A-T1
 
-Verweis oder Abnahme im Fall; kein Agentenschreiben an T-Box/Kern.
+Verweis oder Abnahme im Fall; kein Agentenschreiben an der T-Box.
+Am Kern aendert nur der Rechenkern-Agent gemaess ADR-018, Nachtrag
+2026-11-18; gueltig wird eine dauerhafte Aenderung mit A-K2.
 Normativ: [Stand in Spezifikation und Parametrierung](spezifikation-und-parametrierung.md#stand).
 
 <a id="bestandsabnahmen"></a>

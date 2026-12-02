@@ -79,17 +79,13 @@ SCHICHT_ERLAUBT: Dict[str, Set[str]] = {
     # zielsystem bei ontologie, models, spez, quellen, qa seit 2026-11-02
     # (ADR-030, Stufe 1): Produkte, Parametersatz, Modellpunkt und Tafeln
     # kommen ueber den Zielvertrag statt aus kern.
-    "ontologie": {"ontologie", "kern", "models", "zielsystem"},
-    #                                                  kern: nur lesende
-    #                                                  Registry-Introspektion
-    "models": {"models", "kern", "gates", "zielsystem"},
+    "ontologie": {"ontologie", "models", "zielsystem"},
+    "models": {"models", "gates", "zielsystem"},
     #                                                  gates: Altlast
     #                                                  schemas<->Gate-Contract
-    "spez": {"spez", "ontologie", "kern", "zielsystem"},
-    #                                                  kern: lesende
-    #                                                  Introspektion (D2)
-    "quellen": {"quellen", "models", "ontologie", "kern", "spez", "zielsystem"},
-    "qa": {"qa", "models", "quellen", "kern", "zielsystem"},
+    "spez": {"spez", "ontologie", "zielsystem"},
+    "quellen": {"quellen", "models", "ontologie", "spez", "zielsystem"},
+    "qa": {"qa", "models", "quellen", "zielsystem"},
     "bestand": {"bestand", "kern", "models", "qa"},
     # betrieb seit 2026-09-05: der Tagesbetrieb der Vorzeige
     # (docs/simulation/tagesbetrieb.md, Abschnitt 9) — Neugeschaeft je
@@ -97,7 +93,7 @@ SCHICHT_ERLAUBT: Dict[str, Set[str]] = {
     # deren CLIs; die Wache P-B1 laeuft ueber die Engine
     # bestand.vorbedingungen, nicht ueber gates (keine Kante betrieb -> gates).
     "betrieb": {"betrieb", "bestand", "kern", "models", "qa"},
-    "gates": {"gates", "ontologie", "quellen", "kern", "models", "qa",
+    "gates": {"gates", "ontologie", "quellen", "models", "qa",
               "spez", "bestand", "fall", "zielsystem"},  # Pruef-CLIs lesen alles;
     #                                                  fall: Gates operieren
     #                                                  auf Faellen (ADR-002)
@@ -191,12 +187,11 @@ ZIELSYSTEM_ANBIETER = "rechner_pipeline/zielsystem/anbieter.py"
 #: kennen. Die 36 Kanten vom Stand 9986830 bleiben als Altlast in dieser
 #: Menge und schrumpfen je Stufe; ``ALTLAST_KANTEN`` zaehlt sie, und ein
 #: Test haelt die Zahl fest (Stufe 0: 36, Stufe 1: 31, Stufe 2a: 24,
-#: Stufe 2b: 14; der Rest sind die Kanten nach bestand/, Stufen 3 bis 5).
+#: Stufe 2b: 14, Stufe 3b: 11, Stufe 3c: 9, Stufe 3d: 7,
+#: Stufe 3e/4a: 5, Stufe 4b: 3; der Rest nach bestand/).
 TOOL_NACH_VORZEIGE_ERLAUBT: Set[tuple] = {
     # ADR-030, Stufe 0: die Kante des Vertrags auf die PLV.
     (ZIELSYSTEM_ANBIETER, "rechner_pipeline/plv/zielsystem.py"),
-    ("rechner_pipeline/gates/abnahmebericht.py", "rechner_pipeline/bestand/vorbedingungen.py"),
-    ("rechner_pipeline/gates/aktuartest_lauf.py", "rechner_pipeline/bestand/parquet_io.py"),
     # Freischaltung (dev-docs/freischaltung-uebernommener-bestand.md,
     # Schritt 3; ADR-017 Nachtrag 2026-09-07): Die Uebernahme ruft
     # DIESELBE Anfangszustands-Ableitung wie Pruefstrecke und Verankerung
@@ -204,7 +199,6 @@ TOOL_NACH_VORZEIGE_ERLAUBT: Set[tuple] = {
     # (kern.beitragsreduktion) — zwei Kanten, die migrationssuite_lauf und
     # verankerung_belegen laengst haben; ein Ort fuer den Anfangszustand.
     ("rechner_pipeline/gates/bestand_uebernehmen.py", "rechner_pipeline/bestand/migrationszugang.py"),
-    ("rechner_pipeline/gates/bestand_uebernehmen.py", "rechner_pipeline/bestand/parquet_io.py"),
     # Zuschlag der Korrekturschicht bei Beitragsfreistellung (ADR-017
     # Nachtrag 2026-09-20, Entscheid des Maintainers): Die Uebernahme
     # bucht die PEX-Umbuchung uebernommener Vertraege mit demselben
@@ -213,27 +207,19 @@ TOOL_NACH_VORZEIGE_ERLAUBT: Set[tuple] = {
     # aktuartest_lauf, fuehrungsprobe und qa.aktuarieller_test schon
     # haben. Ohne diese Kante haette die Uebernahme die Regel
     # abgeschrieben; genau das Abtippen war Befund T25-06.
-    ("rechner_pipeline/gates/bestand_validate.py", "rechner_pipeline/bestand/manifest.py"),
     # Freischaltung, Schritt 6 (ADR-017 Nachtrag 2026-09-07): Die
     # Fuehrungsprobe stellt den gefuehrten Bestand gegen die Pruefstrecke
     # und liest dazu, was die Fuehrung liest (Config, Tabellen,
     # Rechnungsgrundlagen je Police) und rechnet, was die Pruefstrecke
     # rechnet (Kern, Verfahren, Schicht) — dieselbe Schnittstelle wie
     # migrationssuite_lauf und bestand_validate zusammen.
-    ("rechner_pipeline/gates/fuehrungsprobe.py", "rechner_pipeline/bestand/auswertung.py"),
-    ("rechner_pipeline/gates/fuehrungsprobe.py", "rechner_pipeline/bestand/config.py"),
-    ("rechner_pipeline/gates/fuehrungsprobe.py", "rechner_pipeline/bestand/parquet_io.py"),
-    ("rechner_pipeline/gates/bestand_validate.py", "rechner_pipeline/bestand/vorbedingungen.py"),
     ("rechner_pipeline/gates/migrationssuite_lauf.py", "rechner_pipeline/bestand/migrationszugang.py"),
-    ("rechner_pipeline/gates/migrationssuite_lauf.py", "rechner_pipeline/bestand/parquet_io.py"),
     # Laufmanifest des Migrationszugangs (ADR-017 Nachtrag 2026-09-20,
     # Entscheid des Maintainers): Ein Migrationslauf hat zwei
     # Produzenten; der zweite kennt Schicht UND Config und schreibt
     # deshalb das Manifest fuer beide. Dieselbe Tuer, die
     # bestand_validate schon hat.
-    ("rechner_pipeline/gates/verankerung_belegen.py", "rechner_pipeline/bestand/manifest.py"),
     ("rechner_pipeline/gates/verankerung_belegen.py", "rechner_pipeline/bestand/migrationszugang.py"),
-    ("rechner_pipeline/gates/verankerung_belegen.py", "rechner_pipeline/bestand/parquet_io.py"),
     # ADR-030, Stufe 1 (2026-11-02): fuenf Kanten der Rechnungsgrundlagen
     # abgeloest — models/bestand -> kern/model_point (Defaults),
     # ontologie/code_index -> kern/produkte (PRODUKTE), qa/abzugsabgleich
@@ -242,8 +228,18 @@ TOOL_NACH_VORZEIGE_ERLAUBT: Set[tuple] = {
     # (verfuegbare_tafeln). Die Module lesen jetzt ueber zielsystem/anbieter.
     # ADR-030, Stufe 2b (2026-11-02): zehn Kanten der Gates abgeloest —
     # aktuartest_lauf, bestand_uebernehmen, fuehrungsprobe, generation_golden,
-    # migrationssuite_lauf, verankerung_belegen nach kern/*. Es bleiben die
-    # 14 Kanten nach bestand/ (Stufen 3 bis 5).
+    # migrationssuite_lauf, verankerung_belegen nach kern/*. Vor Stufe 3
+    # waren es noch 14 Kanten nach bestand/ (Stufen 3 bis 5).
+    # ADR-030, Stufe 3b (2026-11-08): drei lesende Gate-Kanten nach
+    # bestand/parquet_io abgeloest; die Gates lesen gebundene Bytes ueber
+    # die Faehigkeit bestandsdaten.
+    # ADR-030, Stufe 3c (2026-11-08): zwei schreibende Gate-Kanten nach
+    # bestand/parquet_io abgeloest; auch das Lesen in verankerung_belegen
+    # folgt nun dem Bestandsdaten-Vertrag.
+    # ADR-030, Stufe 3d (2026-11-08): Manifestlesen und -erzeugung
+    # ueber bestandsdaten, statt direkter Gate-Imports aus bestand/manifest.
+    # ADR-030, Stufe 3e (2026-11-08): Config und Tarifzellen der
+    # Fuehrungsprobe ueber bestandsdaten und rechnungsgrundlagen.
     # ADR-030, Stufe 2a (2026-11-02): sieben Kanten der Bewertung abgeloest —
     # qa/abzugsabgleich -> kern/__init__ (berechne), qa/aktuarieller_test
     # -> kern/__init__, kern/beitragsreduktion, kern/korrekturschicht,
@@ -257,6 +253,133 @@ TOOL_NACH_VORZEIGE_ERLAUBT: Set[tuple] = {
 #: schrumpft je Stufe und waechst nie.
 ALTLAST_KANTEN: Set[tuple] = {
     k for k in TOOL_NACH_VORZEIGE_ERLAUBT if k[0] != ZIELSYSTEM_ANBIETER
+}
+#: Gemessene Modulpaare auf a225581. Die Menge ist bewusst literal: der
+#: Ist-Graph darf seine eigene Erlaubnis nicht aus sich selbst ableiten.
+GRENZKANTEN_ERLAUBT: Dict[str, Set[tuple]] = {
+    "simulation_nach_fuehrung": {
+        ("rechner_pipeline/bestand/cli_fortschreibung.py", "rechner_pipeline/bestand/config.py"),
+        ("rechner_pipeline/bestand/cli_fortschreibung.py", "rechner_pipeline/bestand/ereignisse.py"),
+        ("rechner_pipeline/bestand/cli_fortschreibung.py", "rechner_pipeline/bestand/fuehrung.py"),
+        ("rechner_pipeline/bestand/cli_fortschreibung.py", "rechner_pipeline/bestand/manifest.py"),
+        ("rechner_pipeline/bestand/cli_fortschreibung.py", "rechner_pipeline/bestand/parquet_io.py"),
+        ("rechner_pipeline/bestand/cli_fortschreibung.py", "rechner_pipeline/bestand/vorbedingungen.py"),
+        ("rechner_pipeline/bestand/generator.py", "rechner_pipeline/bestand/config.py"),
+        ("rechner_pipeline/bestand/stochastik.py", "rechner_pipeline/bestand/config.py"),
+        ("rechner_pipeline/bestand/ziehung.py", "rechner_pipeline/bestand/auswertung.py"),
+        ("rechner_pipeline/bestand/ziehung.py", "rechner_pipeline/bestand/config.py"),
+        ("rechner_pipeline/bestand/ziehung.py", "rechner_pipeline/bestand/ereignisliste.py"),
+        ("rechner_pipeline/betrieb/neugeschaeft.py", "rechner_pipeline/bestand/config.py"),
+        ("rechner_pipeline/betrieb/neugeschaeft.py", "rechner_pipeline/betrieb/nummernkreis.py"),
+        ("rechner_pipeline/betrieb/ziehung.py", "rechner_pipeline/bestand/config.py"),
+        ("rechner_pipeline/betrieb/ziehung.py", "rechner_pipeline/bestand/ereignisliste.py"),
+        ("rechner_pipeline/betrieb/ziehung.py", "rechner_pipeline/betrieb/tagesjournal.py"),
+    },
+    "fuehrung_nach_kern": {
+        ("rechner_pipeline/bestand/abschluss.py", "rechner_pipeline/kern/__init__.py"),
+        ("rechner_pipeline/bestand/auswertung.py", "rechner_pipeline/kern/__init__.py"),
+        ("rechner_pipeline/bestand/auswertung.py", "rechner_pipeline/kern/beitragsreduktion.py"),
+        ("rechner_pipeline/bestand/auswertung.py", "rechner_pipeline/kern/korrekturschicht.py"),
+        ("rechner_pipeline/bestand/auswertung.py", "rechner_pipeline/kern/produkte/bu.py"),
+        ("rechner_pipeline/bestand/auswertung.py", "rechner_pipeline/kern/rechenkern.py"),
+        ("rechner_pipeline/bestand/auswertung.py", "rechner_pipeline/kern/vorgangsfolge.py"),
+        ("rechner_pipeline/bestand/cli_abschluss.py", "rechner_pipeline/kern/__init__.py"),
+        ("rechner_pipeline/bestand/config.py", "rechner_pipeline/kern/__init__.py"),
+        ("rechner_pipeline/bestand/config.py", "rechner_pipeline/kern/beitragsreduktion.py"),
+        ("rechner_pipeline/bestand/config.py", "rechner_pipeline/kern/konventionen.py"),
+        ("rechner_pipeline/bestand/config.py", "rechner_pipeline/kern/model_point.py"),
+        ("rechner_pipeline/bestand/config.py", "rechner_pipeline/kern/tafeln.py"),
+        ("rechner_pipeline/bestand/config.py", "rechner_pipeline/kern/vorgangsfolge.py"),
+        ("rechner_pipeline/bestand/ereignisse.py", "rechner_pipeline/kern/__init__.py"),
+        ("rechner_pipeline/bestand/ereignisse.py", "rechner_pipeline/kern/beitragsreduktion.py"),
+        ("rechner_pipeline/bestand/ereignisse.py", "rechner_pipeline/kern/korrekturschicht.py"),
+        ("rechner_pipeline/bestand/ereignisse.py", "rechner_pipeline/kern/produkte/bu.py"),
+        ("rechner_pipeline/bestand/ereignisse.py", "rechner_pipeline/kern/vorgangsfolge.py"),
+        ("rechner_pipeline/bestand/kennzahlen.py", "rechner_pipeline/kern/vorgangsfolge.py"),
+        ("rechner_pipeline/bestand/kernlauf.py", "rechner_pipeline/kern/__init__.py"),
+        ("rechner_pipeline/bestand/kernlauf.py", "rechner_pipeline/kern/rechenkern.py"),
+        ("rechner_pipeline/bestand/ledger_bindung.py", "rechner_pipeline/kern/__init__.py"),
+        ("rechner_pipeline/bestand/ledger_bindung.py", "rechner_pipeline/kern/korrekturschicht.py"),
+        ("rechner_pipeline/bestand/ledger_bindung.py", "rechner_pipeline/kern/vorgangsfolge.py"),
+        ("rechner_pipeline/bestand/manifest.py", "rechner_pipeline/kern/__init__.py"),
+        ("rechner_pipeline/bestand/migrationszugang.py", "rechner_pipeline/kern/__init__.py"),
+        ("rechner_pipeline/bestand/migrationszugang.py", "rechner_pipeline/kern/beitragsreduktion.py"),
+        ("rechner_pipeline/bestand/migrationszugang.py", "rechner_pipeline/kern/korrekturschicht.py"),
+        ("rechner_pipeline/bestand/migrationszugang.py", "rechner_pipeline/kern/rechenkern.py"),
+        ("rechner_pipeline/bestand/migrationszugang.py", "rechner_pipeline/kern/vorgangsfolge.py"),
+        ("rechner_pipeline/bestand/schichten.py", "rechner_pipeline/kern/korrekturschicht.py"),
+        ("rechner_pipeline/bestand/vorbedingungen.py", "rechner_pipeline/kern/beitragsreduktion.py"),
+        ("rechner_pipeline/bestand/vorbedingungen.py", "rechner_pipeline/kern/vorgangsfolge.py"),
+        ("rechner_pipeline/betrieb/tageslauf.py", "rechner_pipeline/kern/__init__.py"),
+        ("rechner_pipeline/betrieb/zugangsprobe.py", "rechner_pipeline/kern/__init__.py"),
+    },
+    "simulation_nach_kern": {
+        ("rechner_pipeline/bestand/ziehung.py", "rechner_pipeline/kern/beitragsreduktion.py"),
+        ("rechner_pipeline/bestand/ziehung.py", "rechner_pipeline/kern/produkte/bu.py"),
+        ("rechner_pipeline/bestand/ziehung.py", "rechner_pipeline/kern/tafeln.py"),
+    },
+    "objekte_nach_tool": {
+        ("rechner_pipeline/bestand/abschluss.py", "rechner_pipeline/models/bestand.py"),
+        ("rechner_pipeline/bestand/auswertung.py", "rechner_pipeline/models/bestand.py"),
+        ("rechner_pipeline/bestand/berichtstexte.py", "rechner_pipeline/models/bestand.py"),
+        ("rechner_pipeline/bestand/cli_fortschreibung.py", "rechner_pipeline/models/bestand.py"),
+        ("rechner_pipeline/bestand/config.py", "rechner_pipeline/models/bestand.py"),
+        ("rechner_pipeline/bestand/ereignisliste.py", "rechner_pipeline/models/bestand.py"),
+        ("rechner_pipeline/bestand/ereignisse.py", "rechner_pipeline/models/bestand.py"),
+        ("rechner_pipeline/bestand/fuehrung.py", "rechner_pipeline/models/bestand.py"),
+        ("rechner_pipeline/bestand/generator.py", "rechner_pipeline/models/bestand.py"),
+        ("rechner_pipeline/bestand/kennzahlen.py", "rechner_pipeline/models/bestand.py"),
+        ("rechner_pipeline/bestand/kernlauf.py", "rechner_pipeline/models/bestand.py"),
+        ("rechner_pipeline/bestand/ledger_bindung.py", "rechner_pipeline/models/bestand.py"),
+        ("rechner_pipeline/bestand/migrationszugang.py", "rechner_pipeline/models/bestand.py"),
+        ("rechner_pipeline/bestand/migrationszugang.py", "rechner_pipeline/models/fuehrungswert.py"),
+        ("rechner_pipeline/bestand/monatsbericht.py", "rechner_pipeline/models/bestand.py"),
+        ("rechner_pipeline/bestand/parquet_io.py", "rechner_pipeline/models/bestand.py"),
+        ("rechner_pipeline/bestand/report.py", "rechner_pipeline/models/bestand.py"),
+        ("rechner_pipeline/bestand/schichten.py", "rechner_pipeline/models/bestand.py"),
+        ("rechner_pipeline/bestand/tarifplan_tabellen.py", "rechner_pipeline/models/bestand.py"),
+        ("rechner_pipeline/bestand/vorbedingungen.py", "rechner_pipeline/models/bestand.py"),
+        ("rechner_pipeline/bestand/vorbedingungen.py", "rechner_pipeline/qa/bestand.py"),
+        ("rechner_pipeline/bestand/ziehung.py", "rechner_pipeline/models/bestand.py"),
+        ("rechner_pipeline/betrieb/_zeichnung.py", "rechner_pipeline/models/anker.py"),
+        ("rechner_pipeline/betrieb/_zeichnung.py", "rechner_pipeline/models/freigabe.py"),
+        ("rechner_pipeline/betrieb/_zeichnung.py", "rechner_pipeline/models/zeichnung.py"),
+        ("rechner_pipeline/betrieb/anfangsbestand.py", "rechner_pipeline/models/anfangsbestand.py"),
+        ("rechner_pipeline/betrieb/anfangsbestand.py", "rechner_pipeline/models/anker.py"),
+        ("rechner_pipeline/betrieb/anfangsbestand.py", "rechner_pipeline/models/freigabe.py"),
+        ("rechner_pipeline/betrieb/anfangsbestand.py", "rechner_pipeline/models/ordnungslinie.py"),
+        ("rechner_pipeline/betrieb/anfangsbestand.py", "rechner_pipeline/models/standabnahme.py"),
+        ("rechner_pipeline/betrieb/neuaufsetzen.py", "rechner_pipeline/models/anker.py"),
+        ("rechner_pipeline/betrieb/neuaufsetzen.py", "rechner_pipeline/models/freigabe.py"),
+        ("rechner_pipeline/betrieb/neugeschaeft.py", "rechner_pipeline/models/bestand.py"),
+        ("rechner_pipeline/betrieb/seite.py", "rechner_pipeline/models/anker.py"),
+        ("rechner_pipeline/betrieb/seite.py", "rechner_pipeline/models/bestand.py"),
+        ("rechner_pipeline/betrieb/seite.py", "rechner_pipeline/models/zeichnung.py"),
+        ("rechner_pipeline/betrieb/tagesjournal.py", "rechner_pipeline/models/bestand.py"),
+        ("rechner_pipeline/betrieb/tageslauf.py", "rechner_pipeline/models/anker.py"),
+        ("rechner_pipeline/betrieb/tageslauf.py", "rechner_pipeline/models/bestand.py"),
+        ("rechner_pipeline/betrieb/tageslauf.py", "rechner_pipeline/models/ordnungslinie.py"),
+        ("rechner_pipeline/betrieb/tageslauf.py", "rechner_pipeline/models/zugangsprobe.py"),
+        ("rechner_pipeline/betrieb/uebernahme.py", "rechner_pipeline/models/belegrollen.py"),
+        ("rechner_pipeline/betrieb/uebernahme.py", "rechner_pipeline/models/bestand.py"),
+        ("rechner_pipeline/betrieb/uebernahme.py", "rechner_pipeline/models/freigabe.py"),
+        ("rechner_pipeline/betrieb/uebernahme.py", "rechner_pipeline/models/schemas.py"),
+        ("rechner_pipeline/betrieb/uebernahme.py", "rechner_pipeline/models/snapshot_kette.py"),
+        ("rechner_pipeline/betrieb/uebernahme.py", "rechner_pipeline/models/zeichnung.py"),
+        ("rechner_pipeline/betrieb/uebernahme.py", "rechner_pipeline/models/zugangsprobe.py"),
+        ("rechner_pipeline/betrieb/zugangsprobe.py", "rechner_pipeline/models/anker.py"),
+        ("rechner_pipeline/betrieb/zugangsprobe.py", "rechner_pipeline/models/bestand.py"),
+        ("rechner_pipeline/betrieb/zugangsprobe.py", "rechner_pipeline/models/freigabe.py"),
+        ("rechner_pipeline/betrieb/zugangsprobe.py", "rechner_pipeline/models/fuehrungswert.py"),
+        ("rechner_pipeline/betrieb/zugangsprobe.py", "rechner_pipeline/models/zeichnung.py"),
+        ("rechner_pipeline/betrieb/zugangsprobe.py", "rechner_pipeline/models/zugangsprobe.py"),
+        ("rechner_pipeline/plv/bestandsdaten.py", "rechner_pipeline/models/bestand.py"),
+        ("rechner_pipeline/plv/bestandsdaten.py", "rechner_pipeline/zielsystem/bestandsdaten.py"),
+        ("rechner_pipeline/plv/bestandspruefung.py", "rechner_pipeline/zielsystem/bestandspruefung.py"),
+        ("rechner_pipeline/plv/bewertung.py", "rechner_pipeline/zielsystem/bewertung.py"),
+        ("rechner_pipeline/plv/rechnungsgrundlagen.py", "rechner_pipeline/zielsystem/bestandsdaten.py"),
+        ("rechner_pipeline/plv/rechnungsgrundlagen.py", "rechner_pipeline/zielsystem/rechnungsgrundlagen.py"),
+    },
 }
 
 
@@ -679,6 +802,34 @@ def validate(karte: Dict[str, object]) -> List[str]:
                 f"{s_nach!r} importieren (erlaubt: "
                 f"{', '.join(sorted(erlaubt)) or 'nichts'})"
             )
+    # Die vier weiteren Ebenengrenzen haben ihre eigene gemessene Baseline.
+    # Bei kleinen, synthetischen Karten ohne dieses Modul ist die Baseline
+    # nicht anwendbar; neue Kanten sind trotzdem gegen sie zu pruefen.
+    gemessen: Dict[str, Set[tuple]] = {name: set() for name in GRENZKANTEN_ERLAUBT}
+    for kante in karte["kanten"]:
+        von, nach = kante["von"], kante["nach"]
+        von_ebene = module[von]["ebene"]
+        nach_ebene = module[nach]["ebene"]
+        von_schicht = module[von]["schicht"]
+        nach_schicht = module[nach]["schicht"]
+        paar = (von, nach)
+        if (von_ebene == "werkzeug" and nach_ebene == "vorzeige"
+                and nach_schicht in {"bestand", "betrieb"}):
+            gemessen["simulation_nach_fuehrung"].add(paar)
+        if (von_ebene == "vorzeige" and von_schicht in {"bestand", "betrieb"}
+                and nach_schicht == "kern"):
+            gemessen["fuehrung_nach_kern"].add(paar)
+        if von_ebene == "werkzeug" and nach_schicht == "kern":
+            gemessen["simulation_nach_kern"].add(paar)
+        if von_ebene in {"vorzeige", "werkzeug"} and nach_ebene == "tool":
+            gemessen["objekte_nach_tool"].add(paar)
+    volle_karte = "rechner_pipeline/ontologie/code_karte.py" in module
+    for name, erlaubt in GRENZKANTEN_ERLAUBT.items():
+        for von, nach in sorted(gemessen[name] - erlaubt):
+            befunde.append(f"{name}: neue Kante {von} -> {nach}")
+        if volle_karte:
+            for von, nach in sorted(erlaubt - gemessen[name]):
+                befunde.append(f"{name}: Kante entfallen {von} -> {nach}")
     for name, nutzer in karte["extern"].items():
         if _ist_sdk(name):
             befunde.append(

@@ -6,6 +6,7 @@ Dieser Adapter laedt die gemeinsame Rolle nicht technisch vor.
 Ohne Lektuere oder mit widerspruechlichem Auftrag: STOPP und melden.
 Lade die Pflichtskills gemaess Arbeitstyp vor Arbeit; Rueckgabe nach ADR-032.
 Ein Pruefmassstab ist kein Entwicklermandat. Waehrend laufender Migration
-kein Agentenschreiben an T-Box/Kern, auch nicht nach Sitzungswechsel.
+kein Agentenschreiben an der T-Box, auch nicht nach Sitzungswechsel.
+Kernbedarf an den Rechenkern-Agenten geben (ADR-018, Nachtrag 2026-11-18).
 Keine Annahme menschlicher Gates. Keine eigene Weiterdelegation erforderlich.
 """

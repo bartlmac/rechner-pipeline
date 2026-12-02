@@ -996,6 +996,75 @@ def test_die_ratsche_deckt_genau_die_gemessenen_kanten():
     assert all(karte["module"][k["von"]]["ebene"] == "tool" for k in karte["tool_nach_vorzeige"])
 
 
+def test_vier_grenzen_sind_exakt_und_validate_meldet_beide_abweichungen():
+    """A-078: Eine neue oder entfallene Modulkante ist ein Befund, auch im CLI."""
+    from copy import deepcopy
+    from rechner_pipeline.ontologie import code_karte
+
+    karte = baue_karte(SRC)
+    paare = {(k["von"], k["nach"]) for k in karte["kanten"]}
+    module = karte["module"]
+
+    def ebene_des(rel):
+        return module[rel]["ebene"]
+
+    def schicht_des(rel):
+        return module[rel]["schicht"]
+
+    grenzen = {
+        "simulation_nach_fuehrung": {
+            p for p in paare if ebene_des(p[0]) == "werkzeug"
+            and ebene_des(p[1]) == "vorzeige"
+            and schicht_des(p[1]) in {"bestand", "betrieb"}},
+        "fuehrung_nach_kern": {
+            p for p in paare if ebene_des(p[0]) == "vorzeige"
+            and schicht_des(p[0]) in {"bestand", "betrieb"}
+            and schicht_des(p[1]) == "kern"},
+        "simulation_nach_kern": {
+            p for p in paare if ebene_des(p[0]) == "werkzeug"
+            and schicht_des(p[1]) == "kern"},
+        "objekte_nach_tool": {
+            p for p in paare if ebene_des(p[0]) in {"vorzeige", "werkzeug"}
+            and ebene_des(p[1]) == "tool"},
+    }
+    listen = code_karte.GRENZKANTEN_ERLAUBT
+    assert {name: len(wert) for name, wert in grenzen.items()} == {
+        "simulation_nach_fuehrung": 16, "fuehrung_nach_kern": 36,
+        "simulation_nach_kern": 3, "objekte_nach_tool": 60,
+    }
+    assert grenzen == listen
+    assert validate(karte) == []
+
+    for name, gemessen in grenzen.items():
+        entfallen = deepcopy(karte)
+        paar = min(gemessen)
+        entfallen["kanten"] = [
+            k for k in entfallen["kanten"] if (k["von"], k["nach"]) != paar]
+        assert any(name in b and "entfallen" in b for b in validate(entfallen))
+
+        neu = deepcopy(karte)
+        von = paar[0]
+        moegliche_ziele = sorted(
+            rel for rel in module if rel != von and (von, rel) not in paare
+            and ((name == "simulation_nach_fuehrung"
+                  and ebene_des(rel) == "vorzeige"
+                  and schicht_des(rel) in {"bestand", "betrieb"})
+                 or (name in {"fuehrung_nach_kern", "simulation_nach_kern"}
+                     and schicht_des(rel) == "kern")
+                 or (name == "objekte_nach_tool" and ebene_des(rel) == "tool")))
+        assert moegliche_ziele, name
+        neu["kanten"].append({"von": von, "nach": moegliche_ziele[0], "symbole": ["X"]})
+        assert any(name in b and "neu" in b for b in validate(neu))
+
+
+def test_sechs_tool_pakete_duerfen_den_kern_nicht_mehr_importieren():
+    """A-078: Der ungenutzte Paket-Freibrief darf nicht wiederkehren."""
+    tool_pakete = {"ontologie", "models", "spez", "quellen", "qa", "gates"}
+    assert all("kern" not in SCHICHT_ERLAUBT[paket] for paket in tool_pakete)
+    assert all("kern" in SCHICHT_ERLAUBT[paket]
+               for paket in {"bestand", "betrieb", "plv"})
+
+
 def test_bestandsrolle_laeuft_ueber_den_zielvertrag_ohne_neue_altlast():
     """A-058: Das Gate kennt die PLV nicht und liest deren Manifest nicht
     direkt. Die beiden neuen Module sind in der Code-Karte erfasst."""
@@ -1009,7 +1078,7 @@ def test_bestandsrolle_laeuft_ueber_den_zielvertrag_ohne_neue_altlast():
     assert ("rechner_pipeline/zielsystem/vertrag.py", vertrag) in kanten
     assert ("rechner_pipeline/plv/zielsystem.py", plv) in kanten
     assert (gate, "rechner_pipeline/bestand/manifest.py") not in kanten
-    assert len(karte["tool_nach_vorzeige"]) == 15  # 14 Altlasten und der Anbieter
+    assert len(karte["tool_nach_vorzeige"]) == 4  # 3 Altlasten und der Anbieter
     assert validate(karte) == []
 
 
@@ -1017,13 +1086,17 @@ def test_die_altlast_der_ratsche_schrumpft_nur():
     """ADR-030: Die Ratsche besteht aus der einen Kante des Anbieters und
     der Altlast, die je Stufe schrumpft und nie waechst. Stufe 0: 36
     Kanten vom Stand 9986830; Stufe 1 (Rechnungsgrundlagen): 31; Stufe 2a
-    (Bewertung, die Pruefstrecke): 24; Stufe 2b (die Gates): 14. Die Zahl
+    (Bewertung, die Pruefstrecke): 24; Stufe 2b (die Gates): 14;
+    Stufe 3b (lesende Tabellen): 11; Stufe 3c (schreibende Tabellen): 9;
+    Stufe 3d (Laufmanifest): 7; Stufe 3e (Fuehrungsgrundlagen): 5;
+    Stufe 4b (Bestandspruefung): 3.
+    Die Zahl
     steht hier mit == (nicht <=), damit eine Stufe, die Kanten loest, die
-    Zahl bewusst senkt — und eine, die welche hinzufuegt, rot wird. Die 14
-    gehen alle nach bestand/ (Stufen 3 bis 5)."""
+    Zahl bewusst senkt — und eine, die welche hinzufuegt, rot wird. Die
+    verbliebenen Kanten gehen alle nach bestand/ (Stufen 3 bis 5)."""
     from rechner_pipeline.ontologie.code_karte import ALTLAST_KANTEN, ZIELSYSTEM_ANBIETER
 
-    assert len(ALTLAST_KANTEN) == 14
+    assert len(ALTLAST_KANTEN) == 3
     assert all(nach.startswith("rechner_pipeline/bestand/") for _von, nach in ALTLAST_KANTEN)
     geloest = {
         # Stufe 1
@@ -1051,6 +1124,22 @@ def test_die_altlast_der_ratsche_schrumpft_nur():
         ("rechner_pipeline/gates/migrationssuite_lauf.py", "rechner_pipeline/kern/beitragsreduktion.py"),
         ("rechner_pipeline/gates/verankerung_belegen.py", "rechner_pipeline/kern/__init__.py"),
         ("rechner_pipeline/gates/verankerung_belegen.py", "rechner_pipeline/kern/rechenkern.py"),
+        # Stufe 3b
+        ("rechner_pipeline/gates/aktuartest_lauf.py", "rechner_pipeline/bestand/parquet_io.py"),
+        ("rechner_pipeline/gates/fuehrungsprobe.py", "rechner_pipeline/bestand/parquet_io.py"),
+        ("rechner_pipeline/gates/migrationssuite_lauf.py", "rechner_pipeline/bestand/parquet_io.py"),
+        # Stufe 3c
+        ("rechner_pipeline/gates/bestand_uebernehmen.py", "rechner_pipeline/bestand/parquet_io.py"),
+        ("rechner_pipeline/gates/verankerung_belegen.py", "rechner_pipeline/bestand/parquet_io.py"),
+        # Stufe 3d
+        ("rechner_pipeline/gates/bestand_validate.py", "rechner_pipeline/bestand/manifest.py"),
+        ("rechner_pipeline/gates/verankerung_belegen.py", "rechner_pipeline/bestand/manifest.py"),
+        # Stufe 3e
+        ("rechner_pipeline/gates/fuehrungsprobe.py", "rechner_pipeline/bestand/config.py"),
+        ("rechner_pipeline/gates/fuehrungsprobe.py", "rechner_pipeline/bestand/auswertung.py"),
+        # Stufe 4b
+        ("rechner_pipeline/gates/bestand_validate.py", "rechner_pipeline/bestand/vorbedingungen.py"),
+        ("rechner_pipeline/gates/abnahmebericht.py", "rechner_pipeline/bestand/vorbedingungen.py"),
     }
     assert not (geloest & ALTLAST_KANTEN)
     assert ALTLAST_KANTEN == {k for k in TOOL_NACH_VORZEIGE_ERLAUBT if k[0] != ZIELSYSTEM_ANBIETER}

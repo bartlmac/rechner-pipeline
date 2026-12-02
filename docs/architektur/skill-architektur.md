@@ -95,8 +95,13 @@ oder Abnahme. Widersprueche zwischen Auftrag und Verfahren: STOPP.
 
 Rolle allein loest keinen Entwicklungsskill aus. Ein Pruefmassstab oder
 Sitzungswechsel ist kein Entwicklermandat; das Laden eines Skills ist
-keine Anwendungsfreigabe. Kein Agent schreibt waehrend laufender
-Migration an T-Box/Kern, auch nicht in einer getrennten Sitzung.
+keine Anwendungsfreigabe. Waehrend einer laufenden Migration aendert nur
+der Rechenkern-Agent den Kern: voruebergehend fuer Pruefrechnungen oder
+dauerhaft als Vorschlag; gueltig wird eine dauerhafte Aenderung erst mit
+A-K2 durch `mensch/rechenkern` (ADR-018, Nachtrag 2026-11-18). Die anderen
+Agentenrollen melden ihren Bedarf. Kein Agent schreibt waehrend laufender
+Migration an der T-Box, auch nicht mit Entwicklermandat oder in einer
+getrennten Sitzung.
 Gewuenschte Komposition ist die Regel: Der Fallskill laedt seine
 Phasenrouter, die Router verweisen auf Fachskills, Fachskills tragen
 eigene Fachreferenzen. Solche Bezuege sind ausdrueckliche Pflicht-Skills
@@ -134,9 +139,11 @@ migrationsfall-durchfuehren
   |     offener Konflikt / fehlendes Zielfeld --> Mensch (A-Q1 bzw. A-O1)
   |- Stufe 2/3: Gates P-Q3/P-K1; Kern-Änderung nötig?
   |     Parametrierung: quellen/tafel_import (Code, kein Skill)
-  |     mehr als Parametrierung: Halt --> A-O1-Vorlage --> Mensch
-  |         zulaessige Entwicklung gesondert mandatieren; kein Agent
-  |         schreibt T-Box/Kern waehrend laufender Migration
+  |         scharfer Import durch Rechenkern-Agent; gueltig mit A-K2
+  |     Kern: Rechenkern-Agent aendert fuer Pruefrechnungen oder als
+  |         dauerhaften Vorschlag --> Mensch (mensch/rechenkern, A-K2)
+  |     T-Box: kein Agent schreibt waehrend laufender Migration
+  |         A-O1-Vorlage --> Mensch (mensch/architektur)
   |     jeder Fall: Stand abgenommen? Kernstand (A-K2) und T-Box-Stand
   |         (A-O1) und Tarifwerk A-T1 — unverändert: Linienverweis;
   |         geändert: vorlegen (gates/kernstand_belegen bzw.

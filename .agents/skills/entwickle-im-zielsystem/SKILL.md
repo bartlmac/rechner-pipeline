@@ -106,10 +106,14 @@ und reine Dokumentation ausserhalb solcher Aufgaben folgen den allgemeinen
 Repo-Regeln und dem jeweiligen Skill, ohne obligatorischen vollstaendigen
 Rollen-/Fallvertrag. Der Geltungsbereich steht zentral in `AGENTS.md`.
 Ein Entwicklermandat erweitert keine Quellen- oder Schreibrechte.
-Waehrend einer laufenden Migration schreibt kein Agent an T-Box oder
-Kern, auch nicht in einer getrennten Entwicklungssitzung. Aenderungsbedarf
-vorlegen; zulaessige migrationsbedingte Codearbeit folgt zusaetzlich
-verpflichtend `integriere-migrationsinkrement`.
+Waehrend einer laufenden Migration aendert nur der Rechenkern-Agent den
+Kern, voruebergehend fuer Pruefrechnungen oder dauerhaft als Vorschlag;
+gueltig wird eine dauerhafte Aenderung erst mit A-K2 durch
+`mensch/rechenkern` (ADR-018, Nachtrag 2026-11-18). Die anderen Agentenrollen
+melden ihren Bedarf. An der T-Box schreibt kein Agent, auch nicht mit
+Entwicklermandat oder in einer getrennten Entwicklungssitzung.
+Migrationsbedingte Codearbeit folgt zusaetzlich verpflichtend
+`integriere-migrationsinkrement`.
 Als reiner Pruefmassstab (Architektur-/Diffreview) reviewst du lesend:
 du findest und begruendest Befunde gegen die Regeln dieser Datei, ohne
 einen Code zu schreiben. Das Laden des Skills ist keine

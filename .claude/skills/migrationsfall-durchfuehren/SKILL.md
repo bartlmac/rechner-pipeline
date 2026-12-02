@@ -30,10 +30,13 @@ Rolle und Mandat sind keine fachliche Quelle und keine Annahme.
 - Pflichtskills und aktuelle Phasenreferenz vor der Arbeit laden. Fehlt
   das Skillwerkzeug, lokalen Ladeweg melden; eine Sperre niemals umgehen.
   Ein Prompt oder Ladebeleg allein beweist keine Anwendung.
-- Kein Agent schreibt waehrend einer laufenden Migration an T-Box oder
-  Kern; ein Entwicklermandat oder Sitzungswechsel hebt dies nicht auf.
-  Aenderungsbedarf vorlegen und menschlich klaeren. Zulaessige
-  migrationsbedingte Codearbeit folgt `integriere-migrationsinkrement`.
+- Kein Agent schreibt waehrend einer laufenden Migration an der T-Box;
+  ein Entwicklermandat oder Sitzungswechsel hebt dies nicht auf.
+  Am Kern aendert nur der Rechenkern-Agent, voruebergehend fuer
+  Pruefrechnungen oder dauerhaft als Vorschlag; gueltig wird eine dauerhafte
+  Aenderung erst mit A-K2 durch `mensch/rechenkern` (ADR-018, Nachtrag
+  2026-11-18). Die anderen Agentenrollen melden ihren Bedarf.
+  Migrationsbedingte Codearbeit folgt `integriere-migrationsinkrement`.
 - Eingang nie ueberschreiben oder bereinigen, Entscheidungen append-only;
   Agentenartefakte nur in erlaubten abgeleiteten Arbeitsorten.
   Keine Schluessel oder Zeichnungsordnungen lesen, erzeugen oder kopieren.
@@ -55,7 +58,7 @@ Ankerkompatibilitaetsindex loest nur noch alte Verweise auf.
 | Phase | Zuerst laden | Uebergabe / Halt |
 |---|---|---|
 | Fallanlage, A-M6, Tarifquellen, Mapping und A-Q1 | [Quellen und Transformation](references/quellen-und-transformation.md) | getrennte Extraktion/Mappings; Fachkonflikte menschlich |
-| Spez, P-K1, A-K2/A-O1/A-T1 | [Spez und Parametrierung](references/spezifikation-und-parametrierung.md) | Aenderungsbedarf und Standvorlagen; kein Kernschreiben |
+| Spez, P-K1, A-K2/A-O1/A-T1 | [Spez und Parametrierung](references/spezifikation-und-parametrierung.md) | Kern durch Rechenkern-Agent; dauerhafte Aenderung erst mit A-K2 gueltig; T-Box nur vorlegen |
 | A-M1/A-M2/A-M3, Schicht, Fuehrungsprobe und A-M4 | [Abnahmen und Berichte](references/abnahmen-und-berichte.md) | je Abnahme eigene menschliche Entscheidung |
 | Zugang nach A-M4 | [Betriebsuebergabe](references/betriebsuebergabe.md) | Betriebsskill, Zugangsprobe, STOPP A-B2, danach mandatierte Uebernahme |
 

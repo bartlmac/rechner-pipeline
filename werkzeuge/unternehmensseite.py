@@ -988,7 +988,7 @@ ROLLEN_TITEL = {
     "programmleitung": ("Programmleitung", "führt einen Migrationsfall von Anfang bis Ende, steuert die anderen Rollen durch die Stufen und hält an jedem menschlichen Gate an: Sie übergibt Entscheidungsvorlagen."),
     "aktuariat": ("Aktuariat", "bereitet alles vor, was das Aktuariat des aufnehmenden Unternehmens zeichnen muss: Feldabbildung, die drei aktuariellen Abnahmen, die Vorlage des Migrationscontrollings, die Fortführung des Bestands nach der Übernahme."),
     "architektur": ("Architektur", "hält die Migration in der vorgeschriebenen Architektur: Schichten, Determinismus, Gate- und Ledger-Verträge, Beweiskette aus Prüfsummen, Snapshots und Manifesten, Sicherheitsgrenzen. Bereitet Architekturentscheide vor."),
-    "rechenkern": ("Rechenkern", "bereitet Änderungsbedarf am Zielsystem vor und entwickelt im zulässigen Mandat; während einer laufenden Migration legt sie Änderungen an Kern und T-Box der menschlichen Verantwortung vor. Hält Referenzwerte, Regressionstests und Dokumentation intakt und bereitet den Kernstand für A-K2 vor; zeichnet nie."),
+    "rechenkern": ("Rechenkern", "darf während einer laufenden Migration den Kern für Prüfrechnungen oder als dauerhaften Erweiterungsvorschlag ändern. Eine dauerhafte Änderung wird erst mit A-K2 durch die Rechenkern-Verantwortung gültig. An der T-Box ändert kein Agent etwas. Hält Referenzwerte, Regressionstests und Dokumentation intakt und bereitet den Kernstand für A-K2 vor; zeichnet nie."),
     "betrieb": ("Betrieb", "bereitet vor, was die Betriebsverantwortung für den Bestand zeichnen muss, den sie jeden Tag führt: die Zugangsprobe und die Vorlage der Zugangsabnahme A-B2, das Stands-Paket für die Auslieferung A-B1 und den Nachweis des Anfangsbestands eines neu eingerichteten Bestands für A-B3."),
 }
 
@@ -1001,7 +1001,7 @@ ROLLEN_STAND = {
     "architektur": "1507b2b42128",
     "betrieb": "f6c34cada7d1",
     "programmleitung": "36ea9cc1bd69",
-    "rechenkern": "d2d863967cc3",
+    "rechenkern": "22fbcc090e6c",
 }
 
 #: Die menschlichen Rollen (ADR-018 §1 und Nachtrag 2026-09-16). Die
@@ -1052,7 +1052,7 @@ SKILL_TITEL = {
     "aktuartest-durchfuehren": "fährt die drei aktuariellen Abnahmen A-M1 bis A-M3 und bereitet je Abnahme die Entscheidungsvorlage auf",
     "pruefe-migrationscontrolling": "fährt das Controlling über zwei Stichtage und bereitet die Vorlage für A-M4 auf",
     "migrationsfall-durchfuehren": "führt einen Fall von den Tarifquellen und der Bestandsabbildung über die Abnahmen bis zur Betriebsübergabe und hält an jedem menschlichen Gate an",
-    "entwickle-im-zielsystem": "der Rahmen zulässiger Entwicklung und lesender Prüfung am Zielsystem: Schichten, Determinismus, Test-Pflicht; ein Entwicklungsauftrag hebt das Schreibverbot an Kern und T-Box während einer laufenden Migration nicht auf",
+    "entwickle-im-zielsystem": "der Rahmen zulässiger Entwicklung und lesender Prüfung am Zielsystem: Schichten, Determinismus, Test-Pflicht; während einer laufenden Migration darf der Rechenkern-Agent den Kern für Prüfrechnungen oder als dauerhaften Vorschlag ändern, gültig wird eine dauerhafte Änderung erst mit A-K2 durch die Rechenkern-Verantwortung. Für die T-Box bleibt das Schreibverbot auch mit Entwicklungsauftrag bestehen",
     "integriere-migrationsinkrement": "bringt Änderungen während eines laufenden Falls in kleinen, geprüften Schritten ein",
     "author-rechner-toolbox-gate": "entwickelt oder prüft lesend den Vertrag eines Prüfkommandos: eine Ausgabe, feste Rückgabewerte, ein Ledger-Eintrag; eine Prüfung erteilt keinen Änderungsauftrag",
     "teste-adversarial": "prüft einen fertigen Block gegen den Strich: Befunde finden und widerlegen; bestätigte Befunde nur mit Änderungsauftrag durch Regressionstests, Korrektur und erneute unabhängige Prüfung bearbeiten",

@@ -39,7 +39,10 @@ Vor der fachlichen Arbeit gilt der Aufgaben-/Rueckgabevertrag in
 `AGENTS.md` (ADR-032): Pflichtskills gemaess Arbeitstyp laden und
 Pruefergebnisse samt Luecken uebergeben. Ein Pruefmassstab erteilt kein
 Entwicklermandat; auch eine getrennte Sitzung erlaubt waehrend einer
-laufenden Migration kein Agentenschreiben an T-Box oder Kern.
+laufenden Migration kein Agentenschreiben an der T-Box. Kernbedarf geht
+an den Rechenkern-Agenten, der den Kern nach ADR-018, Nachtrag 2026-11-18,
+fuer Pruefrechnungen oder als dauerhaften Vorschlag aendern darf;
+gueltig wird eine dauerhafte Aenderung mit A-K2 durch `mensch/rechenkern`.
 
 - ``entwickle-im-zielsystem`` (lesend, als Pruefmassstab): Schichtenkarte
   und Nicht-Verhandelbares als Massstab fuer Reviews.

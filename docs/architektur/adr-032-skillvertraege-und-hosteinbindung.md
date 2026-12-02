@@ -1,9 +1,7 @@
 # ADR-032: Aufgabenvertraege, Phasenreferenzen und Hosteinbindung
 
-Status: angenommen zur Umsetzung; Ausfuehrungsnachweise der Hosts offen.
+Status: vorgeschlagen; Ausfuehrungsnachweise der Hosts offen.
 Datum: 2026-11-05.
-Entscheidung: Maintainer, Zustimmung zum A049-Vorschlag und Fortsetzung
-der Umsetzung in der interaktiven Sitzung. Keine fachliche Gateabnahme.
 
 ## Kontext
 
@@ -41,14 +39,14 @@ die berichteten Befunde sind keine hier reproduzierte Nutzungsanalyse.
   byteidentisch. Native Codex-/OpenCode-Adapter verweisen auf diese Rollen,
   statt ihre fachlichen Regeln zu duplizieren. Keine Modelle, Provider,
   Geheimnisse oder neuen Runtimepfade im Pythonpaket.
-- Ein Entwicklermandat oder Sitzungswechsel hebt das Agentenschreibverbot
-  fuer T-Box/Kern waehrend einer Migration nicht auf.
+- Fuer den Kern gilt ADR-018, Nachtrag 2026-11-18: Nur der Rechenkern-Agent
+  aendert ihn waehrend einer laufenden Migration, voruebergehend fuer
+  Pruefrechnungen oder dauerhaft als Vorschlag; eine dauerhafte Aenderung
+  wird erst mit A-K2 durch `mensch/rechenkern` gueltig. Die anderen
+  Agentenrollen melden ihren Bedarf. Ein Entwicklermandat oder Sitzungswechsel
+  hebt das Agentenschreibverbot fuer die T-Box waehrend einer Migration nicht auf.
 
 ## Folgen und Nachweise
-
-Die Scopepraezisierung zu Reviewpunkt 8 ist in
-[Revieweinordnung des Skillpakets](skill-paket-review-einordnung.md)
-abgegrenzt. Sie ist keine Gesamtfreigabe dieses ADRs oder des Skillpakets.
 
 Vertrag und Ladeanweisung sind Prozessregeln, keine technische
 Gate-Erzwingung. Referenz-/Katalog-/Adaptertests sichern Struktur und
@@ -66,8 +64,8 @@ Sitzung erforderlich.
 
 Keine neuen Gate-Vertraege, keine Aenderung akzeptierter Gegenstaende,
 keine Sicherheitsreparaturen, kein ADR-030-Umbau und keine RPC/MCP-Wege.
-Der Maintainer hat den menschlich verantworteten B7-Uebertragungsweg
-bestaetigt: dokumentierte Entscheidung, autorisierte Specbearbeitung,
+Als menschlich verantworteter B7-Uebertragungsweg wird vorgeschlagen:
+dokumentierte Entscheidung, autorisierte Specbearbeitung,
 menschlicher Abgleich, erneute Validierung/Anwendung und Belegerzeugung.
 Kein automatischer Transfer oder Signaturnachweis durch Entscheidertext.
 Das A-M4-Paar folgt dem bestehenden E2E-Ablauf: Uebernahmebestand bis

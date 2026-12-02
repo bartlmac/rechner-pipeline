@@ -27,20 +27,26 @@ Auftrag, Haltpunkt und diese Referenz neu laden.
 2. Tafel-Importbedarf (`python -m rechner_pipeline.quellen.tafel_import
    --fall faelle/<fall> --generation <gen-id> --dry-run`) pruefen und
    uebergeben: Der DRY-RUN ist eine Bedarfspruefung und laeuft als
-   Systemkommando; der SCHARFE Import schreibt in den Kern und wird
-   waehrend einer laufenden Migration nicht durch einen Agenten
-   ausgefuehrt. Konflikte (wertverschiedene Tafeln gleichen Namens)
+   Systemkommando; der SCHARFE Import schreibt in den Kern und darf
+   waehrend einer laufenden Migration vom Rechenkern-Agenten ausgefuehrt
+   werden. Gueltig wird die dauerhafte Aenderung erst mit A-K2 durch
+   `mensch/rechenkern` (ADR-018, Nachtrag 2026-11-18).
+   Konflikte (wertverschiedene Tafeln gleichen Namens)
    sind ein Provenienz-Problem fuer den Menschen.
 3. Kern-Aenderungen: eine neue Generation ist PARAMETRIERUNG — kein
    Formel-Code. Neue Tafeln in `kern/tafeln.xml` sind eine fachliche
    Aenderung: Kern-`__version__` anheben, Abnahme-Protokoll des Kerns
    einhalten (bestehende Charakterisierungstests muessen gruen bleiben).
 
-Kein Agent schreibt waehrend einer laufenden Migration an T-Box oder
-Kern, auch nicht in einer gesonderten Entwicklungssitzung und nicht
-unter einem Entwicklermandat: Aenderungsbedarf PRAESENTIEREN, der Mensch
-prueft die Diffs und zeichnet (im Regie-Modus die simulierte Rolle unter
-Mandat). Fuer zulaessige Entwicklung ladest du `entwickle-im-zielsystem`;
+Kein Agent schreibt waehrend einer laufenden Migration an der T-Box,
+auch nicht in einer gesonderten Entwicklungssitzung oder unter einem
+Entwicklermandat: Aenderungsbedarf PRAESENTIEREN, der Mensch prueft die
+Diffs und zeichnet (im Regie-Modus die simulierte Rolle unter Mandat).
+Am Kern aendert nur der Rechenkern-Agent, voruebergehend fuer Pruefrechnungen
+oder dauerhaft als Vorschlag; gueltig wird eine dauerhafte Aenderung erst
+mit A-K2 durch `mensch/rechenkern` (ADR-018, Nachtrag 2026-11-18).
+Die anderen Agentenrollen melden ihren Bedarf.
+Fuer zulaessige Entwicklung ladest du `entwickle-im-zielsystem`;
 bei migrationsbedingter Codearbeit zusaetzlich
 `integriere-migrationsinkrement`. Vor einer neuen Gateimplementierung
 zusaetzlich `author-rechner-toolbox-gate`.
@@ -121,12 +127,15 @@ es nicht mehr. Jeden Entscheid des Falls zeichnet der Mensch mit
 der Zeichnungsordnung, und jede Vorbedingung wird gegen die Ordnung
 gelesen, unter der sie gezeichnet wurde (ADR-025).
 
-**In der Laufzeit einer Migration schreibst du nicht an der T-Box und
-nicht am Kern.** Du legst den Aenderungsvorschlag vor; der Mensch prueft
-die Diffs und zeichnet (im Regie-Modus die simulierte Rolle unter Mandat).
-Auch eine getrennte Entwicklungssitzung oder ein Entwicklermandat hebt
-dieses Agentenschreibverbot waehrend einer laufenden Migration nicht auf.
-Zulaessige migrationsbedingte Codearbeit folgt zusaetzlich verpflichtend
+**In der Laufzeit einer Migration schreibst du nicht an der T-Box.** Du
+legst den Aenderungsvorschlag vor; der Mensch prueft die Diffs und
+zeichnet (im Regie-Modus die simulierte Rolle unter Mandat). Auch eine
+getrennte Entwicklungssitzung oder ein Entwicklermandat hebt das
+Agentenschreibverbot fuer die T-Box nicht auf. Am Kern aendert in der
+Laufzeit nur der Rechenkern-Agent, voruebergehend fuer Pruefrechnungen
+oder dauerhaft als Vorschlag zur Erweiterung; gueltig wird eine dauerhafte
+Aenderung erst mit A-K2 durch `mensch/rechenkern` (ADR-018, Nachtrag
+2026-11-18). Migrationsbedingte Codearbeit folgt zusaetzlich verpflichtend
 `integriere-migrationsinkrement`.
 
 <a id="weiterleitung"></a>
