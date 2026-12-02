@@ -30,13 +30,13 @@ dependencies = [
     "pyarrow==25.0.1",
     "matplotlib==3.11.2",
     "pydantic==2.14.4",
-    "pypdf==7.1.1",
+    "pypdf==7.2.0",
 ]
 
 [project.optional-dependencies]
 dev = [
     "pytest==9.2.0",
-    "hypothesis==6.170.15",
+    "hypothesis==6.170.17",
     # ADR-019: Die volle Suite ist die Commit-Vorbedingung und war mit
     # 20:30 untragbar geworden. Mit -n 12 --dist loadfile laeuft sie in
     # 7:25 — gleiche 2373 Tests, gleiches Urteil.
