@@ -26,7 +26,12 @@ from rechner_pipeline.models import kernabnahme as ka
 
 
 # Alle Staende bleiben bis zum Laufende verfuegbar, auch nach Verdraengung aus dem Cache.
-_pruefbaeume = ExitStack()
+_testverzeichnisse = ExitStack()
+
+
+def tempverzeichnis(prefix: str) -> Path:
+    """Sofort registrieren: auch Fehler vor Rueckgabe oder yield raeumen auf."""
+    return Path(_testverzeichnisse.enter_context(tempfile.TemporaryDirectory(prefix=prefix)))
 
 
 def _git(repo: Path, *args: str) -> bytes:
@@ -76,8 +81,7 @@ def pruefbaum(repo: Path) -> Path:
 
 @lru_cache(maxsize=4)
 def _pruefbaum(repo: Path, commit: str, offen: tuple) -> Path:
-    ziel = Path(_pruefbaeume.enter_context(
-        tempfile.TemporaryDirectory(prefix='suite-pruefbaum-'))) / 'repo'
+    ziel = tempverzeichnis('suite-pruefbaum-') / 'repo'
     _git(ziel.parent, 'clone', '--shared', '--no-hardlinks', str(repo), str(ziel))
     assert _git(ziel, 'rev-parse', 'HEAD').decode().strip() == commit
     # Zuerst alte Dateipfade entfernen: ein Elternpfad kann danach selbst
@@ -120,14 +124,15 @@ def _pruefbaum(repo: Path, commit: str, offen: tuple) -> Path:
     return ziel
 
 
-def raeume_pruefbaeume_auf() -> None:
-    """Nur die von diesem Prozess angelegten Kopien nach dem Testlauf entfernen."""
+def raeume_testverzeichnisse_auf() -> None:
+    """Nur die von diesem Prozess angelegten Testverzeichnisse am Laufende entfernen."""
     _pruefbaum.cache_clear()
-    _pruefbaeume.close()
+    _exporte.cache_clear()
+    _testverzeichnisse.close()
 
 
 # Rueckfall auch fuer direkte Helfer-Prozesse ohne pytest-Sessionabschluss.
-atexit.register(raeume_pruefbaeume_auf)
+atexit.register(raeume_testverzeichnisse_auf)
 
 
 @lru_cache(maxsize=4)
@@ -137,7 +142,7 @@ def _exporte(repo: Path, commit: str) -> tuple[Path, Path, Path]:
     from rechner_pipeline.bestand.parquet_io import write_portfolio
     from tests.zugangsstrom import bestand_aus_zugangsstrom
 
-    ort = Path(tempfile.mkdtemp(prefix="suite-kernregression-"))
+    ort = tempverzeichnis("suite-kernregression-")
     config = ort / "bestand.toml"
     text = (repo / "plv/configs/bestand_klv.toml").read_text(encoding="utf-8")
     config.write_text(re.sub(r"^neuzugang_pro_jahr = \d+$", "neuzugang_pro_jahr = 1", text,

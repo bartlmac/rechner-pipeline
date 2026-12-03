@@ -139,10 +139,10 @@ def pytest_sessionstart(session) -> None:
 @pytest.hookimpl(trylast=True)
 def pytest_sessionfinish(session, exitstatus) -> None:
     """Hat sich der Baum waehrend des Laufs veraendert, ist der Lauf rot."""
-    from tests.kernregression_testhelfer import raeume_pruefbaeume_auf
+    from tests.kernregression_testhelfer import raeume_testverzeichnisse_auf
 
     # Auch jeder Worker besitzt Kopien; der Waechter gehoert nur dem Controller.
-    raeume_pruefbaeume_auf()
+    raeume_testverzeichnisse_auf()
     waechter = getattr(session.config, "_baumwaechter", None)
     if waechter is None:
         return
@@ -267,13 +267,12 @@ def _testbetriebsschluessel():
     funktionsweite Naht griffe. Tests, die den Zustand ohne Schluessel
     pruefen, setzen die Naht per monkeypatch auf None."""
     import json
-    import shutil
-    import tempfile
+    from tests.kernregression_testhelfer import tempverzeichnis
 
     from rechner_pipeline.betrieb import tageslauf as _tl
     from tests.freigabe_testschluessel import BETRIEBSKEY, betriebsordnung
 
-    verzeichnis = Path(tempfile.mkdtemp(prefix="betriebsschluessel-"))
+    verzeichnis = tempverzeichnis("betriebsschluessel-")
     schluessel = verzeichnis / "betrieb.key"
     schluessel.write_bytes(BETRIEBSKEY)
     schluessel.chmod(0o600)
@@ -291,10 +290,11 @@ def _testbetriebsschluessel():
     vorher_linie = _tl._STANDARD_LINIE
     _tl._STANDARD_BETRIEBSZEICHNUNG = (schluessel, ordnung)
     _tl._STANDARD_LINIE = linie
-    yield schluessel, ordnung
-    _tl._STANDARD_BETRIEBSZEICHNUNG = vorher
-    _tl._STANDARD_LINIE = vorher_linie
-    shutil.rmtree(verzeichnis, ignore_errors=True)
+    try:
+        yield schluessel, ordnung
+    finally:
+        _tl._STANDARD_BETRIEBSZEICHNUNG = vorher
+        _tl._STANDARD_LINIE = vorher_linie
 
 
 @pytest.fixture(autouse=True, scope="session")
