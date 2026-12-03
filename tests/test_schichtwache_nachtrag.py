@@ -140,9 +140,9 @@ def test_s01_inventar_sperrt_neue_datei_und_hoeheren_bestand(welt, schicht, ort)
 def test_s01_inventar_hat_eine_feste_grenze_statt_automatischer_erneuerung(welt, schicht):
     datei = welt / "src/rechner_pipeline/gates/_provenienz.py"
     datei.parent.mkdir(parents=True)
-    datei.write_text("import runpy\n" * 9)
+    datei.write_text("import runpy\n" * 11)
     _wache(schicht)
-    datei.write_text("import runpy\n" * 10)
+    datei.write_text("import runpy\n" * 12)
     with pytest.raises(AssertionError):
         _wache(schicht)
 

@@ -10,7 +10,7 @@ Knoten: system/architektur
 
 LADEINVENTAR = {
     "src/rechner_pipeline/gates/_provenienz.py": (
-        9, "Die Provenienzprüfung liest Git über subprocess und vergleicht Bytecode über marshal, Importmetadaten und compile ohne Codeausführung."),
+        11, "Die Provenienzprüfung liest Git über subprocess und vergleicht Bytecode über marshal, Importmetadaten und compile ohne Codeausführung; cache_from_source bestimmt den aktiven Cachepfad."),
     "src/rechner_pipeline/kern/tafeln.py": (
         2, "Der Tafelleser öffnet mit importlib.resources die mitgelieferten Datentafeln, keinen fremden Code."),
     "src/rechner_pipeline/ontologie/code_karte.py": (
