@@ -1064,7 +1064,7 @@ SKILL_TITEL = {
 #: dieselbe Verankerung wie ROLLEN_STAND (abgeglichen am 08.11.2026).
 SKILL_STAND = {
     "aktuartest-durchfuehren": "348cf6b0023a",
-    "author-rechner-toolbox-gate": "93ef99a9df93",
+    "author-rechner-toolbox-gate": "6d6094119025",
     "bereite-fachkonflikt-auf": "07237e41f06c",
     "dokumentiere-system": "dd8e77752879",
     "entwickle-im-zielsystem": "8bd93dd16a9f",
