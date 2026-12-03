@@ -34,3 +34,7 @@ kein fremder Code aus `src/`, `werkzeuge/` oder `system/` importiert oder
 lädt Cashflow. Interne Importe bleiben erlaubt. Fremde Bibliotheken wie
 pandas sind zulässig. Die Abhängigkeit von anderen Paketschichten entfällt,
 sodass der Code später unverändert in ein eigenes Paket gehoben werden kann.
+
+Die Summenprobe verlangt endliche numerische Beiträge. Nicht endliche
+Werte werden mit einer Fehlermeldung abgewiesen. Dieselbe numerische
+Spalte darf für Jahr und Beitrag angegeben werden.

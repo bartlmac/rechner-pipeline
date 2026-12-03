@@ -6,7 +6,6 @@ werkzeuge und system. Eigene interne Importe sind erlaubt.
 Knoten: system/architektur
 """
 
-import ast
 import hashlib
 import importlib.util
 from pathlib import Path
@@ -14,48 +13,28 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
+from tests.schichtwache import innerhalb, ladeziele
+
 WURZEL = Path(__file__).resolve().parents[1]
 LANDEPLATZ = WURZEL / "src" / "rechner_pipeline" / "cashflow"
 NACHBARN = ("src", "werkzeuge", "system")
 
 
-def _namen(quelle: str) -> list:
-    """Absolut importierte Modulnamen und alle Zeichenketten einer Datei.
-
-    Bei ``from a import b`` zaehlen ``a`` und ``a.b``, weil ``b`` ein
-    Untermodul sein kann (``from rechner_pipeline import cashflow``). Zeichenketten
-    zaehlen mit, damit ein Laden ueber importlib oder ueber einen Pfad nicht
-    an der Wache vorbeigeht. Relative Importe bleiben im eigenen Paket und
-    zaehlen nicht.
-    """
-    namen = []
-    for knoten in ast.walk(ast.parse(quelle)):
-        if isinstance(knoten, ast.Import):
-            namen += [a.name for a in knoten.names]
-        elif isinstance(knoten, ast.ImportFrom) and knoten.level == 0 and knoten.module:
-            namen.append(knoten.module)
-            namen += [f"{knoten.module}.{a.name}" for a in knoten.names]
-        elif (isinstance(knoten, ast.Constant) and isinstance(knoten.value, str)
-              and any(t in knoten.value for t in (".", "/", "\\"))):
-            namen.append(knoten.value)
-    return namen
-
-
 def _aus_dem_system(name: str) -> bool:
-    return (name == "rechner_pipeline" or name.startswith("rechner_pipeline.")) and not (
-        name == "rechner_pipeline.cashflow" or name.startswith("rechner_pipeline.cashflow."))
+    return innerhalb(name, "rechner_pipeline") and not innerhalb(name, "rechner_pipeline.cashflow")
 
 
 def _auf_den_landeplatz(name: str) -> bool:
-    n = name.replace("\\", "/")
-    return n == "cashflow" or n.startswith(("cashflow.", "rechner_pipeline.cashflow")) or "rechner_pipeline/cashflow" in n
+    return innerhalb(name, "rechner_pipeline.cashflow") or innerhalb(name, "cashflow")
 
 
 def befunde_w1(ordner: Path) -> list:
     """W1: Importe aus rechner_pipeline im Landeplatz."""
     return [f"{datei.relative_to(ordner)}: {name}"
             for datei in sorted(ordner.rglob("*.py"))
-            for name in _namen(datei.read_text(encoding="utf-8"))
+            for name in ladeziele(datei.read_text(encoding="utf-8"),
+                                  paket="rechner_pipeline.cashflow" +
+                                  "".join("." + p for p in datei.relative_to(ordner).parts[:-1]))
             if _aus_dem_system(name)]
 
 
@@ -65,7 +44,10 @@ def befunde_w2(wurzel: Path) -> list:
             for teil in NACHBARN
             for datei in sorted((wurzel / teil).rglob("*.py"))
             if not datei.is_relative_to(wurzel / "src" / "rechner_pipeline" / "cashflow")
-            for name in _namen(datei.read_text(encoding="utf-8"))
+            for name in ladeziele(datei.read_text(encoding="utf-8"),
+                                  paket=".".join(datei.relative_to(wurzel / teil).parts[:-1])
+                                  if teil == "src" else
+                                  ".".join(datei.relative_to(wurzel).parts[:-1]))
             if _auf_den_landeplatz(name)]
 
 
@@ -95,8 +77,8 @@ def test_w2_kein_nachbar_importiert_den_landeplatz():
 @pytest.mark.parametrize("quelle, gemeldet", [
     ("import rechner_pipeline.kern\n", ["rechner_pipeline.kern"]),
     ("from rechner_pipeline.bestand import parquet_io\n",
-     ["rechner_pipeline.bestand", "rechner_pipeline.bestand.parquet_io"]),
-    ("from rechner_pipeline import kern\n", ["rechner_pipeline", "rechner_pipeline.kern"]),
+     ["rechner_pipeline.bestand.parquet_io"]),
+    ("from rechner_pipeline import kern\n", ["rechner_pipeline.kern"]),
     ("import rechner_pipeline\n", ["rechner_pipeline"]),
     ("import importlib\nimportlib.import_module('rechner_pipeline.kern')\n",
      ["rechner_pipeline.kern"]),
@@ -113,12 +95,12 @@ def test_w1_laesst_fremde_bibliotheken_zu(tmp_path):
 
 
 @pytest.mark.parametrize("teil, quelle, gemeldet", [
-    ("src", "from rechner_pipeline.cashflow import probe\n", ["rechner_pipeline.cashflow", "rechner_pipeline.cashflow.probe"]),
+    ("src", "from rechner_pipeline.cashflow import probe\n", ["rechner_pipeline.cashflow.probe"]),
     ("src", "from rechner_pipeline import cashflow\n", ["rechner_pipeline.cashflow"]),
     ("werkzeuge", "from rechner_pipeline import cashflow as cf\n", ["rechner_pipeline.cashflow"]),
     ("werkzeuge", "import importlib.util\n"
                   "importlib.util.spec_from_file_location('p', 'src/rechner_pipeline/cashflow/probe.py')\n",
-     ["src/rechner_pipeline/cashflow/probe.py"]),
+     ["rechner_pipeline.cashflow.probe"]),
     ("system", "import cashflow.probe\n", ["cashflow.probe"]),
 ])
 def test_w2_meldet_einen_import_des_landeplatzes(tmp_path, teil, quelle, gemeldet):
@@ -190,7 +172,7 @@ def test_probe_nennt_nur_beobachtete_jahre_als_int_aufsteigend(tmp_path):
 
 def test_w1_erlaubt_eigene_interne_importe(tmp_path):
     (tmp_path / "modell.py").write_text(
-        "from . import probe\nimport rechner_pipeline.cashflow.probe\n", encoding="utf-8")
+        "from . import probe\nimport rechner_pipeline.cashflow.probe\nfrom rechner_pipeline import cashflow\n", encoding="utf-8")
     assert befunde_w1(tmp_path) == []
 
 
