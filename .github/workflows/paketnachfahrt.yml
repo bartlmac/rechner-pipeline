@@ -1,0 +1,25 @@
+# Getrennter manueller Lauf; der Pflicht-Check heißt weiterhin pytest.
+name: Paketnachfahrt auf Anforderung
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  paketnachfahrt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      PLV_TEST_VOLLNACHFAHRT: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pip install -e . --no-deps
+      - run: >-
+          python -m pytest -q -rs
+          tests/test_pakete.py::test_vollnachfahrt_und_einzelvertragliche_kernregression

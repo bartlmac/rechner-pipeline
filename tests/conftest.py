@@ -6,6 +6,12 @@ geworden. Dieses Modul macht Teillaeufe moeglich, ohne die Regel
 aufzuweichen: Die volle Suite bleibt die Commit-Vorbedingung, aber der
 Weg dorthin hat jetzt Zwischenstufen.
 
+Die Standard-Suite prüft die schnellen Paketbindungen. Historische Nachfahrt
+und Kernregression sind auf Anforderung sichtbar zugeschaltet, sonst mit Grund
+übersprungen: PLV_TEST_NACHFAHRWELT oder PLV_TEST_VOLLNACHFAHRT=1, alternativ
+der manuelle CI-Lauf „Paketnachfahrt auf Anforderung“. A-K2 verlangt weiterhin
+den Regressionsbeleg des Werkzeugs.
+
 **Zwei Achsen, beide abgeleitet.**
 
 1. *Knoten* (fachliche Linie) — aus der ``Knoten:``-Annotation im

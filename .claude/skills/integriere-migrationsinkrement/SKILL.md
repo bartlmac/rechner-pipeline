@@ -3,7 +3,9 @@ name: integriere-migrationsinkrement
 description: >-
   CI discipline for code changes to the target system during a running
   portfolio migration (ADR-007): small node-bound increments on short-lived
-  branches, landing only with the full suite green including every open and closed case's frozen reference values, human merge/acceptance. Trigger when a migration
+  branches, landing only with the full suite green including every open and closed case's frozen reference values, human merge/acceptance.
+  Standard suite checks package bindings; replay and kernel regression run on request;
+  A-K2 requires the tool's regression evidence. Trigger when a migration
   requires a code change (kernel, transformation catalog, valuation API)
   or when integrating any increment while one or more migration cases are
   open. Skip for: the content of the change itself
@@ -92,6 +94,14 @@ knotengebundener Inkremente, nie ein langlebiger Branch.
 - Zwei offene Fälle beanspruchen denselben Knoten.
 
 ## Kernregression (A-128, Weg B)
+
+Die Standard-Suite prüft die schnellen Paketbindungen. Nachfahrt und
+Kernregression laufen auf Anforderung: `PLV_TEST_NACHFAHRWELT` nennt eine
+vollständig nachgefahrene Wegwerf-Welt, `PLV_TEST_VOLLNACHFAHRT=1` fordert
+einen neuen vollständigen Aufbau an. Sonst bleibt der schwere Test sichtbar
+mit Grund übersprungen. Der manuelle CI-Lauf heißt
+`Paketnachfahrt auf Anforderung`. Die Kernabnahme A-K2 verlangt weiterhin
+den Regressionsbeleg des Werkzeugs.
 
 Vor A-K2 zwei saubere, ganze lokale Codebäume bereitstellen. ALT ist bei
 einer Nachfahrwelt der NACH-Commit ihres Pakets. NEU ist der vorgeschlagene

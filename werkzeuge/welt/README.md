@@ -393,7 +393,11 @@ Die Paketsuite kann eine ausdrücklich benannte, bereits vollständig
 nachgefahrene Wegwerf-Welt unter `/tmp` wiederverwenden
 (`PLV_TEST_NACHFAHRWELT`). Sie prüft dabei jedes Originalergebnis, beide
 historischen Bäume und sämtliche Paketbytes erneut. Die Kernregression wird
-für jeden heutigen Stand neu gefahren. Ohne diese Eingabe fährt die Suite
-die ganze historische Nachfahrt selbst, mit eigenen Schlüsseln ausschließlich
-im äußeren temporären Behälter. Dafür muss die lokale Git-Geschichte die
-beiden gebundenen Commits enthalten; CI lädt sie vollständig.
+für jeden so angeforderten heutigen Stand neu gefahren. Alternativ fordert
+`PLV_TEST_VOLLNACHFAHRT=1` die ganze historische Nachfahrt an, mit eigenen
+Schlüsseln ausschließlich im äußeren temporären Behälter. Ohne beide Variablen
+bleibt der schwere Test sichtbar mit Grund übersprungen; die Standard-Suite
+prüft die schnellen Bindungen. Der manuelle CI-Lauf heißt
+`Paketnachfahrt auf Anforderung`. Die Kernabnahme A-K2 verlangt weiterhin den
+Regressionsbeleg des Werkzeugs. Für die schnellen Bindungen muss bereits die
+lokale Git-Geschichte beide gebundenen Commits enthalten; CI lädt sie vollständig.

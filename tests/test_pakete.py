@@ -145,12 +145,16 @@ def test_vollnachfahrt_und_einzelvertragliche_kernregression(tmp_path):
     PLV_TEST_NACHFAHRWELT darf eine zuvor vollstaendig gefahrene Wegwerf-Welt
     unter /tmp nennen. Alle Paket-/Baum-/Ergebnisbytes werden erneut geprueft;
     die numerische Regression wird fuer jeden heutigen Kern neu ausgefuehrt.
-    Ohne diese explizite Eingabe wird die Welt hier vollstaendig aufgebaut.
+    PLV_TEST_VOLLNACHFAHRT=1 fordert stattdessen den vollständigen Aufbau an.
+    Ohne beide Anforderungen bleibt dieser Test sichtbar übersprungen.
     """
+    vorgeschlagen = os.environ.get("PLV_TEST_NACHFAHRWELT")
+    if not vorgeschlagen and os.environ.get("PLV_TEST_VOLLNACHFAHRT") != "1":
+        pytest.skip("Nachfahrt und Kernregression auf Anforderung: PLV_TEST_NACHFAHRWELT "
+                    "oder PLV_TEST_VOLLNACHFAHRT=1 setzen; CI-Lauf: Paketnachfahrt auf Anforderung")
     paket = PAKETE / "baldrian-klv-tg2015-fall3"
     env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "PYTHON": sys.executable,
            "BAUM": str(REPO), "PYTHONPATH": str(REPO / "src")}
-    vorgeschlagen = os.environ.get("PLV_TEST_NACHFAHRWELT")
     if vorgeschlagen:
         welt = Path(vorgeschlagen).resolve()
         assert welt.is_relative_to(Path(tempfile.gettempdir()).resolve()), "nur Wegwerf-Welten"

@@ -80,6 +80,13 @@ tatsächlich geänderte Fallergebnisse führen nach menschlicher Entscheidung
 zum Neufesthalten (ADR-027, Nachtrag 03.12.2026). Die Ergebnisprüfsummen
 bleiben bei einer bloßen Ergänzung der Paketbindung unverändert.
 
+Die Standard-Suite prüft die schnellen Bindungen. Nachfahrt und Kernregression
+laufen auf Anforderung: `PLV_TEST_NACHFAHRWELT` nennt eine vollständig
+nachgefahrene Wegwerf-Welt, `PLV_TEST_VOLLNACHFAHRT=1` fordert einen neuen
+vollständigen Aufbau an. Sonst erscheint der schwere Test mit Grund als
+übersprungen. Der manuelle CI-Lauf heißt `Paketnachfahrt auf Anforderung`.
+Die Kernabnahme A-K2 verlangt weiterhin den Regressionsbeleg des Werkzeugs.
+
 ## Die Pakete
 
 | Paket | Fall | Lieferung | Stand davor | Stand danach |

@@ -152,6 +152,14 @@ Regression ersetzt sie nicht. Die besondere Kernregression legt zusätzlich
 die Wirkung auf jeden Vertrag des ausdrücklich benannten Vollbestands vor.
 Die Frage nach dem maßgeblichen Abnahmebestand entscheidet der Mensch.
 
+Die Standard-Suite prüft die schnellen Paketbindungen. Historische Nachfahrt
+und Kernregression laufen auf ausdrückliche Anforderung und in einem eigenen
+manuell ausgelösten CI-Lauf; sonst erscheint der schwere Test sichtbar als
+übersprungen mit Grund. Die automatische Vollnachfahrt ohne vorbereitete Welt
+verlängerte die Standardprüfung um rund vierzig Minuten. Diese umkehrbare
+Aufteilung vom 03.12.2026 ändert weder Bindungsprüfungen noch die fachliche
+Abnahme: A-K2 verlangt weiterhin den Regressionsbeleg des Werkzeugs.
+
 Die Nachfahrbindung und die gezeichneten Gegenstände sind getrennte
 Prüfungen: Ein Commit identifiziert den ausführbaren Baum, Fingerabdrücke
 seinen Kern und sein Tarifwerk. Die Ergänzung der Paketmetadaten ändert

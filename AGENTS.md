@@ -171,6 +171,13 @@ does not extend source access, gate authority, or mandate/write rights.
   changes during a migration are small node-bound increments; landing
   requires the full suite green including every case's frozen reference values.
 
+- The standard suite checks the fast package bindings. Full historical replay
+  and kernel regression run on request: set `PLV_TEST_NACHFAHRWELT` to a prepared
+  disposable world or `PLV_TEST_VOLLNACHFAHRT=1` to build one. Otherwise the heavy
+  test is visibly skipped with its reason. The manual CI workflow is
+  `Paketnachfahrt auf Anforderung`; A-K2 still requires the tool's regression
+  evidence. The standard CI keeps full Git history for the fast bindings.
+
 ## Common Commands
 
 - Install for development (the same pinned way CI uses; `pip install -e
