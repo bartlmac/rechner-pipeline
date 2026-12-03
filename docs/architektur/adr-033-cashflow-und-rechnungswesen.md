@@ -31,8 +31,8 @@ die gewünschte Unabhängigkeit wäre damit nicht hergestellt.
 Für den Soll-Export wäre auch ein Ort in `bestand/` möglich. Er würde
 Führung und Abschlusskonsumenten vermischen und eine zusätzliche innere
 Grenze brauchen. Eigene Schichten machen die erlaubten Zugriffe sichtbar.
-Eine sofortige Aufteilung in getrennte Pakete oder Repositorys wäre
-aufwendiger und ist weiterhin nicht entschieden.
+Eine sofortige Aufteilung in getrennte Pakete oder Repositorys wird
+zugunsten des unten festgelegten Wegs zur Trennung nicht gewählt.
 
 ## Entscheidung
 
@@ -47,6 +47,24 @@ ansprechen. Er hat eine eigene Schicht, einen eigenen Vertrag zum
 KI-System und eine eigene Wache. Zwischen Anwendungsfällen gibt es keine
 Importe. Die folgenden Orte und erlaubten lesenden Kanten konkretisieren
 diese Regeln für die PLV. Sie erweitern keinen Vertrag des KI-Systems.
+
+### Schutzumfang und Weg zur Trennung
+
+**Entschieden vom Maintainer am 03.12.2026.**
+
+1. Jetzt gelten die gebauten Wachen als Übergang. Sie schützen vor
+   versehentlicher Kopplung im gemeinsamen Paket; eine Garantie gegen
+   absichtliche Umgehung geben sie nicht. Diese bleibt Sache des Reviews.
+2. Als Nächstes folgt der Vertrag zwischen KI-System und Cashflow,
+   gebaut wie der Zielvertrag in [ADR-030](adr-030-zielvertrag-der-plv.md).
+3. Eine physische Trennung folgt erst, wenn Trennung erzwungen statt nur
+   verboten werden soll: eigener Prozess oder eigene Umgebung, mit einem
+   Vertrag über eine echte Grenze. Dann gilt sie für alle Komponenten,
+   nicht nur für Cashflow.
+
+Nur die Schichtenkarte ohne Zusatzwache und eine zusätzliche Laufzeitprobe
+sind nicht gewählt. Ein eigenes installierbares Paket ist eine Form des
+dritten Schritts.
 
 ### Cashflow als System der PLV
 
@@ -223,9 +241,10 @@ Nicht zugesagt ist Schutz gegen absichtliche Umgehung durch Reflexion,
 durch Ladefunktionen erlaubter Bibliotheken, durch berechnete Namen oder
 Datenfluss zwischen Dateien. Es gibt keine allgemeine Datenfluss-, Scope-
 oder Ausführungsanalyse. Absichtliche Umgehung bleibt Aufgabe des Reviews.
-Der Code Owner entscheidet im Review, ob dieser Schutzumfang für den
-gemeinsamen Paketbaum genügt. Gegenproben rufen die ursprünglichen Wachen
-auf und belegen tatsächliche Ladungen. Die vorhandene Code-Karte bleibt
+Der Maintainer hat diesen Schutzumfang am 03.12.2026 als Übergang gewählt;
+der weitere Weg steht unter „Schutzumfang und Weg zur Trennung“.
+Gegenproben rufen die ursprünglichen Wachen auf und belegen tatsächliche
+Ladungen. Die vorhandene Code-Karte bleibt
 als zusätzliche Paketwache erhalten.
 
 Die numerischen Regressionstests verwenden echte Parquet-Dateien.
@@ -240,13 +259,15 @@ unverändert.
 
 ## Lücken und bewusst nicht Bestandteil
 
-Ein Vertrag zwischen KI-System und Cashflow fehlt. Sein Umfang und seine
-Fähigkeiten werden später eigens entschieden; heute ist Cashflow über
-das KI-System noch nicht ansprechbar.
+Ein Vertrag zwischen KI-System und Cashflow fehlt. Er folgt als nächster
+Schritt nach ADR-030; sein Umfang und seine Fähigkeiten werden dabei
+eigens festgelegt. Heute ist Cashflow über das KI-System noch nicht
+ansprechbar.
 
 System und Objekt liegen weiterhin im selben Python-Paket. Die logische
 Trennung durch Vertrag und Wache ist keine physische Paketteilung. Eine
-solche Teilung bleibt ein eigener Schritt, kein Ergebnis dieses Auftrags.
+solche Trennung folgt bei Bedarf für alle Komponenten gemäß der oben
+festgehaltenen Entscheidung; sie ist kein Ergebnis dieses Auftrags.
 
 Nicht gebaut werden ein Cashflow-Rechenwerk, ein Finanzabschluss,
 Dateischemata, Bereichssätze oder Simulationserzeuger. Auch das Format des

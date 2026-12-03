@@ -188,3 +188,15 @@ Tests auch statisch lesbare Ladezugriffe aus `werkzeuge/` und `system/`.
 Das erweitert die Reichweite für diese Anwendungsgrenzen, nicht die
 Schichtenkarte für sämtliche externen Werkzeuge. Simulationswerkzeuge
 gehören weiter zur PLV als Ganzem auf Ebene 4.
+
+## Nachtrag 2026-12-03 (ADR-033)
+
+Komponenten sprechen über Verträge. Die Wachen der Schichtenkarte und die
+Zusatzwachen sichern innerhalb des gemeinsamen Pakets gegen versehentliche
+Kopplung; absichtliche Umgehung bleibt Sache des Reviews. Der Maintainer
+hat diesen Schutz am 03.12.2026 als Übergang gewählt. Als Nächstes folgt
+der Cashflow-Vertrag nach dem Muster des Zielvertrags (ADR-030). Eine
+Sandbox kommt erst, wenn Trennung erzwungen werden soll, und dann für
+alle Komponenten gemeinsam. Den Weg hält
+[ADR-033](adr-033-cashflow-und-rechnungswesen.md#schutzumfang-und-weg-zur-trennung)
+fest.
