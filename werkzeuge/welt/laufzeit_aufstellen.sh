@@ -79,7 +79,7 @@ else
     || halt "der Baum auf dem Nachfahrstand liess sich nicht anlegen ($NACHBAUM)"
   printf '%s %s %s %s\n' "$PAKET_SHA" "$VOR" "$NACH" "$KERNSTAND_SHA256" > "$WELT/nachfahrbindung" || exit 1
   BAUM="$VORBAUM" PYTHON="$PY" SCHLUESSEL="${SCHLUESSEL:-$HOME/.plv-schluessel/$(basename "$WELT")}" \
-    bash "$VORBAUM/werkzeuge/welt/welt_aufstellen.sh" "$WELT" || exit 1
+    bash "$NACHBAUM/werkzeuge/welt/welt_aufstellen.sh" "$WELT" || exit 1
 fi
 
 echo "Stand des Falls: $NACH ($NACHBAUM)"

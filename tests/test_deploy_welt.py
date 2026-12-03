@@ -1229,6 +1229,35 @@ def test_je_welt_ein_eigenes_schluesselverzeichnis(tmp_path, baum, system):
         assert _einstellung(tmp_path / name, "VORSTAND_KEY") == str(ort / "vorstand.key")
 
 
+def test_aufsteller_kommt_aus_nach_auch_wenn_vor_keine_weltwerkzeuge_traegt(tmp_path, baum, system):
+    skript, spur, _ = system
+    # Wie im echten VOR-Commit: das System und seine Config existieren,
+    # die Weltwerkzeuge wurden erst spaeter hinzugefuegt.
+    helfer = tmp_path / "nachfahrhelfer"
+    (baum / "werkzeuge").rename(helfer)
+    config = baum / "plv/configs/bestand_gesamt.toml"
+    config.write_text("# Config vor dem Fall\n")
+    _git(baum, "add", "-u", "werkzeuge", "plv/configs/bestand_gesamt.toml")
+    _git(baum, "commit", "--quiet", "-m", "Historischer Vorzustand ohne Weltwerkzeuge")
+    vor = subprocess.run(["git", "-C", str(baum), "rev-parse", "HEAD"],
+                         capture_output=True, text=True, check=True).stdout.strip()
+    shutil.copytree(helfer, baum / "werkzeuge")
+    config.write_text("# Config nach dem Fall\n")
+    _git(baum, "add", "werkzeuge", "plv/configs/bestand_gesamt.toml")
+    _git(baum, "commit", "--quiet", "-m", "Nachfahrstand mit seinen Weltwerkzeugen")
+    welt = tmp_path / "laufzeit"
+    paket = _paket(tmp_path, REZEPT_LAUFZEIT, stand=vor)
+    lauf = _laufzeit(welt, paket, baum, tmp_path, skript, "--bis", "mitte")
+    assert lauf.returncode == 0, lauf.text
+    vorbaum, nachbaum = welt / "baum-vor", welt / "baum-nach"
+    assert not (vorbaum / "werkzeuge").exists()
+    aufrufe = spur.read_text().splitlines()
+    assert len(aufrufe) > 8 and all(z.startswith(f"{vorbaum}/src | ") for z in aufrufe)
+    assert (welt / "daten/configs/bestand.toml").read_text() == "# Config vor dem Fall\n"
+    assert _einstellung(welt, "STELLUNGNAHME") == str(nachbaum / "werkzeuge/welt/stellungnahme-tbox-020.json")
+    assert (nachbaum / "faelle/probe/spur").read_text() == "# Config nach dem Fall\n"
+
+
 @pytest.mark.parametrize("aenderung", ["nach_fehlt", "kern_falsch", "doppelt", "fremder_nach"])
 def test_ungueltige_nachfahrbindung_haelt_vor_dem_fall(tmp_path, welt, baum, aenderung):
     paket = _paket(tmp_path, 'schritt "Fall anlegen" mkdir -p faelle/probe\n')
