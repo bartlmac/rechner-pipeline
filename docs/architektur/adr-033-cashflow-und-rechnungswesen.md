@@ -154,7 +154,11 @@ prüfen sie jeden AST-Import gegen eine Erlaubnisliste: eigene Module,
 die ausdrücklich erlaubten Kanten der Schichtenkarte und die benannten
 externen Module in `tests/schichtregeln.py`. Diese zentrale Liste enthält
 nur die fünf vorhandenen Direktabhängigkeiten der Summenprobe und je
-Eintrag einen Begründungssatz. Erlaubt sind das benannte Modul und Symbole
+Eintrag einen Begründungssatz. Zusätzlich erlaubt ein gesonderter
+Symboleintrag ausschließlich `from __future__ import annotations` für
+später ausgewertete Typannotationen, keinen pauschalen Import von
+`__future__` oder weiterer Compileranweisungen. Erlaubt sind das benannte
+Modul und Symbole
 daraus; beliebige Untermodule sind nicht pauschal freigegeben. Aliase
 ändern die Erlaubnis nicht, nicht auflösbare relative Importe sind Befunde.
 Ein statischer Test macht jede Erweiterung sichtbar. Die dort benannten
@@ -169,7 +173,10 @@ und Prozesspools sowie bekannte native Lade- und Interpreter-APIs.
 Das ist ein endlicher Katalog; die Implementierung steht in
 `tests/schichtwache.py`. Das Symbolvokabular der bisherigen Importlader
 liest nur bekannte Standardbibliothek-Namensräume von CPython 3.11,
-keinen Prüflingscode. Ein erklärender Datenschlüssel `code` ist keine
+keinen Prüflingscode. Sternimporte aus Namensräumen mit gezählten
+Mechanismen werden konservativ als eine Nennung inventarisiert, ohne
+ihre Exporte auszuführen oder einzeln aufzulösen. Ein erklärender
+Datenschlüssel `code` ist keine
 Nennung des gleichnamigen Moduls; ein Import dieses Moduls wird erfasst.
 
 `tests/ladeinventar.py` hält je vorhandener Datei die gemessene Zahl
@@ -182,6 +189,12 @@ beweist weder unveränderte Bedeutung noch erlaubte Verwendung.
 Die Zielauflösung erkennt statische Importnamen und literale Argumente
 unterstützter Lader, auch relative Modulziele, Tupelbindungen mit
 Sternziel, Parameterdefaults und literale `**`-Schlüsselwörter.
+Literale Positionssterne und Schlüsselwortabbildungen werden für alle
+unterstützten Lader vor der Zielprüfung gemeinsam normalisiert. Nicht
+statisch auswertbare
+Sternargumente erkannter Lader erzeugen einen ausdrücklichen Befund;
+mehrwertige Mengen gelten wegen ihrer unbestimmten Reihenfolge nicht
+als statisch entpackbar.
 Spätere Aliasneubelegungen löschen frühere Laderursprünge nicht.
 Bekannte kurze Schichtnamen zählen als intern; ganze Namenssegmente
 unterscheiden Geschwisterpakete. Identische Reexporte derselben

@@ -141,12 +141,13 @@ def test_verwandte_mechanismen_erhoehen_fremdes_inventar(welt, quelle):
 
 
 def test_erlaubnisliste_und_builtinliste_werden_nicht_unbemerkt_erweitert():
-    from tests.schichtregeln import AUSFUEHRUNGS_BUILTINS, EXTERNE_IMPORTE
+    from tests.schichtregeln import AUSFUEHRUNGS_BUILTINS, EXTERNE_IMPORTE, SYMBOL_IMPORTE
 
     # Bewusste statische Ratsche: eine Policyerweiterung braucht einen sichtbaren Testdiff.
     assert set(EXTERNE_IMPORTE) == {"fractions", "math", "pathlib", "typing", "pandas"}
+    assert set(SYMBOL_IMPORTE) == {"__future__.annotations"}
     assert set(AUSFUEHRUNGS_BUILTINS) == {"__import__", "exec", "eval", "compile", "breakpoint", "help"}
-    for grund in [*EXTERNE_IMPORTE.values(), *AUSFUEHRUNGS_BUILTINS.values()]:
+    for grund in [*EXTERNE_IMPORTE.values(), *SYMBOL_IMPORTE.values(), *AUSFUEHRUNGS_BUILTINS.values()]:
         assert len(grund.split()) >= 7 and grund.endswith(".")
 
 

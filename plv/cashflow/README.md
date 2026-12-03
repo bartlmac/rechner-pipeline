@@ -32,7 +32,10 @@ Die Schichtenkarte und die ursprünglichen Cashflow-/Rechnungswesenwachen
 prüfen die Importgrenzen. Cashflow darf innerhalb des Pakets nur eigene
 Module statisch importieren. Für externe Importe gilt die zentrale
 [Erlaubnisliste](../../tests/schichtregeln.py) mit den fünf vorhandenen
-Direktabhängigkeiten der Probe und einem Satz je Eintrag. Benannte Symbole
+Direktabhängigkeiten der Probe und einem Satz je Eintrag. Ein gesonderter
+Symboleintrag erlaubt ausschließlich `from __future__ import annotations`
+für später ausgewertete Typannotationen, keine weiteren Future-Importe.
+Benannte Symbole
 aus diesen Modulen sind erlaubt, beliebige Untermodule nicht pauschal.
 Die internen lesenden Kanten der drei Rechnungswesenschichten kommen aus
 der Schichtenkarte. Aliase erhalten keine weiteren Rechte; nicht
@@ -44,6 +47,11 @@ Außerhalb der vier geschützten Schichten gelten die Zielauflösung für
 lesbare Argumente der in ADR-033 benannten APIs und das Inventar bekannter
 Mechanismen. Der Katalog erfasst auch Serialisierung, Unterprozesse und
 Bytecode sowie verwandte bekannte native Lade- und Interpreter-APIs.
+Sternimporte entsprechender Namensräume zählen konservativ einmal, ohne
+deren Exporte auszuführen oder einzeln aufzulösen. Literale Positionssterne
+und Schlüsselwortabbildungen werden vor der Zielprüfung normalisiert;
+nicht statisch auswertbare
+Sternargumente erkannter Lader werden ausdrücklich gemeldet.
 `tests/ladeinventar.py` nennt je Datei die gemessene Anzahl und einen
 Begründungssatz. Neue Dateien oder höhere Zahlen machen die ursprünglichen
 Wachen rot, bis ein Mensch den Eintrag ergänzt. Keine automatische

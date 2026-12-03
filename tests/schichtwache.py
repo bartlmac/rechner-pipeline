@@ -4,7 +4,10 @@ Geschützte Schichten: AST-Importe nur gemäß Schichtenkarte und zentraler
 Erlaubnisliste in tests.schichtregeln; benannte Ausführungsbuiltins sind
 per Name verboten. Außerhalb: lesbare Zielargumente unterstützter APIs
 und ein Inventar bekannter Mechanismen, auch Serialisierung, Unterprozesse
-und Bytecode. Neue Dateien/höhere Zahlen brauchen menschliche Ergänzung;
+und Bytecode. Sternimporte bekannter Namensräume zählen konservativ.
+Literale Positionssterne werden normalisiert; nicht auswertbare Sternargumente
+erkannter Lader werden ausdrücklich gemeldet. Die benannte Compileranweisung
+__future__.annotations ist erlaubt. Neue Dateien/höhere Zahlen brauchen menschliche Ergänzung;
 gleiche Zahlen beweisen keine unveränderte Bedeutung.
 
 Schutz vor versehentlicher Kopplung. Keine Garantie gegen absichtliche
@@ -36,7 +39,7 @@ import zipimport
 from importlib.util import resolve_name
 
 from rechner_pipeline.ontologie.code_karte import SCHICHT_ERLAUBT
-from tests.schichtregeln import AUSFUEHRUNGS_BUILTINS, EXTERNE_IMPORTE
+from tests.schichtregeln import AUSFUEHRUNGS_BUILTINS, EXTERNE_IMPORTE, SYMBOL_IMPORTE
 
 # Die Referenzumgebung ist CPython 3.11. Der alte Importursprung gehört
 # ebenfalls zum Verbot; seine Deprecation ist kein Fehler des Prüflings.
@@ -188,6 +191,16 @@ def _mechanismusname(name):
             or any(innerhalb(name, symbol) for symbol in MECHANISMUS_SYMBOLE)
             or innerhalb(name, "sys.modules")
             or name in {"sys.__dict__", "sys.__getattribute__"} or name.split(".")[-1] in LADEATTRIBUTE | AUSFUEHRUNG)
+
+
+def _mechanismus_namespace(namespace):
+    """Sternimporte bekannter Namensräume zählen konservativ einmal.
+
+    Gezählt wird der Import, ohne die verfügbaren Exporte auszuführen oder
+    einzeln aufzulösen. Unbekannte Unternamensräume sind nicht freigegeben.
+    """
+    return (_mechanismusname(namespace + ".*") or namespace in {"sys", "builtins"}
+            or any(innerhalb(symbol, namespace) for symbol in MECHANISMUS_SYMBOLE))
 
 
 # Symbolstrings sind exakte Namen, keine Präfixsuche in Dateinamen.
@@ -410,7 +423,7 @@ def mechanismen(quelle):
             for a in n.names:
                 pfad = (n.module or "") + "." + a.name
                 if not n.level and (_mechanismusname(pfad)
-                                    or pfad in {"sys.*", "builtins.*"}):
+                                    or (a.name == "*" and _mechanismus_namespace(n.module or ""))):
                     treffer[(a.lineno, a.col_offset)] = pfad
         elif isinstance(n, (ast.Name, ast.Attribute)):
             wert = {p for p in namen(n) if _mechanismusname(p)}
@@ -460,7 +473,8 @@ def importbefunde(quelle, *, schicht, paket):
                 teile = ziel.split(".")
                 erlaubt = len(teile) > 1 and teile[1] in SCHICHT_ERLAUBT[schicht]
             else:
-                erlaubt = basis in EXTERNE_IMPORTE
+                erlaubt = (basis in EXTERNE_IMPORTE or
+                           (isinstance(n, ast.ImportFrom) and ziel in SYMBOL_IMPORTE))
             if not erlaubt:
                 befunde.append((n.lineno, ziel))
     return sorted(set(befunde))
@@ -493,11 +507,16 @@ def inventarbefunde(wurzel):
     return befunde
 
 
-def ladeziele(quelle, *, paket=""):
-    """Zielnamen einer Quelldatei; relative Importe beziehen sich auf paket."""
+def ladeanalyse(quelle, *, paket=""):
+    """Ziele und ausdrückliche Befunde nicht auswertbarer Sternargumente.
+
+    Literale Positions- und Schlüsselwortentpackung wird ohne Ausführung normalisiert. Relative
+    Importe beziehen sich auf paket; gewöhnliche berechnete Namen bleiben
+    außerhalb der zugesagten Zielauflösung.
+    """
     baum = ast.parse(quelle)
     aufrufnamen = _namensmengen(baum)
-    aliase, werte, ziele = {}, {}, set()
+    aliase, werte, ziele, befunde = {}, {}, set(), set()
     bindungen = list(_bindungen(baum))
     definitionen = dict(bindungen)
 
@@ -536,6 +555,51 @@ def ladeziele(quelle, *, paket=""):
                 aliase[ziel] = name
         if vorher == (werte, aliase):
             break
+    def literaler_knoten(n, besucht=frozenset()):
+        n = aufloesen(n)
+        if id(n) in besucht:
+            raise ValueError("zyklische Literalbindung")
+        besucht = besucht | {id(n)}
+        if isinstance(n, (ast.List, ast.Tuple)):
+            return type(n)(elts=positionen(n.elts, literal=True, besucht=besucht), ctx=ast.Load())
+        if isinstance(n, ast.Dict):
+            keys, values = [], []
+            for k, v in zip(n.keys, n.values):
+                v = literaler_knoten(v, besucht)
+                if k is None:
+                    if not isinstance(v, ast.Dict):
+                        raise ValueError("keine literale Schlüsselwortabbildung")
+                    keys.extend(v.keys)
+                    values.extend(v.values)
+                else:
+                    keys.append(literaler_knoten(k, besucht))
+                    values.append(v)
+            n = ast.Dict(keys=keys, values=values)
+        elif isinstance(n, ast.Set):
+            n = ast.Set(elts=[literaler_knoten(e, besucht) for e in n.elts])
+        else:
+            wert = _literal(n, werte, aliase)
+            if wert is not None:
+                return ast.Constant(value=wert)
+        ast.literal_eval(n)  # Nur Python-Literale, keine Ausführung von Prüflingscode.
+        return n
+
+    def positionen(elemente, *, literal=False, besucht=frozenset()):
+        ergebnis = []
+        for arg in elemente:
+            if not isinstance(arg, ast.Starred):
+                ergebnis.append(literaler_knoten(arg, besucht) if literal else arg)
+                continue
+            knoten = literaler_knoten(arg.value, besucht)
+            if isinstance(knoten, (ast.List, ast.Tuple)):
+                ergebnis.extend(knoten.elts)
+                continue
+            wert = ast.literal_eval(knoten)
+            if not isinstance(wert, (str, bytes, dict, set)) or isinstance(wert, set) and len(wert) > 1:
+                raise ValueError("keine deterministisch entpackbare literale Folge")
+            ergebnis.extend(ast.parse(repr(v), mode="eval").body for v in wert)
+        return ergebnis
+
     for n in ast.walk(baum):
         if not isinstance(n, ast.Call):
             continue
@@ -550,22 +614,6 @@ def ladeziele(quelle, *, paket=""):
                 name = "bootstrap_import"
             if name.split(".")[-1] == "__import__":
                 name = "__import__"
-            argumente = {}
-            def schluesselwoerter(wert):
-                wert = aufloesen(wert)
-                if isinstance(wert, ast.Dict):
-                    for k, v in zip(wert.keys, wert.values):
-                        if k is None:
-                            schluesselwoerter(v)
-                        else:
-                            name = _literal(k, werte, aliase)
-                            if name is not None:
-                                argumente[name] = v
-            for k in n.keywords:
-                if k.arg is None:
-                    schluesselwoerter(k.value)
-                else:
-                    argumente[k.arg] = k.value
             dateilader = {
                 "importlib.util.spec_from_file_location": (1, "location"),
                 "importlib.machinery.SourceFileLoader": (1, "path"),
@@ -573,39 +621,65 @@ def ladeziele(quelle, *, paket=""):
                 "importlib.machinery.ExtensionFileLoader": (1, "path"),
                 "runpy.run_path": (0, "path_name"),
             }
+            modullader = {"importlib.import_module", "__import__", "builtins.__import__", "importlib.__import__",
+                           "runpy.run_module", "bootstrap_import", "pkgutil.resolve_name"}
+            if name not in dateilader and name not in modullader:
+                continue
+            try:
+                args = positionen(n.args)
+            except (ValueError, TypeError, SyntaxError):
+                befunde.add((n.lineno, f"Sternargument von {name} nicht statisch auswertbar"))
+                continue
+            argumente = {}
+            try:
+                for k in n.keywords:
+                    if k.arg is not None:
+                        argumente[k.arg] = k.value
+                        continue
+                    wert = literaler_knoten(k.value)
+                    if not isinstance(wert, ast.Dict):
+                        raise ValueError("keine literale Schlüsselwortabbildung")
+                    for key, value in zip(wert.keys, wert.values):
+                        key = ast.literal_eval(key)
+                        if not isinstance(key, str):
+                            raise ValueError("Schlüsselwort ist keine Zeichenkette")
+                        argumente[key] = value
+            except (ValueError, TypeError, SyntaxError):
+                befunde.add((n.lineno, f"Sternargument von {name} nicht statisch auswertbar"))
+                continue
             if name in dateilader:
                 position, schluessel = dateilader[name]
-                arg = n.args[position] if len(n.args) > position else argumente.get(schluessel)
+                arg = args[position] if len(args) > position else argumente.get(schluessel)
                 pfad = _literal(arg, werte, aliase)
                 if pfad is not None:
                     ziele.add(_normalisiere(pfad, code=True))
                 continue
-            if name not in {"importlib.import_module", "__import__", "builtins.__import__", "importlib.__import__", "runpy.run_module", "bootstrap_import", "pkgutil.resolve_name"}:
+            if name not in modullader:
                 continue
-            arg = n.args[0] if n.args else argumente.get("mod_name" if name == "runpy.run_module" else "name")
+            arg = args[0] if args else argumente.get("mod_name" if name == "runpy.run_module" else "name")
             ziel = _literal(arg, werte, aliase)
             if ziel is None:
                 continue
             if name == "pkgutil.resolve_name":
                 ziel = ziel.split(":", 1)[0]
             if bootstrap and gcd_import:
-                levelarg = n.args[2] if len(n.args) > 2 else argumente.get("level")
+                levelarg = args[2] if len(args) > 2 else argumente.get("level")
                 levelarg = aufloesen(levelarg)
                 level = levelarg.value if isinstance(levelarg, ast.Constant) else 0
                 if isinstance(level, int) and level > 0:
-                    basis = n.args[1] if len(n.args) > 1 else argumente.get("package")
+                    basis = args[1] if len(args) > 1 else argumente.get("package")
                     try:
                         ziel = resolve_name("." * level + ziel, _literal(basis, werte, aliase))
                     except (ImportError, ValueError, AttributeError):
                         continue
             builtin = name in {"__import__", "builtins.__import__", "importlib.__import__"}
             if builtin:
-                levelarg = n.args[4] if len(n.args) > 4 else argumente.get("level")
+                levelarg = args[4] if len(args) > 4 else argumente.get("level")
                 levelarg = aufloesen(levelarg)
                 level = levelarg.value if isinstance(levelarg, ast.Constant) else 0
                 if isinstance(level, int) and level > 0:
                     basis = paket
-                    globalsarg = n.args[1] if len(n.args) > 1 else argumente.get("globals")
+                    globalsarg = args[1] if len(args) > 1 else argumente.get("globals")
                     globalsarg = aufloesen(globalsarg)
                     if isinstance(globalsarg, ast.Dict):
                         eintraege = {_literal(k, werte, aliase): v
@@ -621,7 +695,7 @@ def ladeziele(quelle, *, paket=""):
                         ziel = resolve_name("." * level + ziel, basis)
                     except (ImportError, ValueError, AttributeError):
                         continue
-                liste = n.args[3] if len(n.args) > 3 else argumente.get("fromlist")
+                liste = args[3] if len(args) > 3 else argumente.get("fromlist")
                 liste = aufloesen(liste)
                 elemente = (liste.keys if isinstance(liste, ast.Dict) else
                             liste.elts if isinstance(liste, (ast.List, ast.Tuple, ast.Set)) else None)
@@ -635,10 +709,15 @@ def ladeziele(quelle, *, paket=""):
                     if unterziele and not any(isinstance(e, ast.Constant) and e.value == "*" for e in elemente):
                         continue
             elif ziel.startswith("."):
-                basis = n.args[1] if len(n.args) > 1 else argumente.get("package")
+                basis = args[1] if len(args) > 1 else argumente.get("package")
                 try:
                     ziel = resolve_name(ziel, _literal(basis, werte, aliase))
                 except (ImportError, ValueError, AttributeError):
                     continue
             ziele.add(ziel)
-    return sorted({_normalisiere(z) for z in ziele})
+    return sorted({_normalisiere(z) for z in ziele}), sorted(befunde)
+
+
+def ladeziele(quelle, *, paket=""):
+    """Nur Zielnamen; ausdrückliche Sternargumentbefunde liefert ladeanalyse."""
+    return ladeanalyse(quelle, paket=paket)[0]

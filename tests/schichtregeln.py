@@ -1,7 +1,8 @@
 """Benannte Importerlaubnis und Ausführungsbuiltins der PLV-Wachen.
 
 Die fünf externen Module sind die vorhandenen Direktabhängigkeiten der
-Cashflow-Probe. Interne Rechte kommen weiterhin aus der Schichtenkarte.
+Cashflow-Probe. Eine benannte Compileranweisung erlaubt spätere
+Typauswertung. Interne Rechte kommen weiterhin aus der Schichtenkarte.
 Eine Erweiterung braucht eine begründete Änderung und die sichtbare Ratsche
 in test_schichtwache_erlaubnis.py; sie wird nicht automatisch abgeleitet.
 
@@ -14,6 +15,10 @@ EXTERNE_IMPORTE = {
     "pathlib": "Path bezeichnet den Dateipfad der gelesenen Bestandstabelle.",
     "typing": "Dict beschreibt den vorhandenen Rückgabetyp der Beitragsreihe.",
     "pandas": "Pandas liest Parquet und gruppiert die geprüften Beiträge nach ganzen Jahren.",
+}
+
+SYMBOL_IMPORTE = {
+    "__future__.annotations": "Die Compileranweisung erlaubt Vorwärtsreferenzen in Typannotationen ohne frühe Auswertung.",
 }
 
 AUSFUEHRUNGS_BUILTINS = {

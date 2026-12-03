@@ -16,7 +16,7 @@ import pandas as pd
 import pytest
 
 from rechner_pipeline.ontologie.code_karte import SCHICHT_ERLAUBT
-from tests.schichtwache import ausfuehrungsbefunde, importbefunde, innerhalb, inventarbefunde, ladeziele
+from tests.schichtwache import ausfuehrungsbefunde, importbefunde, innerhalb, inventarbefunde, ladeanalyse, ladeziele
 
 WURZEL = Path(__file__).resolve().parents[1]
 LANDEPLATZ = WURZEL / "src" / "rechner_pipeline" / "cashflow"
@@ -35,33 +35,35 @@ def _auf_den_landeplatz(name: str) -> bool:
 
 def befunde_w1(ordner: Path) -> list:
     """W1: Erlaubte AST-Importe und benanntes Builtin-Verbot im Landeplatz."""
-    return [f"{datei.relative_to(ordner)}: {name}"
-            for datei in sorted(ordner.rglob("*.py"))
-            for name in ladeziele(datei.read_text(encoding="utf-8"),
-                                  paket="rechner_pipeline.cashflow" +
-                                  "".join("." + p for p in datei.relative_to(ordner).parts[:-1]))
-            if _aus_dem_system(name)] + [
-                f"{datei.relative_to(ordner)}:{zeile}: Lademechanismus {name}"
-                for datei in sorted(ordner.rglob("*.py"))
-                for zeile, _, name in ausfuehrungsbefunde(datei.read_text(encoding="utf-8"))] + [
-                f"{datei.relative_to(ordner)}:{zeile}: Import nicht erlaubt: {name}"
-                for datei in sorted(ordner.rglob("*.py"))
-                for zeile, name in importbefunde(datei.read_text(encoding="utf-8"), schicht="cashflow",
-                    paket="rechner_pipeline.cashflow" +
-                    "".join("." + p for p in datei.relative_to(ordner).parts[:-1]))]
+    befunde = []
+    for datei in sorted(ordner.rglob("*.py")):
+        rel = datei.relative_to(ordner)
+        quelle = datei.read_text(encoding="utf-8")
+        paket = "rechner_pipeline.cashflow" + "".join("." + p for p in rel.parts[:-1])
+        ziele, ladefehler = ladeanalyse(quelle, paket=paket)
+        befunde.extend(f"{rel}: {name}" for name in ziele if _aus_dem_system(name))
+        befunde.extend(f"{rel}:{zeile}: {meldung}" for zeile, meldung in ladefehler)
+        befunde.extend(f"{rel}:{zeile}: Lademechanismus {name}"
+                       for zeile, _, name in ausfuehrungsbefunde(quelle))
+        befunde.extend(f"{rel}:{zeile}: Import nicht erlaubt: {name}"
+                       for zeile, name in importbefunde(quelle, schicht="cashflow", paket=paket))
+    return befunde
 
 
 def befunde_w2(wurzel: Path) -> list:
-    """W2: Importe des Landeplatzes aus src/, werkzeuge/ und system/."""
-    return [f"{datei.relative_to(wurzel)}: {name}"
-            for teil in NACHBARN
-            for datei in sorted((wurzel / teil).rglob("*.py"))
-            if not datei.is_relative_to(wurzel / "src" / "rechner_pipeline" / "cashflow")
-            for name in ladeziele(datei.read_text(encoding="utf-8"),
-                                  paket=".".join(datei.relative_to(wurzel / teil).parts[:-1])
-                                  if teil == "src" else
-                                  ".".join(datei.relative_to(wurzel).parts[:-1]))
-            if _auf_den_landeplatz(name)] + [f"{ort}: {befund}" for ort, befund in inventarbefunde(wurzel)]
+    """W2: Ziele, nicht auswertbare Sternargumente und fremdes Ladeinventar."""
+    befunde = []
+    for teil in NACHBARN:
+        for datei in sorted((wurzel / teil).rglob("*.py")):
+            if datei.is_relative_to(wurzel / "src/rechner_pipeline/cashflow"):
+                continue
+            paket = ".".join(datei.relative_to(wurzel / teil).parts[:-1] if teil == "src" else
+                             datei.relative_to(wurzel).parts[:-1])
+            ziele, ladefehler = ladeanalyse(datei.read_text(encoding="utf-8"), paket=paket)
+            rel = datei.relative_to(wurzel)
+            befunde.extend(f"{rel}: {name}" for name in ziele if _auf_den_landeplatz(name))
+            befunde.extend(f"{rel}:{zeile}: {meldung}" for zeile, meldung in ladefehler)
+    return befunde + [f"{ort}: {befund}" for ort, befund in inventarbefunde(wurzel)]
 
 
 def _probe():

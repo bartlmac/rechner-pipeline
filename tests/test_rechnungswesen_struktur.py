@@ -16,7 +16,7 @@ from pathlib import Path
 import pytest
 
 from rechner_pipeline.ontologie.code_karte import SCHICHT_ERLAUBT
-from tests.schichtwache import ausfuehrungsbefunde, importbefunde, innerhalb, inventarbefunde, ladeziele
+from tests.schichtwache import ausfuehrungsbefunde, importbefunde, innerhalb, inventarbefunde, ladeanalyse, ladeziele
 
 WURZEL = Path(__file__).resolve().parents[1]
 # Unabhängige Sollvorgabe des Auftrags, nicht aus der Implementierung abgeleitet.
@@ -41,7 +41,9 @@ def befunde_rechnungswesen(wurzel):
                                for zeile, _, name in ausfuehrungsbefunde(quelle))
                 befunde.extend((str(rel), f"Zeile {zeile}: Import nicht erlaubt: {name}")
                                for zeile, name in importbefunde(quelle, schicht=schicht, paket=paket))
-            for ziel in ladeziele(quelle, paket=paket):
+            ziele, ladefehler = ladeanalyse(quelle, paket=paket)
+            befunde.extend((str(rel), f"Zeile {zeile}: {meldung}") for zeile, meldung in ladefehler)
+            for ziel in ziele:
                 # Vorhandene Schichtnamen bleiben auch ohne Paketpräfix intern.
                 if ziel.split(".")[0] in SCHICHT_ERLAUBT:
                     ziel = "rechner_pipeline." + ziel
