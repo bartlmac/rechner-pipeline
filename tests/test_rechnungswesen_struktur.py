@@ -1,6 +1,7 @@
 """Importgrenzen des leeren Rechnungswesengerüsts (ADR-033).
 
-In den drei Schichten sind dynamische Mechanismusnennungen verboten.
+Die drei Schichten prüfen AST-Importe gegen die Erlaubnisliste und
+verbieten benannte Ausführungsbuiltins.
 Außerhalb begrenzt das Inventar ihren Bestand; statische Zielauflösung
 prüft zusätzlich bekannte Importnamen und Laderargumente, keine beliebigen
 Datenflüsse. Reine Pfadangaben sind erlaubt. Kurze bekannte Schichtnamen
@@ -15,7 +16,7 @@ from pathlib import Path
 import pytest
 
 from rechner_pipeline.ontologie.code_karte import SCHICHT_ERLAUBT
-from tests.schichtwache import innerhalb, inventarbefunde, ladeziele, mechanismen
+from tests.schichtwache import ausfuehrungsbefunde, importbefunde, innerhalb, inventarbefunde, ladeziele
 
 WURZEL = Path(__file__).resolve().parents[1]
 # Unabhängige Sollvorgabe des Auftrags, nicht aus der Implementierung abgeleitet.
@@ -37,7 +38,9 @@ def befunde_rechnungswesen(wurzel):
             quelle = datei.read_text(encoding="utf-8")
             if schicht in ERLAUBT:
                 befunde.extend((str(rel), f"Zeile {zeile}: Lademechanismus {name}")
-                               for zeile, _, name in mechanismen(quelle))
+                               for zeile, _, name in ausfuehrungsbefunde(quelle))
+                befunde.extend((str(rel), f"Zeile {zeile}: Import nicht erlaubt: {name}")
+                               for zeile, name in importbefunde(quelle, schicht=schicht, paket=paket))
             for ziel in ladeziele(quelle, paket=paket):
                 # Vorhandene Schichtnamen bleiben auch ohne Paketpräfix intern.
                 if ziel.split(".")[0] in SCHICHT_ERLAUBT:
@@ -132,7 +135,7 @@ def _kurzer_import(wurzel, ziel):
     lauf = subprocess.run([sys.executable, "-I", "-B", "-c", quelle + '\nprint(geladen.__file__)\n'],
                           capture_output=True, text=True, check=True)
     assert Path(lauf.stdout.strip()).resolve() == (wurzel / "src/rechner_pipeline" / ziel / "__init__.py").resolve()
-    return quelle
+    return f"import {ziel} as geladen\n"
 
 
 @pytest.mark.parametrize("teil", ["kern", "werkzeuge", "system"])

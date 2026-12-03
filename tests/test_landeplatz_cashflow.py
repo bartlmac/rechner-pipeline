@@ -1,6 +1,6 @@
 """Cashflow als eigene, beidseitig bewachte Schicht der PLV (ADR-033).
 
-W1 verbietet fremde Schichten und jede dynamische Mechanismusnennung.
+W1 prüft die Import-Erlaubnis und verbietet benannte Ausführungsbuiltins.
 W2 ergänzt die statische Zielauflösung aus src, werkzeuge und system um
 Inventarbudgets; keine vollständige Datenflussanalyse. Statische eigene
 Importe sind erlaubt, bloße Pfadoperationen sind keine Ladezugriffe.
@@ -16,7 +16,7 @@ import pandas as pd
 import pytest
 
 from rechner_pipeline.ontologie.code_karte import SCHICHT_ERLAUBT
-from tests.schichtwache import innerhalb, inventarbefunde, ladeziele, mechanismen
+from tests.schichtwache import ausfuehrungsbefunde, importbefunde, innerhalb, inventarbefunde, ladeziele
 
 WURZEL = Path(__file__).resolve().parents[1]
 LANDEPLATZ = WURZEL / "src" / "rechner_pipeline" / "cashflow"
@@ -34,7 +34,7 @@ def _auf_den_landeplatz(name: str) -> bool:
 
 
 def befunde_w1(ordner: Path) -> list:
-    """W1: Fremdimporte und jede dynamische Mechanismusnennung im Landeplatz."""
+    """W1: Erlaubte AST-Importe und benanntes Builtin-Verbot im Landeplatz."""
     return [f"{datei.relative_to(ordner)}: {name}"
             for datei in sorted(ordner.rglob("*.py"))
             for name in ladeziele(datei.read_text(encoding="utf-8"),
@@ -43,7 +43,12 @@ def befunde_w1(ordner: Path) -> list:
             if _aus_dem_system(name)] + [
                 f"{datei.relative_to(ordner)}:{zeile}: Lademechanismus {name}"
                 for datei in sorted(ordner.rglob("*.py"))
-                for zeile, _, name in mechanismen(datei.read_text(encoding="utf-8"))]
+                for zeile, _, name in ausfuehrungsbefunde(datei.read_text(encoding="utf-8"))] + [
+                f"{datei.relative_to(ordner)}:{zeile}: Import nicht erlaubt: {name}"
+                for datei in sorted(ordner.rglob("*.py"))
+                for zeile, name in importbefunde(datei.read_text(encoding="utf-8"), schicht="cashflow",
+                    paket="rechner_pipeline.cashflow" +
+                    "".join("." + p for p in datei.relative_to(ordner).parts[:-1]))]
 
 
 def befunde_w2(wurzel: Path) -> list:
@@ -96,9 +101,9 @@ def test_w1_meldet_einen_import_aus_dem_system(tmp_path, quelle, gemeldet):
     assert set(f"rechenwerk.py: {n}" for n in gemeldet) <= set(befunde_w1(tmp_path))
 
 
-def test_w1_laesst_fremde_bibliotheken_zu(tmp_path):
+def test_w1_laesst_benannte_rechenbibliotheken_zu(tmp_path):
     (tmp_path / "rechenwerk.py").write_text(
-        "import numpy as np\nimport pandas as pd\nfrom pathlib import Path\n", encoding="utf-8")
+        "import pandas as pd\nfrom pathlib import Path\n", encoding="utf-8")
     assert befunde_w1(tmp_path) == []
 
 

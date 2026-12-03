@@ -28,63 +28,42 @@ bytegleich. Die Probe belegt keine aktuarielle Aussage.
 
 ## Wachen
 
-Die Schichtenkarte und `tests/test_landeplatz_cashflow.py` prüfen die
-statischen Importgrenzen in beide Richtungen. Cashflow darf nur eigene
-Module statisch importieren, fremder Code aus `src/`, `werkzeuge/` und
-`system/` darf Cashflow nicht importieren. Fremde Bibliotheken wie pandas
-sind zulässig.
+Die Schichtenkarte und die ursprünglichen Cashflow-/Rechnungswesenwachen
+prüfen die Importgrenzen. Cashflow darf innerhalb des Pakets nur eigene
+Module statisch importieren. Für externe Importe gilt die zentrale
+[Erlaubnisliste](../../tests/schichtregeln.py) mit den fünf vorhandenen
+Direktabhängigkeiten der Probe und einem Satz je Eintrag. Benannte Symbole
+aus diesen Modulen sind erlaubt, beliebige Untermodule nicht pauschal.
+Die internen lesenden Kanten der drei Rechnungswesenschichten kommen aus
+der Schichtenkarte. Aliase erhalten keine weiteren Rechte; nicht
+auflösbare relative Importe werden zurückgewiesen. Ein statischer Test
+macht jede Erweiterung der Liste sichtbar. Die dort benannten
+Ausführungsbuiltins bleiben per Name verboten, auch unter einem Alias.
 
-In Cashflow und den drei Rechnungswesenschichten ist jede AST-Nennung
-eines dynamischen Lademechanismus verboten: `importlib`, `runpy`,
-`pkgutil`/`zipimport`, `__import__`, `exec`, `eval`, `compile`, Dateilader
-und `sys.modules`. Auch unbenutzte oder umbenannte Ursprünge und bekannte kurze oder qualifizierte
-Symbolstrings zählen. Das Verbot umfasst die CPython-Ursprünge
-`_frozen_importlib`, `_frozen_importlib_external`, `_imp` und das alte `imp`; Kommentare und Docstrings sind Prosa. Dynamische
-Eigenimporte bleiben ebenfalls verboten.
+Außerhalb der vier geschützten Schichten gelten die Zielauflösung für
+lesbare Argumente der in ADR-033 benannten APIs und das Inventar bekannter
+Mechanismen. Der Katalog erfasst auch Serialisierung, Unterprozesse und
+Bytecode sowie verwandte bekannte native Lade- und Interpreter-APIs.
+`tests/ladeinventar.py` nennt je Datei die gemessene Anzahl und einen
+Begründungssatz. Neue Dateien oder höhere Zahlen machen die ursprünglichen
+Wachen rot, bis ein Mensch den Eintrag ergänzt. Keine automatische
+Erneuerung; gleiche Zahlen beweisen keine gleiche Bedeutung.
 
-Im übrigen Code hält `tests/ladeinventar.py` die zulässigen Dateien mit
-Anzahl der Mechanismusnennungen und Begründung fest. Neue Dateien mit
-Mechanismen oder höhere Zahlen machen die ursprünglichen Wachen rot,
-bis ein Mensch das Inventar ergänzt; es wird nicht automatisch erneuert.
-Die Zahl kontrolliert keine Bedeutungsänderung innerhalb desselben Budgets.
+Reine Daten- und Dokumentationspfade bleiben erlaubt: Nur die Übergabe an
+einen erkannten Lader zählt als Ladeziel. Die vorsichtige Ausnahme für
+belegte literale Path-Bestandteile umfasst literale Sternargumente;
+ausführbare Unteraufrufe und uneindeutige oder veränderte Bindungen
+übernehmen sie nicht. Einzelheiten und die unterstützten Ziel-APIs stehen
+in ADR-033. Kommentare und Docstrings sind Prosa, ausgewählte nackte
+Symbolstrings werden konservativ behandelt.
 
-Bei importiertem `sys` zählt auch der literale Registryschlüssel
-`modules`; Namespace-/Registryzugriffe werden so unabhängig vom Getter
-konservativ erfasst. Direkte Zugriffe auf `sys.__dict__` und
-`sys.__getattribute__` zählen ebenfalls.
-
-Reexporte derselben unterstützten Laderobjekte aus den bekannten
-Standardbibliothek-Namensräumen werden anhand ihrer Objektidentität
-derselben Zielprüfung zugeordnet.
-
-Bekannte kurze und qualifizierte Symbolnamen stammen aus den nur lesend
-betrachteten Standardbibliothek-Namensräumen der Referenzumgebung
-CPython 3.11; Prüflingscode wird dabei nicht ausgeführt.
-
-Zusätzlich löst die Wache bekannte statische Importnamen und literale
-Laderargumente auf, auch Tupelaliase, Parameterdefaults und literale
-`**`-Schlüsselwörter einschließlich `runpy`. Die unterstützten Ziel-Lader sind in ADR-033 einzeln aufgeführt;
-andere APIs werden durch Mechanismusverbot und Inventar erfasst.
-Das ist keine allgemeine Datenfluss- oder Scopeanalyse. Berechnete Namen, Reflexion und Weitergaben
-zwischen Dateien werden nicht vollständig aufgelöst. Verbot und Inventar
-begrenzen diese Lücke; das Review bleibt erforderlich.
+Die Wachen schützen vor versehentlicher Kopplung. Sie geben keine Garantie
+gegen absichtliche Umgehung über Reflexion, Ladefunktionen erlaubter
+Bibliotheken, berechnete Namen oder Datenfluss zwischen Dateien. Eine
+allgemeine Datenfluss-, Scope- oder Ausführungsanalyse findet nicht statt.
+Absichtliche Umgehung bleibt Aufgabe des Reviews. Der Code Owner entscheidet,
+ob dieser Schutzumfang im gemeinsamen Paketbaum genügt.
 
 Die Summenprobe verlangt endliche numerische Beiträge. Nicht endliche
 Werte werden mit einer Fehlermeldung abgewiesen. Dieselbe numerische
 Spalte darf für Jahr und Beitrag angegeben werden.
-
-Die Wachen behandeln bekannte kurze Schichtnamen ebenfalls als intern.
-Belegte literale Bestandteile eindeutig importierter, nicht neu belegter
-`Path`-/`PurePath`-Konstruktoren gelten auch mit Symbolnamen als Datenpfade.
-Dies gilt ebenso für einmalig einem solchen Pfad zugewiesene Variablen.
-Ausführbare Unteraufrufe übernehmen die Pfadausnahme nicht. Bei anderen
-Bindungen entfällt die Ausnahme. Attributänderungen, Sternimporte und
-erkannte reflektierende Bindungszugriffe (auch importierte Aliase) in
-derselben Datei heben sie vorsorglich insgesamt auf: Ohne allgemeine
-Objektanalyse ist die Unverändertheit der Konstruktoren dann nicht belegt.
-Nackte bekannte Symbolstrings werden konservativ
-als Mechanismusnennung behandelt; eine allgemeine Verwendungsanalyse
-findet nicht statt. Ein Pfad zählt nur bei Übergabe an einen erkannten Lader, weil reine
-Metadatenoperationen keinen Code laden. Daten- und Dokumentationspfade
-bleiben erlaubt. Explizite Dateilader werden unabhängig von Dateiendung
-oder Verzeichnisform geprüft.

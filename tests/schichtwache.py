@@ -1,28 +1,22 @@
 """Drei dateilokale Wachen für die Schichtgrenzen der PLV (ADR-033).
 
-In cashflow, plv_soll, plv_finanzdaten und finanzen ist jede AST-Nennung
-von importlib, runpy, pkgutil/zipimport, Python-Ausführung, Dateiladern oder
-sys.modules verboten, auch unbenutzt, umbenannt oder als bekannter kurzer
-oder qualifizierter Symbolstring. importlib umfasst auch seine direkten
-CPython-Bootstrapursprünge und das alte imp.
-Kommentare/Docstrings sind Prosa. Außerhalb dieser Schichten sperrt das
-begründete Inventar neue Dateien und höhere Nennungszahlen. Sein Budget
-prüft keine Bedeutung einer Änderung innerhalb derselben Zahl; neue
-Einträge und Erhöhungen sind menschlich zu prüfen, nie automatisch zu erneuern.
+Geschützte Schichten: AST-Importe nur gemäß Schichtenkarte und zentraler
+Erlaubnisliste in tests.schichtregeln; benannte Ausführungsbuiltins sind
+per Name verboten. Außerhalb: lesbare Zielargumente unterstützter APIs
+und ein Inventar bekannter Mechanismen, auch Serialisierung, Unterprozesse
+und Bytecode. Neue Dateien/höhere Zahlen brauchen menschliche Ergänzung;
+gleiche Zahlen beweisen keine unveränderte Bedeutung.
 
-Das Symbolvokabular liest ausschließlich die bekannten Standardbibliothek-
-Namensräume von CPython 3.11, niemals Prüflingscode oder Prüflingsimporte.
-Die zweite Linie erfasst Importziele und die in ADR-033 einzeln benannten
-literalen Laderargumente,
-auch Tupelaliase, Parameterdefaults und literale **-Schlüsselwörter. Pfade
-zählen nur als Argument eines erkannten Laders. Explizite Path-Konstruktionen
-gelten auch mit Symbolnamen als Pfade: Metadaten und Datenpfade
-sollen ohne Codezugriff erlaubt bleiben. Explizite Dateilader werden auch
-für Verzeichnisse und abweichende Dateiendungen geprüft.
+Schutz vor versehentlicher Kopplung. Keine Garantie gegen absichtliche
+Umgehung durch Reflexion, Ladefunktionen erlaubter Bibliotheken,
+berechnete Namen oder Datenfluss zwischen Dateien. Keine allgemeine
+Datenfluss-, Scope- oder Ausführungsanalyse; absichtliche Umgehung bleibt
+Aufgabe des Reviews durch den Code Owner.
 
-Keine allgemeine Datenfluss-, Scope- oder Ausführungsanalyse: berechnete
-Namen, Reflexion und dateiübergreifende Weitergaben werden nicht vollständig
-aufgelöst. Die Code-Karte bleibt die zusätzliche Wache für das Paket.
+Kommentare/Docstrings sind Prosa. Pfade zählen nur in erkannten Ladern;
+belegte literale Path-Bestandteile sind Daten, ausführbare Unteraufrufe
+übernehmen diese Ausnahme nicht. Einzelheiten und die endliche Liste der
+Ziel-APIs stehen in ADR-033. Die Code-Karte bleibt zusätzliche Paketwache.
 
 Knoten: system/architektur
 """
@@ -42,6 +36,7 @@ import zipimport
 from importlib.util import resolve_name
 
 from rechner_pipeline.ontologie.code_karte import SCHICHT_ERLAUBT
+from tests.schichtregeln import AUSFUEHRUNGS_BUILTINS, EXTERNE_IMPORTE
 
 # Die Referenzumgebung ist CPython 3.11. Der alte Importursprung gehört
 # ebenfalls zum Verbot; seine Deprecation ist kein Fehler des Prüflings.
@@ -57,8 +52,17 @@ def _bindungen(baum):
     """Literale Tupelbindungen und Parameterdefaults, ohne Aufrufsimulation."""
     def paare(ziel, wert):
         if isinstance(ziel, (ast.Tuple, ast.List)) and isinstance(wert, (ast.Tuple, ast.List)):
-            if len(ziel.elts) == len(wert.elts):
+            sterne = [i for i, z in enumerate(ziel.elts) if isinstance(z, ast.Starred)]
+            if not sterne and len(ziel.elts) == len(wert.elts):
                 for z, w in zip(ziel.elts, wert.elts):
+                    yield from paare(z, w)
+            elif len(sterne) == 1 and len(wert.elts) >= len(ziel.elts) - 1:
+                i = sterne[0]
+                ende = len(wert.elts) - (len(ziel.elts) - i - 1)
+                for z, w in zip(ziel.elts[:i], wert.elts[:i]):
+                    yield from paare(z, w)
+                yield from paare(ziel.elts[i].value, ast.List(elts=wert.elts[i:ende]))
+                for z, w in zip(ziel.elts[i + 1:], wert.elts[ende:]):
                     yield from paare(z, w)
         elif isinstance(ziel, ast.Name):
             yield ziel.id, wert
@@ -149,8 +153,22 @@ def innerhalb(name, paket):
 MECHANISMUS_MODULE = {
     "importlib", "runpy", "pkgutil", "zipimport", "imp", "_imp",
     "_frozen_importlib", "_frozen_importlib_external",
+    # Bekannte Familien, keine vollständige Ausführungsanalyse.
+    "pickle", "_pickle", "shelve", "marshal", "dill", "cloudpickle", "joblib",
+    "subprocess", "_posixsubprocess", "multiprocessing", "concurrent", "pty",
+    "ctypes", "_ctypes", "code", "codeop", "_xxsubinterpreters",
 }
-AUSFUEHRUNG = {"__import__", "exec", "eval", "compile"}
+AUSFUEHRUNG = set(AUSFUEHRUNGS_BUILTINS)
+MECHANISMUS_SYMBOLE = {
+    "types.FunctionType", "types.LambdaType", "types.CodeType",
+    "asyncio.create_subprocess_exec", "asyncio.create_subprocess_shell",
+} | {
+    modul + "." + name for modul in ("os", "posix", "nt")
+    for name in ("system", "popen", "fork", "forkpty", "startfile",
+                 "execl", "execle", "execlp", "execlpe", "execv", "execve", "execvp", "execvpe",
+                 "spawnl", "spawnle", "spawnlp", "spawnlpe", "spawnv", "spawnve", "spawnvp", "spawnvpe",
+                 "posix_spawn", "posix_spawnp")
+}
 LADEATTRIBUTE = {
     "spec_from_file_location", "module_from_spec", "exec_module", "load_module",
     "SourceFileLoader", "SourcelessFileLoader", "ExtensionFileLoader",
@@ -167,12 +185,13 @@ def _mechanismusname(name):
         return False
     return (name.split(".")[0] in MECHANISMUS_MODULE or name in AUSFUEHRUNG
             or any(innerhalb(name, "builtins." + n) for n in AUSFUEHRUNG)
+            or any(innerhalb(name, symbol) for symbol in MECHANISMUS_SYMBOLE)
             or innerhalb(name, "sys.modules")
             or name in {"sys.__dict__", "sys.__getattribute__"} or name.split(".")[-1] in LADEATTRIBUTE | AUSFUEHRUNG)
 
 
 # Symbolstrings sind exakte Namen, keine Präfixsuche in Dateinamen.
-SYMBOLSTRINGS = MECHANISMUS_MODULE | AUSFUEHRUNG | LADEATTRIBUTE | {
+SYMBOLSTRINGS = (MECHANISMUS_MODULE - {"code"}) | MECHANISMUS_SYMBOLE | AUSFUEHRUNG | LADEATTRIBUTE | {
     "sys.modules", "importlib.util", "importlib.machinery", "importlib.resources",
     "importlib.import_module", "runpy.run_module", "runpy.run_path",
 }
@@ -370,7 +389,7 @@ def mechanismen(quelle):
     def pfadkontext(n):
         parent = eltern.get(n)
         while isinstance(parent, (ast.Call, ast.BinOp, ast.Attribute, ast.keyword,
-                                  ast.JoinedStr, ast.FormattedValue)):
+                                  ast.JoinedStr, ast.FormattedValue, ast.Starred, ast.Tuple, ast.List)):
             if pfadausdruck(parent):
                 return True
             # Ein beliebiger Unteraufruf wird vor Path ausgeführt. Seine
@@ -412,6 +431,49 @@ def mechanismen(quelle):
         if wert:
             treffer[(n.lineno, n.col_offset)] = "|".join(sorted(wert))
     return [(zeile, spalte, name) for (zeile, spalte), name in sorted(treffer.items())]
+
+
+def importbefunde(quelle, *, schicht, paket):
+    """AST-Importe: benannte externe Module und interne Schichtenrechte.
+
+    Erlaubt sind die Module selbst und benannte Symbole daraus, keine
+    implizite Freigabe beliebiger Untermodule. Aliase ändern den Ursprung
+    nicht. Nicht auflösbare relative Importe werden zurückgewiesen.
+    """
+    befunde = []
+    for n in ast.walk(ast.parse(quelle)):
+        if not isinstance(n, (ast.Import, ast.ImportFrom)):
+            continue
+        for a in n.names:
+            basis = n.module or "" if isinstance(n, ast.ImportFrom) else a.name
+            if isinstance(n, ast.ImportFrom) and n.level:
+                try:
+                    basis = resolve_name("." * n.level + basis, paket)
+                except (ImportError, ValueError):
+                    befunde.append((n.lineno, "nicht auflösbarer relativer Import"))
+                    continue
+            ziel = (basis + "." + a.name if isinstance(n, ast.ImportFrom) and a.name != "*" else basis)
+            ziel = _normalisiere(ziel)
+            if ziel.split(".")[0] in SCHICHT_ERLAUBT:
+                ziel = "rechner_pipeline." + ziel
+            if innerhalb(ziel, "rechner_pipeline"):
+                teile = ziel.split(".")
+                erlaubt = len(teile) > 1 and teile[1] in SCHICHT_ERLAUBT[schicht]
+            else:
+                erlaubt = basis in EXTERNE_IMPORTE
+            if not erlaubt:
+                befunde.append((n.lineno, ziel))
+    return sorted(set(befunde))
+
+
+def ausfuehrungsbefunde(quelle):
+    """Bekannte Ausführungsbuiltins per Name, auch unter einem Alias.
+
+    Das ist keine Garantie gegen Reflexion oder die Ladefunktionen einer
+    erlaubten Bibliothek. Der Name wird konservativ behandelt.
+    """
+    return [(zeile, spalte, name) for zeile, spalte, name in mechanismen(quelle)
+            if any(teil.rsplit(".", 1)[-1] in AUSFUEHRUNG for teil in name.split("|"))]
 
 
 def inventarbefunde(wurzel):

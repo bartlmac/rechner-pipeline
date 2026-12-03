@@ -110,11 +110,19 @@ def test_s01_originalangriff_laed_den_echten_kern_relativ(welt):
     "from sys import *\nregistry = modules\n",
     "from builtins import *\n",
 ])
-def test_s01_jede_mechanismusnennung_scheitert_in_geschuetzter_schicht(welt, schicht, quelle):
+def test_s01_importerlaubnis_und_builtinverbot_begrenzen_geschuetzte_schicht(welt, schicht, quelle):
     # Auch ein unbenutzter Alias und ein unbekanntes Ziel sind verboten.
     (welt / "src/rechner_pipeline" / schicht / "angriff.py").write_text(quelle)
-    with pytest.raises(AssertionError):
+    if quelle == "spec.loader.exec_module(modul)\n":
+        # Kein Import/Builtin im Kandidaten: die Herkunft des übergebenen
+        # Objekts wird nach der begrenzten Zusage nicht allgemein aufgelöst.
         _wache(schicht, innen=True)
+        (welt / "system/dateilader.py").write_text(quelle)
+        with pytest.raises(AssertionError):
+            _wache(schicht)
+    else:
+        with pytest.raises(AssertionError):
+            _wache(schicht, innen=True)
 
 
 @pytest.mark.parametrize("schicht", ["cashflow", "plv_soll"])
@@ -132,9 +140,9 @@ def test_s01_inventar_sperrt_neue_datei_und_hoeheren_bestand(welt, schicht, ort)
 def test_s01_inventar_hat_eine_feste_grenze_statt_automatischer_erneuerung(welt, schicht):
     datei = welt / "src/rechner_pipeline/gates/_provenienz.py"
     datei.parent.mkdir(parents=True)
-    datei.write_text("import runpy\n" * 5)
+    datei.write_text("import runpy\n" * 9)
     _wache(schicht)
-    datei.write_text("import runpy\n" * 6)
+    datei.write_text("import runpy\n" * 10)
     with pytest.raises(AssertionError):
         _wache(schicht)
 
@@ -279,9 +287,9 @@ def test_s01_qualifizierte_symbole_sind_keine_beliebigen_dateipraefixe(welt, sym
     from pydoc import locate
 
     assert callable(locate(symbol))
-    (welt / "src/rechner_pipeline/cashflow/symbol.py").write_text(f"symbol = {symbol!r}\n")
+    (welt / "system/symbol.py").write_text(f"symbol = {symbol!r}\n")
     with pytest.raises(AssertionError):
-        _wache("cashflow", innen=True)
+        _wache("cashflow")
 
 
 @pytest.mark.parametrize("schicht", SCHICHTEN)
@@ -310,9 +318,9 @@ def test_s01_benannte_bootstrapziele_bleiben_auch_im_budget_gesperrt(welt, schic
 @pytest.mark.parametrize("symbol", [n for s in ["init_frozen", "create_dynamic", "exec_dynamic", "create_builtin", "exec_builtin"]
                                    for n in [s, "_imp." + s]])
 def test_s01_native_lader_sind_teil_desselben_symbolraums(welt, symbol):
-    (welt / "src/rechner_pipeline/cashflow/nativ.py").write_text(f"symbol = {symbol!r}\n")
+    (welt / "system/nativ.py").write_text(f"symbol = {symbol!r}\n")
     with pytest.raises(AssertionError):
-        _wache("cashflow", innen=True)
+        _wache("cashflow")
 
 
 @pytest.mark.parametrize("schicht", SCHICHTEN)

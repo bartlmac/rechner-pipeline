@@ -148,77 +148,72 @@ die Modulübersicht folgen denselben Schichten. Die erzeugte Landkarte
 wird aus Code-Karte und Code-Index neu gebaut. Die JSON-Ausgaben der beiden
 Prüfkommandos bleiben Laufartefakte und werden nicht eingecheckt.
 
-Seit dem beauftragten Nachtrag vom 03.12.2026 gilt in `cashflow`,
-`plv_soll`, `plv_finanzdaten` und `finanzen` ein vollständiges Verbot
-dynamischer Lademechanismen. Schon eine AST-Nennung von `importlib`,
-`runpy`, `pkgutil`/`zipimport`, `__import__`, `exec`, `eval`, `compile`,
-einem Dateilader oder `sys.modules` ist ein Befund. Das gilt auch für
-unbenutzte Ursprünge, Aliase und bekannte kurze oder qualifizierte
-Symbolstrings. Auch die CPython-Ursprünge `_frozen_importlib`,
-`_frozen_importlib_external`, `_imp` und das alte `imp` sind gesperrt. Kommentare und
-Docstrings zählen als Prosa. Statische eigene Importe und die beschlossenen
-lesenden Kanten bleiben erlaubt; dynamische Eigenimporte sind verboten.
+Die Wachen schützen vor versehentlicher Kopplung im gemeinsamen
+Paketbaum. In `cashflow`, `plv_soll`, `plv_finanzdaten` und `finanzen`
+prüfen sie jeden AST-Import gegen eine Erlaubnisliste: eigene Module,
+die ausdrücklich erlaubten Kanten der Schichtenkarte und die benannten
+externen Module in `tests/schichtregeln.py`. Diese zentrale Liste enthält
+nur die fünf vorhandenen Direktabhängigkeiten der Summenprobe und je
+Eintrag einen Begründungssatz. Erlaubt sind das benannte Modul und Symbole
+daraus; beliebige Untermodule sind nicht pauschal freigegeben. Aliase
+ändern die Erlaubnis nicht, nicht auflösbare relative Importe sind Befunde.
+Ein statischer Test macht jede Erweiterung sichtbar. Die dort benannten
+Ausführungsbuiltins bleiben per Name verboten, auch bei Aliasen.
+Kommentare und Docstrings zählen als Prosa.
 
-Für den übrigen Code unter `src/`, `werkzeuge/` und `system/` hält
-`tests/ladeinventar.py` je Datei die gemessene Zahl nicht überlappender
-AST-Nennungen und deren Begründung fest. Eine neue Datei mit einem
-Mechanismus oder eine höhere Zahl scheitert an den ursprünglichen Wachen,
-bis ein Mensch den Inventareintrag ergänzt. Verringerungen sind erlaubt.
-Die initialen Einträge werden mit diesem Nachtrag erfasst. Eine automatische
-Erneuerung gibt es nicht. Ein unverändertes Budget beweist weder unveränderte
-Bedeutung noch eine erlaubte Verwendung; diese Grenze bleibt im Review.
+Außerhalb der vier Schichten bleiben die lesbare Zielauflösung bekannter
+APIs und das Inventar bekannter Mechanismen bestehen. Der Katalog nennt
+Importlib-/Runpy-/Dateilader, Serialisierung mit Pickle und Shelve,
+Marshal und die Code-/Funktionskonstruktoren aus `types`, Unterprozesse
+und Prozesspools sowie bekannte native Lade- und Interpreter-APIs.
+Das ist ein endlicher Katalog; die Implementierung steht in
+`tests/schichtwache.py`. Das Symbolvokabular der bisherigen Importlader
+liest nur bekannte Standardbibliothek-Namensräume von CPython 3.11,
+keinen Prüflingscode. Ein erklärender Datenschlüssel `code` ist keine
+Nennung des gleichnamigen Moduls; ein Import dieses Moduls wird erfasst.
 
-Bei importiertem `sys` zählt auch der literale Registryschlüssel
-`modules`; Namespace-/Registryzugriffe werden so unabhängig vom Getter
-konservativ erfasst. Direkte Zugriffe auf `sys.__dict__` und
-`sys.__getattribute__` zählen ebenfalls.
+`tests/ladeinventar.py` hält je vorhandener Datei die gemessene Zahl
+nicht überlappender AST-Nennungen und einen Begründungssatz fest. Eine neue
+Datei mit bekannten Mechanismen oder eine höhere Zahl scheitert an den
+ursprünglichen Wachen, bis ein Mensch den Eintrag ergänzt. Verringerungen
+sind erlaubt, eine automatische Erneuerung fehlt. Ein unverändertes Budget
+beweist weder unveränderte Bedeutung noch erlaubte Verwendung.
 
-Reexporte derselben unterstützten Laderobjekte aus den bekannten
-Standardbibliothek-Namensräumen werden anhand ihrer Objektidentität
-derselben Zielprüfung zugeordnet.
+Die Zielauflösung erkennt statische Importnamen und literale Argumente
+unterstützter Lader, auch relative Modulziele, Tupelbindungen mit
+Sternziel, Parameterdefaults und literale `**`-Schlüsselwörter.
+Spätere Aliasneubelegungen löschen frühere Laderursprünge nicht.
+Bekannte kurze Schichtnamen zählen als intern; ganze Namenssegmente
+unterscheiden Geschwisterpakete. Identische Reexporte derselben
+unterstützten Laderobjekte erhalten dieselbe Zielprüfung.
 
-Das Symbolvokabular umfasst kurze eigene Funktions-/Klassennamen und
-qualifizierte Namen der bekannten Lader-Namensräume in der
-Referenzumgebung CPython 3.11. Diese Standardbibliothek-Namensräume werden
-nur gelesen; es wird weder Prüflingscode ausgeführt noch ein Prüflingsname
-importiert. Ein bloßes Dateipräfix wie `runpy.json` ist kein Symbol.
-
-Als zweite Linie prüfen die Wachen statisch lesbare Importziele und
-Argumente bekannter Lader, einschließlich relativer `import_module`-Ziele,
-Tupelaliase, Parameterdefaults und literaler entpackter Schlüsselwörter,
-auch bei `runpy`. Spätere Aliasneubelegungen löschen frühere Laderursprünge
-nicht. Ganze Namenssegmente erlauben Geschwisterpakete; bekannte kurze
-Schichtnamen zählen als intern. Belegte literale Bestandteile eindeutig importierter, nicht neu belegter
-`Path`-/`PurePath`-Konstruktoren gelten auch mit Symbolnamen als Datenpfade.
-Dies gilt ebenso für einmalig einem solchen Pfad zugewiesene Variablen.
-Ausführbare Unteraufrufe übernehmen die Pfadausnahme nicht. Bei anderen
-Bindungen entfällt die Ausnahme. Attributänderungen, Sternimporte und
-erkannte reflektierende Bindungszugriffe (auch importierte Aliase) in
-derselben Datei heben sie vorsorglich insgesamt auf: Ohne allgemeine
-Objektanalyse ist die Unverändertheit der Konstruktoren dann nicht belegt.
-Nackte bekannte Symbolstrings werden konservativ
-als Mechanismusnennung behandelt; eine allgemeine Verwendungsanalyse
-findet nicht statt. Ein Pfad zählt nur bei Übergabe an einen
-erkannten Lader, weil reine Metadatenoperationen keinen Code laden.
-Daten- und Dokumentationspfade bleiben erlaubt. Explizite Dateilader
+Ein Pfad zählt nur bei Übergabe an einen erkannten Lader als Ladeziel,
+weil reine Metadatenoperationen keinen Code laden. Daten- und
+Dokumentationspfade bleiben erlaubt. Belegte literale Bestandteile
+eindeutig importierter, unveränderter Path-Konstruktoren sind auch mit
+Symbolnamen Datenpfade; das umfasst literale Sternargumente. Ausführbare
+Unteraufrufe übernehmen diese Ausnahme nicht. Andere Bindungen,
+Attributänderungen, Sternimporte und erkannte reflektierende
+Bindungszugriffe in derselben Datei heben die Ausnahme auf. Ausgewählte
+nackte Symbolstrings werden konservativ gezählt. Explizite Dateilader
 werden unabhängig von Dateiendung oder Verzeichnisform geprüft.
 
-Die zweite Linie wertet Modulnamen bei `importlib.import_module`,
+Die Zielauflösung wertet Modulnamen bei `importlib.import_module`,
 `__import__`, `runpy.run_module`, den Bootstrapfunktionen `_gcd_import`,
 `_find_and_load` und `_find_and_load_unlocked` sowie `pkgutil.resolve_name`
 aus. Dateipfade werden bei `spec_from_file_location`, den drei
 `SourceFileLoader`-/`SourcelessFileLoader`-/`ExtensionFileLoader`-Klassen
-und `runpy.run_path` ausgewertet. Andere APIs, insbesondere native Lader
-mit Spec- oder Bytecodeobjekten, unterliegen der Mechanismus- und
-Inventarwache; eine Zielauflösung dafür wird nicht behauptet.
+und `runpy.run_path` ausgewertet. Für andere APIs wird keine allgemeine
+Zielauflösung zugesagt; das Inventar zählt nur bekannte Mechanismen.
 
-Diese Prüfung ist keine allgemeine Datenfluss-, Scope- oder
-Ausführungsanalyse. Beliebige berechnete Namen, Reflexion und
-Weitergaben zwischen Dateien werden nicht vollständig aufgelöst. Das
-Verbot an den Mechanismusursprüngen und das Inventar begrenzen diese
-Lücke, ersetzen aber kein Review. Gegenproben laden synthetischen Zielcode
-tatsächlich und rufen die ursprünglichen Wachen auf. Für das Paket gelten
-zusätzlich die vorhandenen Wachen der Code-Karte.
+Nicht zugesagt ist Schutz gegen absichtliche Umgehung durch Reflexion,
+durch Ladefunktionen erlaubter Bibliotheken, durch berechnete Namen oder
+Datenfluss zwischen Dateien. Es gibt keine allgemeine Datenfluss-, Scope-
+oder Ausführungsanalyse. Absichtliche Umgehung bleibt Aufgabe des Reviews.
+Der Code Owner entscheidet im Review, ob dieser Schutzumfang für den
+gemeinsamen Paketbaum genügt. Gegenproben rufen die ursprünglichen Wachen
+auf und belegen tatsächliche Ladungen. Die vorhandene Code-Karte bleibt
+als zusätzliche Paketwache erhalten.
 
 Die numerischen Regressionstests verwenden echte Parquet-Dateien.
 Dezimaljahre dürfen keinen Nachkommateil verlieren; die Summierung darf

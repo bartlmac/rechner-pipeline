@@ -299,5 +299,6 @@ def test_w1_unterscheidet_kurze_fremde_und_eigene_paketnamen(tmp_path, ziel, ver
               f'import {ziel} as geladen\n')
     _geladen(tmp_path, quelle)
     ort = tmp_path / "src/rechner_pipeline/cashflow"
-    _schreibe(ort / "probe_kurz.py", quelle)
+    # Suchpfad-Aufbau ist Testgerüst; die Kandidatendatei enthält nur den Import.
+    _schreibe(ort / "probe_kurz.py", f"import {ziel} as geladen\n")
     assert bool(befunde_w1(ort)) is verboten
