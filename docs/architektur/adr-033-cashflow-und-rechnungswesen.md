@@ -1,6 +1,6 @@
 # ADR-033: Cashflow und Rechnungswesen erhalten eigene Schichten der PLV
 
-**Status:** angenommen am 2026-12-02 (Maintainer, Auftrag A-128).
+**Status:** angenommen am 2026-12-02 (Maintainer).
 Löst die Ortsentscheidung für Cashflow aus dem Nachtrag zu ADR-007 vom
 10.11.2026 ab. Die Nummer 032 bleibt für Pull Request #64 reserviert.
 
