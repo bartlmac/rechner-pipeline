@@ -133,8 +133,9 @@ fachlichen Prüfungen. Die Ebene bezeichnet die Ordnung aus ADR-017.
 
 ### Ablösung von Pull Request #72
 
-Der neue Pull Request übernimmt die fünf Sachcommits von #72 mit ihrer
-Urheberschaft und löst #72 ab. Er bringt den Umzug und Korrekturen für
+Der neue Pull Request löst #72 ab und übernimmt den Inhalt der fünf
+Sachcommits von #72 in einem Übernahme-Commit; die Urheberschaft bleibt.
+Er bringt den Umzug und Korrekturen für
 T104-01 bis T104-04 mit eigenen Regressionstests. Das ist keine Freigabe
 durch den externen Prüfer; Review und Merge bleiben beim Menschen.
 
