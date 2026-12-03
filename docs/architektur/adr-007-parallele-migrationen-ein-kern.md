@@ -108,7 +108,11 @@ gibt, wie es in der Praxis üblich ist.
   HGB-Abschluss. Beides dient auch dazu, die Ergebnisse der
   Cashflow-Modelle zu validieren.
 
-Der Ort der Rechenwerke entsteht in zwei Schritten. Zuerst bekommen sie
-einen eigenen Bereich außerhalb von `src/` unter `plv/cashflow/`, damit
-die Arbeit an den Cashflow-Modellen nicht auf einen Umbau des Pakets
-warten muss. Zum Jahresende ziehen sie in ein eigenes Paket der PLV um.
+Der zunächst vorgesehene Zwischenort außerhalb von `src/` unter
+`plv/cashflow/` ist seit [ADR-033](adr-033-cashflow-und-rechnungswesen.md)
+vom 02.12.2026 abgelöst. Der Code liegt jetzt als eigene Schicht unter
+`src/rechner_pipeline/cashflow/`; Spezifikation und Konfiguration bleiben
+in `plv/cashflow/`. Die Wachen sichern die Unabhängigkeit in beide
+Richtungen. Eine spätere Herauslösung in ein eigenes Paket bleibt möglich;
+ein Termin dafür ist nicht festgelegt. Die Trennung der beiden Rechenkerne
+und die Regeln für den Bestandskern gelten unverändert.
