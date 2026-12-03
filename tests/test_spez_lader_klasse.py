@@ -39,7 +39,9 @@ import pytest
 from rechner_pipeline.ontologie import tbox
 from rechner_pipeline.spez import validierung as sv
 
-REPO = Path(__file__).resolve().parents[1]
+from tests.kernregression_testhelfer import pruefbaum
+
+REPO = pruefbaum(Path(__file__).resolve().parents[1])
 SRC = REPO / "src" / "rechner_pipeline"
 WERKZEUGE = REPO / "werkzeuge"
 

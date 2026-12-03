@@ -45,7 +45,9 @@ from rechner_pipeline.gates.gate_entscheid import (
 )
 from rechner_pipeline.models.zeichnung import GUELTIGE_GATES
 
-REPO = Path(__file__).resolve().parents[1]
+from tests.kernregression_testhelfer import pruefbaum
+
+REPO = pruefbaum(Path(__file__).resolve().parents[1])
 
 NULL = "0" * 64
 

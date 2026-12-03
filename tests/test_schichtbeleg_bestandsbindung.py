@@ -94,7 +94,7 @@ def test_der_lauf_haelt_einen_echten_beleg_an_den_gebundenen_bestand(tmp_path: P
     """Haken 1: ``_schichten`` ruft die Bindungspruefung. Derselbe echte Beleg
     des Producers (Provenienz nachgerechnet) wird mit dem SHA-256 des eigenen
     Bestands angenommen und mit einem fremden verweigert."""
-    fall = _wrapper_datei(tmp_path)
+    fall = _wrapper_datei(tmp_path, repo_root=REPO_ROOT)
     name = "abgeleitet/schichten/verankerung_schichten.json"
     eigener = _sha256(fall / "abgeleitet" / "bestand" / "bestand.parquet")
     schichten = aktuartest_lauf._schichten(

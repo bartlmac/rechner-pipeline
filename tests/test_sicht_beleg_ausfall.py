@@ -70,7 +70,9 @@ from tests.zeichnung_fixture import (
     linie_anlegen,
 )
 
-REPO = Path(__file__).resolve().parents[1]
+from tests.kernregression_testhelfer import pruefbaum
+
+REPO = pruefbaum(Path(__file__).resolve().parents[1])
 SRC = Path(rechner_pipeline.__file__).resolve().parents[1]
 
 SICHT = {"A-K2": ka.SICHT_RELATIV, "A-O1": stand_belegen.TBOX_SICHT_RELATIV,

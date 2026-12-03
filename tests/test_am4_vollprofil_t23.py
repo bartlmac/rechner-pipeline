@@ -33,7 +33,9 @@ from rechner_pipeline.gates import abnahmebericht, bestand_validate
 from rechner_pipeline.zielsystem import anbieter
 from tests.test_pk1_am4_beweisvertrag import pb1_vollprofil_argv
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
+from tests.kernregression_testhelfer import pruefbaum
+
+REPO_ROOT = pruefbaum(Path(__file__).resolve().parents[1])
 HORIZONT = "2020-01-01"
 
 

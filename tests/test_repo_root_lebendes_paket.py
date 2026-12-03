@@ -44,7 +44,9 @@ from rechner_pipeline.gates import (
 from rechner_pipeline.gates import _provenienz
 from rechner_pipeline.gates._common import GateArgumentError
 
-REPO = Path(__file__).resolve().parents[1]
+from tests.kernregression_testhelfer import pruefbaum
+
+REPO = pruefbaum(Path(__file__).resolve().parents[1])
 SRC = REPO / "src" / "rechner_pipeline"
 
 

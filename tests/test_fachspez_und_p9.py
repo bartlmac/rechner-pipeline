@@ -518,7 +518,9 @@ def test_code_index_des_repos_hat_keinen_drift():
 # RC07 (Angriffsrunde C): ein Prozessende hinterlaesst einen Rest, keinen Beleg
 # --------------------------------------------------------------------------- #
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
+from tests.kernregression_testhelfer import pruefbaum
+
+REPO_ROOT = pruefbaum(Path(__file__).resolve().parents[1])
 
 #: Kindprozess: faehrt gate_entscheid unter run_command und beendet sich an
 #: der benannten Stelle hart (os._exit — kein finally, kein atexit), wie

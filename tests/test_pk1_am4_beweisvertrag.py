@@ -72,7 +72,9 @@ from tests.zeichnung_fixture import (
     zeichne_tboxstand,
 )
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
+from tests.kernregression_testhelfer import pruefbaum
+
+REPO_ROOT = pruefbaum(Path(__file__).resolve().parents[1])
 #: Name der uebernommenen Generation in der Config (Stammspalte tarif_generation).
 TARIF_GENERATION = "TG2012"
 #: Horizont des Ein-Policen-Bestandsfalls: Uebernahme 2026-01-01, ein volles

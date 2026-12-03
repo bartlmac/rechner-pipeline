@@ -64,7 +64,9 @@ VORSTAND_SCHLUESSEL_DATEI = "p9-vorstand.key"
 _PROGRAMMLEITUNG_SCHLUESSEL = b"test-only-p9-programmleitung-am5" * 2
 PROGRAMMLEITUNG_SCHLUESSEL_DATEI = "p9-programmleitung.key"
 #: Das Repo, auf dessen Systemstand die Helfer zeichnen.
-_REPO = Path(__file__).resolve().parents[1]
+from tests.kernregression_testhelfer import pruefbaum
+
+_REPO = pruefbaum(Path(__file__).resolve().parents[1])
 
 
 def _fall_gates() -> List[str]:

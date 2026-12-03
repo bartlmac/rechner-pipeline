@@ -49,7 +49,9 @@ from rechner_pipeline.models import standabnahme as sa
 from rechner_pipeline.models.belegrollen import belegrollen
 from tests.zeichnung_fixture import RECHENKERN, annahme_args, zeichne_kernstand
 
-REPO = Path(__file__).resolve().parents[1]
+from tests.kernregression_testhelfer import pruefbaum
+
+REPO = pruefbaum(Path(__file__).resolve().parents[1])
 SRC = REPO / "src" / "rechner_pipeline"
 
 #: Woerter, mit denen ein Artefakt eine Regression als gelaufen ausgaebe.

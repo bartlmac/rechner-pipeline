@@ -51,7 +51,9 @@ from tests.zeichnung_fixture import (
     ordnung_schreiben,
 )
 
-REPO = Path(__file__).resolve().parents[1]
+from tests.kernregression_testhelfer import pruefbaum
+
+REPO = pruefbaum(Path(__file__).resolve().parents[1])
 AGENTEN = REPO / ".claude" / "agents"
 
 

@@ -40,7 +40,9 @@ from rechner_pipeline.models.zeichnung import GUELTIGE_GATES
 from rechner_pipeline.ontologie import tbox
 from tests.zeichnung_fixture import linie_args, ARCHITEKTUR, annahme_args, zeichne_kernstand
 
-REPO = Path(__file__).resolve().parents[1]
+from tests.kernregression_testhelfer import pruefbaum
+
+REPO = pruefbaum(Path(__file__).resolve().parents[1])
 LINIE_MIT_UEBERGANG = (tuple(tbox.TBOX_VERSIONEN) if len(tbox.TBOX_VERSIONEN) > 1
                        else ("0.0.9", tbox.TBOX_VERSION))
 #: Die Basislinie (Weg c) — kuenstlich: ein Element.

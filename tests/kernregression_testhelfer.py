@@ -1,6 +1,7 @@
 """Echter kleiner Regressionslauf fuer die Autorisierungs-Fixtures der Suite.
 
-Diese Fixtures vergleichen den sauberen HEAD mit sich selbst. Sie belegen
+Die Aufrufer waehlen mit pruefbaum einen sauberen Stand der aktuellen
+Arbeitsbytes und vergleichen dessen HEAD mit sich selbst. Sie belegen
 keine Aenderung und ersetzen weder die Fallregression noch einen vom Menschen
 benannten Vollbestand. Bestand, beide Exporte, Produzent und Belegleser sind
 echt; es gibt keine Ausnahme oder abgeschaltete Pruefung.
@@ -13,12 +14,105 @@ from functools import lru_cache
 import os
 from pathlib import Path
 import re
+import stat
 import subprocess
 import sys
 import tempfile
 
 from rechner_pipeline.gates._provenienz import git_stand
 from rechner_pipeline.models import kernabnahme as ka
+
+
+def _git(repo: Path, *args: str) -> bytes:
+    return subprocess.run(['git', '--no-optional-locks', *args], cwd=repo, check=True,
+                          capture_output=True).stdout
+
+
+def _offene_dateien(repo: Path) -> tuple:
+    """Aktuelle Bytes statt nur Status: zwei offene Inhalte sind zwei Staende."""
+    namen = set(_git(repo, 'diff-index', '--no-renames', '--name-only', '-z', 'HEAD', '--').split(b'\0'))
+    namen.update(_git(repo, 'ls-files', '--others', '--exclude-standard', '-z').split(b'\0'))
+    zeilen = []
+    for name in sorted(n for n in namen if n):
+        relativ = os.fsdecode(name)
+        assert not any(t.startswith('.env') for t in Path(relativ).parts), \
+            'Umgebungsdateien sind keine Eingabe der Autorisierungs-Fixtures'
+        pfad = repo / relativ
+        # Git verfolgt Blaetter, keine Dateien durch einen neuen Eltern-Link.
+        verdeckt = any((repo / eltern).is_symlink() for eltern in Path(relativ).parents)
+        if verdeckt:
+            zeilen.append((relativ, 'geloescht', b'', 0))
+        elif pfad.is_symlink():
+            zeilen.append((relativ, 'link', os.readlink(pfad), 0))
+        elif pfad.is_file():
+            zeilen.append((relativ, 'datei', pfad.read_bytes(), stat.S_IMODE(pfad.stat().st_mode)))
+        else:
+            assert not pfad.exists() or pfad.is_dir(), f'kein einzelner Dateipfad: {pfad}'
+            zeilen.append((relativ, 'geloescht', b'', 0))
+    return tuple(zeilen)
+
+
+def pruefbaum(repo: Path) -> Path:
+    """Echter sauberer Fixture-Stand aus HEAD und saemtlichen Git-sichtbaren offenen Bytes.
+
+    Nur Test-Aufrufer waehlen diesen Ort explizit fuer Producer UND Leser.
+    Der normale Testlauf bleibt im Arbeitsbaum; dessen Index und Dateien
+    werden nicht angefasst. Produktive Dirty- und Hash-Wachen bleiben aktiv.
+    Ein anderer offener Inhalt bekommt einen anderen Pruefstand.
+    """
+    repo = repo.resolve()
+    commit = _git(repo, 'rev-parse', 'HEAD').decode().strip()
+    offen = _offene_dateien(repo)
+    if not offen and not _git(repo, 'status', '--porcelain').strip():
+        return repo
+    return _pruefbaum(repo, commit, offen)
+
+
+@lru_cache(maxsize=4)
+def _pruefbaum(repo: Path, commit: str, offen: tuple) -> Path:
+    ziel = Path(tempfile.mkdtemp(prefix='suite-pruefbaum-')) / 'repo'
+    _git(ziel.parent, 'clone', '--shared', '--no-hardlinks', str(repo), str(ziel))
+    assert _git(ziel, 'rev-parse', 'HEAD').decode().strip() == commit
+    # Zuerst alte Dateipfade entfernen: ein Elternpfad kann danach selbst
+    # Datei werden, oder eine alte Datei Platz fuer neue Kinder machen.
+    for name, _, _, _ in sorted(offen, key=lambda z: len(Path(z[0]).parts), reverse=True):
+        datei = ziel / name
+        assert datei.parent.resolve().is_relative_to(ziel), \
+            f'Dateipfad verlaesst den Pruefbaum: {name}'
+        if datei.is_symlink() or datei.is_file():
+            datei.unlink()
+            eltern = datei.parent
+            while eltern != ziel and not any(eltern.iterdir()):
+                eltern.rmdir()
+                eltern = eltern.parent
+    for name, art, wert, modus in offen:
+        if art == 'geloescht':
+            continue
+        datei = ziel / name
+        assert datei.parent.resolve().is_relative_to(ziel), \
+            f'Dateipfad verlaesst den Pruefbaum: {name}'
+        datei.parent.mkdir(parents=True, exist_ok=True)
+        if art == 'link':
+            datei.symlink_to(wert)
+        else:
+            datei.write_bytes(wert)
+            datei.chmod(modus)
+    if offen:
+        blaetter = {Path(name) for name, art, _, _ in offen if art != 'geloescht'}
+        pfade = [name for name, _, _, _ in offen
+                 if not any(eltern in blaetter for eltern in Path(name).parents)]
+        _git(ziel, '--literal-pathspecs', 'add', '--', *pfade)
+    if _git(ziel, 'diff', '--cached', '--name-only', '-z'):
+        # Ein Hilfscommit ausschliesslich in der Wegwerfkopie: keine Zeichnung.
+        botschaft = ('Aktuelle Arbeitsbytes der Autorisierungs-Fixtures\n\n'
+                     'Generated with Claude Code\n'
+                     'Claude-Session: https://claude.ai/code/session_01NVNwwyZqahpVMEgtxyfAMB\n')
+        _git(ziel, '-c', 'user.name=Pruefung', '-c', 'user.email=pruefung@example.invalid',
+             '-c', 'commit.gpgsign=false', 'commit', '-s', '-m', botschaft)
+    assert git_stand(ziel)['dirty'] == 'nein'
+    assert _git(repo, 'rev-parse', 'HEAD').decode().strip() == commit
+    assert _offene_dateien(repo) == offen, 'Arbeitsbaum waehrend des Fixture-Aufbaus veraendert'
+    return ziel
 
 
 @lru_cache(maxsize=4)

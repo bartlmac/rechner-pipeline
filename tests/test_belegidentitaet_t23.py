@@ -58,7 +58,9 @@ from tests.test_tbox_version_ao1 import _beleg as _tbox_beleg
 from tests.test_tbox_version_ao1 import _stellungnahme as _tbox_stellungnahme
 from tests.zeichnung_fixture import annahme_args
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
+from tests.kernregression_testhelfer import pruefbaum
+
+REPO_ROOT = pruefbaum(Path(__file__).resolve().parents[1])
 
 
 # --------------------------------------------------------------------------- #
@@ -109,18 +111,15 @@ def _belegte_hashes(ergebnis) -> set:
     return hashes
 
 
-QUELLCODE = (REPO_ROOT / "src").resolve()
+QUELLCODE = ((REPO_ROOT / "src").resolve(),
+             (Path(__file__).resolve().parents[1] / "src").resolve())
 
 
 def _ist_eingabe(pfad: Path, geschrieben: set) -> bool:
     """Weder eine in diesem Lauf geschriebene Ausgabe noch Quellcode."""
     if pfad in geschrieben:
         return False
-    try:
-        pfad.relative_to(QUELLCODE)
-        return False
-    except ValueError:
-        return True
+    return not any(pfad.is_relative_to(wurzel) for wurzel in QUELLCODE)
 
 
 def _pruefe_belegidentitaet(
