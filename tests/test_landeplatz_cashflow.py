@@ -1,7 +1,9 @@
 """Cashflow als eigene, beidseitig bewachte Schicht der PLV (ADR-033).
 
-W1 verbietet fremde Schichten, W2 verbietet fremden Codezugriff aus src,
-werkzeuge und system. Eigene interne Importe sind erlaubt.
+W1 verbietet fremde Schichten und jede dynamische Mechanismusnennung.
+W2 ergänzt die statische Zielauflösung aus src, werkzeuge und system um
+Inventarbudgets; keine vollständige Datenflussanalyse. Statische eigene
+Importe sind erlaubt, bloße Pfadoperationen sind keine Ladezugriffe.
 
 Knoten: system/architektur
 """
@@ -14,7 +16,7 @@ import pandas as pd
 import pytest
 
 from rechner_pipeline.ontologie.code_karte import SCHICHT_ERLAUBT
-from tests.schichtwache import innerhalb, ladeziele
+from tests.schichtwache import innerhalb, inventarbefunde, ladeziele, mechanismen
 
 WURZEL = Path(__file__).resolve().parents[1]
 LANDEPLATZ = WURZEL / "src" / "rechner_pipeline" / "cashflow"
@@ -32,13 +34,16 @@ def _auf_den_landeplatz(name: str) -> bool:
 
 
 def befunde_w1(ordner: Path) -> list:
-    """W1: Importe aus rechner_pipeline im Landeplatz."""
+    """W1: Fremdimporte und jede dynamische Mechanismusnennung im Landeplatz."""
     return [f"{datei.relative_to(ordner)}: {name}"
             for datei in sorted(ordner.rglob("*.py"))
             for name in ladeziele(datei.read_text(encoding="utf-8"),
                                   paket="rechner_pipeline.cashflow" +
                                   "".join("." + p for p in datei.relative_to(ordner).parts[:-1]))
-            if _aus_dem_system(name)]
+            if _aus_dem_system(name)] + [
+                f"{datei.relative_to(ordner)}:{zeile}: Lademechanismus {name}"
+                for datei in sorted(ordner.rglob("*.py"))
+                for zeile, _, name in mechanismen(datei.read_text(encoding="utf-8"))]
 
 
 def befunde_w2(wurzel: Path) -> list:
@@ -51,7 +56,7 @@ def befunde_w2(wurzel: Path) -> list:
                                   paket=".".join(datei.relative_to(wurzel / teil).parts[:-1])
                                   if teil == "src" else
                                   ".".join(datei.relative_to(wurzel).parts[:-1]))
-            if _auf_den_landeplatz(name)]
+            if _auf_den_landeplatz(name)] + [f"{ort}: {befund}" for ort, befund in inventarbefunde(wurzel)]
 
 
 def _probe():
@@ -88,7 +93,7 @@ def test_w2_kein_nachbar_importiert_den_landeplatz():
 ])
 def test_w1_meldet_einen_import_aus_dem_system(tmp_path, quelle, gemeldet):
     (tmp_path / "rechenwerk.py").write_text("import pandas as pd\n" + quelle, encoding="utf-8")
-    assert befunde_w1(tmp_path) == [f"rechenwerk.py: {n}" for n in gemeldet]
+    assert set(f"rechenwerk.py: {n}" for n in gemeldet) <= set(befunde_w1(tmp_path))
 
 
 def test_w1_laesst_fremde_bibliotheken_zu(tmp_path):
@@ -110,7 +115,7 @@ def test_w2_meldet_einen_import_des_landeplatzes(tmp_path, teil, quelle, gemelde
     for t in NACHBARN:
         (tmp_path / t).mkdir()
     (tmp_path / teil / "modul.py").write_text(quelle, encoding="utf-8")
-    assert befunde_w2(tmp_path) == [f"{teil}/modul.py: {n}" for n in gemeldet]
+    assert set(f"{teil}/modul.py: {n}" for n in gemeldet) <= set(befunde_w2(tmp_path))
 
 
 @pytest.mark.parametrize("quelle", ["from .cashflow import x\n", "from . import cashflow\n"])

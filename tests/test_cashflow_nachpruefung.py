@@ -14,7 +14,8 @@ import pandas as pd
 import pytest
 
 from tests.test_cashflow_review import _geladen, _schreibe
-from tests.test_landeplatz_cashflow import _probe, befunde_w1, befunde_w2
+from tests.test_landeplatz_cashflow import _probe, _aus_dem_system, _auf_den_landeplatz, befunde_w1, befunde_w2
+from tests.schichtwache import ladeziele
 
 
 @pytest.mark.parametrize("teil", ["src", "werkzeuge", "system"])
@@ -48,7 +49,7 @@ def test_builtin_level_wird_im_tatsaechlichen_callerpaket_aufgeloest(tmp_path, q
 
 
 @pytest.mark.parametrize("teil", ["src", "werkzeuge", "system"])
-def test_dateipfad_eines_unabhaengigen_cashflow_pakets_bleibt_erlaubt(tmp_path, teil):
+def test_unabhaengiges_cashflow_paket_ist_kein_zielbefund_aber_braucht_inventar(tmp_path, teil):
     ziel = tmp_path / "src/independent/cashflow/probe.py"
     _schreibe(ziel, "MARKER = 173\n")
     quelle = ("from importlib.util import spec_from_file_location, module_from_spec\n"
@@ -56,7 +57,9 @@ def test_dateipfad_eines_unabhaengigen_cashflow_pakets_bleibt_erlaubt(tmp_path, 
               "geladen = module_from_spec(s)\ns.loader.exec_module(geladen)\n")
     _geladen(tmp_path, quelle)
     _schreibe(tmp_path / teil / "erlaubt.py", quelle)
-    assert befunde_w2(tmp_path) == []
+    assert not any(_auf_den_landeplatz(z) for z in ladeziele(quelle))
+    befunde = befunde_w2(tmp_path)
+    assert befunde and all("Inventar" in b for b in befunde)
 
 
 @pytest.mark.parametrize("teil", ["src", "werkzeuge", "system"])
@@ -92,12 +95,13 @@ def test_runpy_mod_name_ist_derselbe_ladezugriff_wie_das_positionsargument(tmp_p
         assert befunde_w2(tmp_path)
 
 
-def test_eigener_builtin_fromlist_import_ueber_das_elternpaket_bleibt_erlaubt(tmp_path):
+def test_eigener_builtin_fromlist_import_ist_trotz_eigenem_ziel_ein_verbotener_mechanismus(tmp_path):
     quelle = 'geladen = __import__("rechner_pipeline", fromlist=["cashflow"]).cashflow\n'
     _geladen(tmp_path, quelle)
     ort = tmp_path / "src/rechner_pipeline/cashflow"
     _schreibe(ort / "eigen.py", quelle)
-    assert befunde_w1(ort) == []
+    assert not any(_aus_dem_system(z) for z in ladeziele(quelle, paket="rechner_pipeline.cashflow"))
+    assert befunde_w1(ort), "Auch ein eigener dynamischer Lader bleibt verboten"
 
 
 @pytest.mark.parametrize("endung", ["pyw", "txt"])
@@ -200,7 +204,8 @@ def test_builtin_fromlist_iteriert_auch_literale_sets_und_dictionaryschluessel(t
     if teil == "eigen":
         ort = tmp_path / "src/rechner_pipeline/cashflow"
         _schreibe(ort / "eigen.py", quelle)
-        assert befunde_w1(ort) == []
+        assert not any(_aus_dem_system(z) for z in ladeziele(quelle, paket="rechner_pipeline.cashflow"))
+        assert befunde_w1(ort), "Auch ein eigener dynamischer Lader bleibt verboten"
     else:
         _schreibe(tmp_path / teil / "angriff.py", quelle)
         assert befunde_w2(tmp_path)
@@ -216,7 +221,8 @@ def test_dateipfad_wird_am_src_paket_und_nicht_am_checkoutnamen_zugeordnet(tmp_p
     if teil == "eigen":
         ort = wurzel / "src/rechner_pipeline/cashflow"
         _schreibe(ort / "eigen.py", quelle)
-        assert befunde_w1(ort) == []
+        assert not any(_aus_dem_system(z) for z in ladeziele(quelle, paket="rechner_pipeline.cashflow"))
+        assert befunde_w1(ort), "Auch ein eigener dynamischer Lader bleibt verboten"
     else:
         _schreibe(wurzel / teil / "angriff.py", quelle)
         assert befunde_w2(wurzel)
@@ -230,7 +236,8 @@ def test_gleichnamiges_unterverzeichnis_bleibt_teil_des_eigenen_cashflow_pakets(
     _geladen(tmp_path, quelle)
     ort = tmp_path / "src/rechner_pipeline/cashflow"
     _schreibe(ort / "eigen.py", quelle)
-    assert befunde_w1(ort) == []
+    assert not any(_aus_dem_system(z) for z in ladeziele(quelle, paket="rechner_pipeline.cashflow"))
+    assert befunde_w1(ort), "Auch ein eigener dynamischer Lader bleibt verboten"
 
 
 @pytest.mark.parametrize("wache, teil", [("w1", "src"), ("w2", "werkzeuge"), ("w2", "system")])

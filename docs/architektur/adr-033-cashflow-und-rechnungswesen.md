@@ -148,16 +148,77 @@ die Modulübersicht folgen denselben Schichten. Die erzeugte Landkarte
 wird aus Code-Karte und Code-Index neu gebaut. Die JSON-Ausgaben der beiden
 Prüfkommandos bleiben Laufartefakte und werden nicht eingecheckt.
 
-Die Cashflow-Wachen prüfen auch statisch lesbare Dateipfade, relative
-dynamische Importe mit Basispaket und Zugriffe aus Werkzeugen und System.
-Ganze Namenssegmente verhindern Fehlalarme bei Geschwisterpaketen.
-Bekannte kurze Schichtnamen zählen ebenfalls als interne Namen. Ein
-Verzeichnispfad allein ist noch kein Laden von Code; explizite Dateilader
-werden auch für Verzeichnisse und abweichende Dateiendungen geprüft.
-Gegenproben laden synthetischen Zielcode tatsächlich. Die Analyse bleibt
-dateilokal; beliebige berechnete Programme werden damit nicht vollständig
-analysiert. Für das Paket gelten zusätzlich die vorhandenen Wachen gegen
-unlesbare dynamische Importe und Dateilader.
+Seit dem beauftragten Nachtrag vom 03.12.2026 gilt in `cashflow`,
+`plv_soll`, `plv_finanzdaten` und `finanzen` ein vollständiges Verbot
+dynamischer Lademechanismen. Schon eine AST-Nennung von `importlib`,
+`runpy`, `pkgutil`/`zipimport`, `__import__`, `exec`, `eval`, `compile`,
+einem Dateilader oder `sys.modules` ist ein Befund. Das gilt auch für
+unbenutzte Ursprünge, Aliase und bekannte kurze oder qualifizierte
+Symbolstrings. Auch die CPython-Ursprünge `_frozen_importlib`,
+`_frozen_importlib_external`, `_imp` und das alte `imp` sind gesperrt. Kommentare und
+Docstrings zählen als Prosa. Statische eigene Importe und die beschlossenen
+lesenden Kanten bleiben erlaubt; dynamische Eigenimporte sind verboten.
+
+Für den übrigen Code unter `src/`, `werkzeuge/` und `system/` hält
+`tests/ladeinventar.py` je Datei die gemessene Zahl nicht überlappender
+AST-Nennungen und deren Begründung fest. Eine neue Datei mit einem
+Mechanismus oder eine höhere Zahl scheitert an den ursprünglichen Wachen,
+bis ein Mensch den Inventareintrag ergänzt. Verringerungen sind erlaubt.
+Die initialen Einträge werden mit diesem Nachtrag erfasst. Eine automatische
+Erneuerung gibt es nicht. Ein unverändertes Budget beweist weder unveränderte
+Bedeutung noch eine erlaubte Verwendung; diese Grenze bleibt im Review.
+
+Bei importiertem `sys` zählt auch der literale Registryschlüssel
+`modules`; Namespace-/Registryzugriffe werden so unabhängig vom Getter
+konservativ erfasst. Direkte Zugriffe auf `sys.__dict__` und
+`sys.__getattribute__` zählen ebenfalls.
+
+Reexporte derselben unterstützten Laderobjekte aus den bekannten
+Standardbibliothek-Namensräumen werden anhand ihrer Objektidentität
+derselben Zielprüfung zugeordnet.
+
+Das Symbolvokabular umfasst kurze eigene Funktions-/Klassennamen und
+qualifizierte Namen der bekannten Lader-Namensräume in der
+Referenzumgebung CPython 3.11. Diese Standardbibliothek-Namensräume werden
+nur gelesen; es wird weder Prüflingscode ausgeführt noch ein Prüflingsname
+importiert. Ein bloßes Dateipräfix wie `runpy.json` ist kein Symbol.
+
+Als zweite Linie prüfen die Wachen statisch lesbare Importziele und
+Argumente bekannter Lader, einschließlich relativer `import_module`-Ziele,
+Tupelaliase, Parameterdefaults und literaler entpackter Schlüsselwörter,
+auch bei `runpy`. Spätere Aliasneubelegungen löschen frühere Laderursprünge
+nicht. Ganze Namenssegmente erlauben Geschwisterpakete; bekannte kurze
+Schichtnamen zählen als intern. Belegte literale Bestandteile eindeutig importierter, nicht neu belegter
+`Path`-/`PurePath`-Konstruktoren gelten auch mit Symbolnamen als Datenpfade.
+Dies gilt ebenso für einmalig einem solchen Pfad zugewiesene Variablen.
+Ausführbare Unteraufrufe übernehmen die Pfadausnahme nicht. Bei anderen
+Bindungen entfällt die Ausnahme. Attributänderungen, Sternimporte und
+erkannte reflektierende Bindungszugriffe (auch importierte Aliase) in
+derselben Datei heben sie vorsorglich insgesamt auf: Ohne allgemeine
+Objektanalyse ist die Unverändertheit der Konstruktoren dann nicht belegt.
+Nackte bekannte Symbolstrings werden konservativ
+als Mechanismusnennung behandelt; eine allgemeine Verwendungsanalyse
+findet nicht statt. Ein Pfad zählt nur bei Übergabe an einen
+erkannten Lader, weil reine Metadatenoperationen keinen Code laden.
+Daten- und Dokumentationspfade bleiben erlaubt. Explizite Dateilader
+werden unabhängig von Dateiendung oder Verzeichnisform geprüft.
+
+Die zweite Linie wertet Modulnamen bei `importlib.import_module`,
+`__import__`, `runpy.run_module`, den Bootstrapfunktionen `_gcd_import`,
+`_find_and_load` und `_find_and_load_unlocked` sowie `pkgutil.resolve_name`
+aus. Dateipfade werden bei `spec_from_file_location`, den drei
+`SourceFileLoader`-/`SourcelessFileLoader`-/`ExtensionFileLoader`-Klassen
+und `runpy.run_path` ausgewertet. Andere APIs, insbesondere native Lader
+mit Spec- oder Bytecodeobjekten, unterliegen der Mechanismus- und
+Inventarwache; eine Zielauflösung dafür wird nicht behauptet.
+
+Diese Prüfung ist keine allgemeine Datenfluss-, Scope- oder
+Ausführungsanalyse. Beliebige berechnete Namen, Reflexion und
+Weitergaben zwischen Dateien werden nicht vollständig aufgelöst. Das
+Verbot an den Mechanismusursprüngen und das Inventar begrenzen diese
+Lücke, ersetzen aber kein Review. Gegenproben laden synthetischen Zielcode
+tatsächlich und rufen die ursprünglichen Wachen auf. Für das Paket gelten
+zusätzlich die vorhandenen Wachen der Code-Karte.
 
 Die numerischen Regressionstests verwenden echte Parquet-Dateien.
 Dezimaljahre dürfen keinen Nachkommateil verlieren; die Summierung darf

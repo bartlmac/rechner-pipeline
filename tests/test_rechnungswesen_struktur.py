@@ -1,8 +1,10 @@
 """Importgrenzen des leeren Rechnungswesengerüsts (ADR-033).
 
-Die Wache erfasst auch statisch lesbare Ladepfade aus externen Werkzeugen.
-Kurze Namen bekannter Paketschichten gelten ebenfalls als intern. Die
-fachliche Prüfung der künftigen Dateiverträge entsteht mit deren Bau.
+In den drei Schichten sind dynamische Mechanismusnennungen verboten.
+Außerhalb begrenzt das Inventar ihren Bestand; statische Zielauflösung
+prüft zusätzlich bekannte Importnamen und Laderargumente, keine beliebigen
+Datenflüsse. Reine Pfadangaben sind erlaubt. Kurze bekannte Schichtnamen
+bleiben intern. Fachliche Dateiprüfungen entstehen erst mit den Verträgen.
 
 Knoten: system/architektur
 """
@@ -13,7 +15,7 @@ from pathlib import Path
 import pytest
 
 from rechner_pipeline.ontologie.code_karte import SCHICHT_ERLAUBT
-from tests.schichtwache import innerhalb, ladeziele
+from tests.schichtwache import innerhalb, inventarbefunde, ladeziele, mechanismen
 
 WURZEL = Path(__file__).resolve().parents[1]
 # Unabhängige Sollvorgabe des Auftrags, nicht aus der Implementierung abgeleitet.
@@ -25,14 +27,18 @@ ERLAUBT = {
 
 
 def befunde_rechnungswesen(wurzel):
-    befunde = []
+    befunde = list(inventarbefunde(wurzel))
     for teil in ("src", "werkzeuge", "system"):
         for datei in sorted((wurzel / teil).rglob("*.py")):
             rel = datei.relative_to(wurzel)
             teile = rel.parts
             schicht = teile[2] if teile[:2] == ("src", "rechner_pipeline") and len(teile) > 3 else None
             paket = ".".join(teile[1:-1] if teil == "src" else teile[:-1])
-            for ziel in ladeziele(datei.read_text(encoding="utf-8"), paket=paket):
+            quelle = datei.read_text(encoding="utf-8")
+            if schicht in ERLAUBT:
+                befunde.extend((str(rel), f"Zeile {zeile}: Lademechanismus {name}")
+                               for zeile, _, name in mechanismen(quelle))
+            for ziel in ladeziele(quelle, paket=paket):
                 # Vorhandene Schichtnamen bleiben auch ohne Paketpräfix intern.
                 if ziel.split(".")[0] in SCHICHT_ERLAUBT:
                     ziel = "rechner_pipeline." + ziel
