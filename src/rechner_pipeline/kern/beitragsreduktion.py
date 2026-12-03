@@ -575,7 +575,7 @@ def reduziere_geschichtet(
         # Die Folgebewertung braucht keinen Sonderweg: Der Zahlungspfad mit
         # q = 0 IST der zustandslose Vertrag mit f x S — nachgemessen gegen
         # den unabhaengigen Kern mit gesenkter Summe auf 1e-15
-        # (tests/test_teilkuendigung_produktiv_t2612.py).
+        # (siehe den Test zur produktiven Teilkuendigung).
         _pruefe_eingaben(grund.mp, jahr, anteil, verfahren)
         for erh_jahr, _kern in scheiben:
             if jahr - erh_jahr < 0:

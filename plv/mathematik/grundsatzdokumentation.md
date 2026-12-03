@@ -277,7 +277,7 @@ Zustände und ersetzt keine Prüfung ihrer Entstehungsfolge.
 
 Bei nicht darstellbaren Extremtarifen ist die verbleibende
 Zustandsabhängigkeit der Tarifierbarkeit als Grenze zugelassen
-(Stand vom 03.12.2026). Eine vollständige zustandsunabhängige
+(festgelegt am 03.12.2026). Eine vollständige zustandsunabhängige
 Tarifierbarkeit wird nicht zugesagt: Ein Tarif kann in einem Zustand
 angenommen und bei einer später benötigten, nicht darstellbaren
 bedingten Größe benannt verweigert werden.
@@ -411,8 +411,8 @@ Fassung ist `alt_absetzung_ist_teilkuendigung` in `models/bestand.py`.
 
 Welche Vorgänge der Quelle in welche des Zielsystems übergehen, legt der
 Tarifplan des Produkts fest, das den Bestand aufnimmt (KLV: Abschnitt 7.2,
-für den übernommenen Tarif TG2015). *Stand vom
-2026-10-01.* Verworfen wurden: das Vokabular der Quelle in die Führung
+für den übernommenen Tarif TG2015; *festgelegt am
+2026-10-01*). Verworfen wurden: das Vokabular der Quelle in die Führung
 mitzunehmen (derselbe Code hätte im Ledger zwei Bedeutungen, je nachdem,
 woher der Vertrag kam), und die Lieferung beim Eingang umzuschreiben; der
 Eingang ist unantastbar (ADR-002), die Übersetzung gehört in die abgeleitete
@@ -430,8 +430,8 @@ Abschluss, Ledger-Herleitung, Bewegungskonto, Führungsprobe,
 Migrationssuite, aktuarieller Test) rechnet dieselbe Folge; die
 nachrechenbare Fassung ist `kern/vorgangsfolge.py`. Welche Folgen ein
 Produkt zulässt und wie jeder Vorgang den Zustand ändert, legt der
-Tarifplan fest (KLV: Abschnitt 7.3). *Stand vom
-2026-10-01.*
+Tarifplan fest (KLV: Abschnitt 7.3; *festgelegt am
+2026-10-01*).
 
 # 8 Schichten der Bewertung
 
@@ -687,7 +687,7 @@ nachrechenbare Fassung dieser Zuordnung ist `HEILUNG` in
 |---|---|---|
 | Beitragsfreistellung (`PEX`) | konsumiert | wertstetig als Zuschlag auf die beitragsfreie Summe (`VS_bfr`) |
 | Beitragsherabsetzung (`RED`), prospektiv oder mit Abzug, nur vor dem Beitragsende | konsumiert | in die beitragsfreie Summe des umgewandelten Teils; Ledger-Zeile `dDK_absorption`, keine Auszahlung. Mit Abzug trifft der Stornoabzug $(1-f)\cdot$StoAb nur den Grundvertrag, nicht die Schicht (Konvention wie beim Rückkauf). *Präzisierung 2026-09-26.* |
-| Teilkündigung (`TKU`), eigener Geschäftsvorfall jeder Generation, vor und nach dem Beitragsende und nach der Beitragsfreistellung | konsumiert | **vollständig in die Auszahlung** des gekündigten Anteils: `RKW_teilkuendigung` $= (1-f)\cdot$ Rückkaufswert der betroffenen Bausteine $+$ Schichtwert. Der Stornoabzug trifft nur den Rückkaufswert, nicht die Schicht (Konvention wie beim Rückkauf). *Präzisierung 2026-09-22.* Herabsetzung und Teilkündigung sind zwei Vorgänge mit eigenen Codes; eine Teilkündigung ist nie als `RED` gebucht (Tarifplan KLV 7.2, ADR-023; *Stand vom 2026-10-01*). |
+| Teilkündigung (`TKU`), eigener Geschäftsvorfall jeder Generation, vor und nach dem Beitragsende und nach der Beitragsfreistellung | konsumiert | **vollständig in die Auszahlung** des gekündigten Anteils: `RKW_teilkuendigung` $= (1-f)\cdot$ Rückkaufswert der betroffenen Bausteine $+$ Schichtwert. Der Stornoabzug trifft nur den Rückkaufswert, nicht die Schicht (Konvention wie beim Rückkauf). *Präzisierung 2026-09-22.* Herabsetzung und Teilkündigung sind zwei Vorgänge mit eigenen Codes; eine Teilkündigung ist nie als `RED` gebucht (Tarifplan KLV 7.2, ADR-023; *festgelegt am 2026-10-01*). |
 | Rückkauf (`STO`) | ausgezahlt | im Rückkaufswert (`RKW`); wertkontinuierlich |
 | zweiter und jeder weitere Vorgang einer Folge (7.2) | — | Die Schicht ist mit dem ersten rechnenden Vorgang nach der Verankerung konsumiert; ein späterer Vorgang findet keine Schicht mehr und rechnet allein auf dem Zustand, den der erste hinterlassen hat. Ein Vorgang **vor** der Verankerung (Vorgeschichte) konsumiert nichts. *Präzisierung 2026-10-01.* |
 | Dynamische Erhöhung (`ERH`) | bleibt | nicht rechnend — die Schicht wartet auf den nächsten rechnenden Vorfall |
