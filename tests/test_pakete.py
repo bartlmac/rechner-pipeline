@@ -8,8 +8,8 @@ sonst faellt eine verletzte Datei erst auf, wenn jemand den Fall nachfaehrt,
 und das dauert vierzig Minuten.
 
 Geprueft wird Mechanik: Pflichtdateien, Pruefsummen, keine fremde Datei.
-Ob der Commit unter STAND in der Geschichte liegt, prueft dieser Test NICHT:
-Die CI holt nur den letzten Commit; das prueft das Nachfahren selbst.
+Die Bindungspruefung kontrolliert beide Commitstaende und ihre Geschichte.
+Die CI laedt dafuer die vollstaendige lokale Geschichte.
 
 Weg B bindet die historischen Gegenstaende an den NACH-Commit des Pakets.
 Der heutige Kern darf davon abweichen; seinen Nichtberuehrungsnachweis

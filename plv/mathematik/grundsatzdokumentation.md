@@ -175,6 +175,147 @@ Diskontiert wird mit einem über die Vertragslaufzeit konstanten
 Rechnungszins des Modellpunkts. Der Zins ist Parameter der Rechnung,
 keine Modulkonstante: Jede Generation bringt ihren eigenen mit.
 
+## 4.4 Tarifliche Beitragszerlegung und lokale Vorfälle
+
+Die Beitragszerlegung verwendet den bewerteten Vertragszustand und dieselben
+Zahlungsprofile wie die Rückwärtsrekursion. Sie führt keine zweite
+Vertragshistorie. Eine Periode wird durch volle Vertragsmonate und ihre
+Randphasen bezeichnet. Der gewöhnliche Anfang liegt nach den Vorgängen,
+aber vor der neuen Beitrags- oder Rentenrate. Das gewöhnliche Ende liegt
+vor den Folgevorfällen und vor der Folgerate. Jeder tatsächliche Vorfall
+bildet einen eigenen Abschnitt ohne Zeitdauer mit Zustand davor und danach.
+Statuswechsel wirken vor der neuen Rate am selben Jahrestag.
+
+Für einen Jahresanker bezeichnen $P$ den tariflichen Jahresbeitrag,
+$C$ die laufenden Tarifkosten, $R_{\mathrm{Ris}}$ den erwarteten
+Risikobeitrag und $S$ den Sparanteil. Dieser Risikobeitrag ist vom Residuum
+$R$ des Migrationszugangs in Abschnitt 9 zu unterscheiden. Mit
+vorschüssiger Leistung $H_v$ und nachschüssiger Leistung $H_n$ gilt:
+
+$$S=P-C-R_{\mathrm{Ris}},\qquad
+Z=i\,(V_0+P-C-H_v).$$
+
+Kosten und Risiko werden unabhängig von der Reserveveränderung bestimmt.
+Bei der Kapitallebensversicherung folgt $C$ aus den Kostenprofilen der
+beitragspflichtigen und beitragsfreien Teile einschließlich Stückkosten
+und Zahlweisenaufschlag. Nach dem Beitragsende bleiben die tariflichen
+Folgekosten bestehen. Das erwartete Risiko ist
+
+$$R_{\mathrm{Ris}}=q_{x+j}\,
+ (H_{\mathrm{Tod}}-V_{1,\mathrm{vor\ Auszahlung}}).$$
+
+Bei Berufsunfähigkeit entspricht $C$ im aktiven Zustand der Brutto-Netto-
+Spanne, im Leistungszustand null. Mit dem Verbleibezustand $s$ gilt
+
+$$R_{\mathrm{Ris}}=\sum_{s',d'}p_{(s,d)\to(s',d')}
+\left(V_1(s',d')-V_1(s,d_{\mathrm{fortgeführt}})\right).$$
+
+Die exakte Dauer der laufenden BU-Phase bleibt erhalten. Nur der
+Tafelzugriff kappt auf die Ultimate-Stufe. Die Jahresrente ist
+vorschüssig. Auf dem Verbleibepfad lautet die Kontrolle:
+
+$$V_{1,\mathrm{nach\ Auszahlung}}-V_0=S+Z-H_v-H_n.$$
+
+Der Jahresanker weist beide Reservephasen am Ende aus. Am Ablauf der
+Kapitallebensversicherung ist die Reserve vor Auszahlung gleich der
+Endleistung; damit ist der Risikobeitrag null. Die Endleistung ist
+nachschüssig, die Reserve danach null. Ein Intervall mit gewöhnlicher
+Endphase enthält die Ablaufreserve vor Auszahlung und keine gezahlte
+Endleistung. Der anschließend eigene Ablaufabschnitt trägt die Zahlung.
+Die ausdrücklich gewählte Endphase nach Ablaufleistung enthält dagegen
+diese Zahlung und endet mit beendetem Vertrag. Beide Darstellungen sind
+Alternativen derselben Zahlung und dürfen nicht addiert werden.
+
+Die einmaligen Abschlusskosten $C_{AK}=\alpha\,t\,BJB$ stehen getrennt
+von den Jahreskosten. Beim Zugang erklären sie den Übergang von null
+zur negativen Anfangsreserve. Für einen lokalen Vorfall mit Auszahlung
+$H$ wird der realisierte Änderungs- oder Risikoaufwand ausgewiesen:
+
+$$J=V_{\mathrm{nach}}-V_{\mathrm{vor}}+H+C_{AK}.$$
+
+Dieser lokale Betrag ersetzt nicht den erwarteten Risikobeitrag.
+Erhöhungen, Beitragsfreistellungen, Herabsetzungen und Teilkündigungen
+verwenden die bestehenden Zustandsübergänge und deren Tarifregeln.
+Die Reserven und Abschlusskosten bleiben je Baustein nachvollziehbar;
+vertragsweite Rückkaufsabzüge und Auszahlungen werden als gemeinsame
+Position kenntlich gemacht.
+
+Die lokale Zerlegung prüft Modell-, Zustands-, Perioden- und Vorgangsfelder
+vor der Bewertung auf Typ, Endlichkeit und zulässigen Wertebereich. Das
+gilt auch für tote und beendete Zustände. Tafeldomänen, Tarifierbarkeit,
+Vorgangsjahre und Reduktionsanteile werden über die bestehenden
+Kernanschlüsse geprüft. Ungültige Eingaben führen zu einem benannten
+Zerlegungsfehler mit dem betroffenen Feld, nicht zu Ersatznullen.
+
+Zur Tarifierbarkeit gehören die abgeleiteten Beitrags- und Barwertgrößen,
+auch wenn ein Zustand keine Beiträge mehr zahlt. Die vorhandenen
+Beitragsfunktionen liefern Netto- und Bruttosätze, Jahres- und Zahlbeiträge;
+auch die Hochrechnung der Zahlbeiträge auf das jährliche Soll wird geprüft.
+Bei mehreren Bausteinen muss auch das vertragsweite Beitragssoll aus den
+fortgeführten Beitragskernen endlich sein. Herabsetzungen gehen mit ihren
+wirksamen Beitragsfaktoren ein; die ursprünglichen Einzeltarife bleiben
+gesondert geprüft. Ein zur Erhöhung vorgeschlagener Baustein wird einbezogen.
+Die vorhandenen Barwertfunktionen liefern die zugehörigen Renten- und
+Leistungsbarwerte. Diese Größen müssen endlich und ihrem Zweck entsprechend
+nicht negativ beziehungsweise als Rentennenner positiv sein. Ein negativer
+Beitragssatz bleibt auch dann unzulässig, wenn ein Überlauf oder die
+Multiplikation mit einer Nullsumme ihn als negative Null darstellt. Eine
+zulässige Nullsumme oder eine beitragsfreie Zeit bleiben davon unberührt.
+
+Die Tafelgrenze umfasst je Baustein Eintrittsalter zuzüglich
+Versicherungsdauer, Beitragsdauer und Zillmerdauer. Eine Erhöhung trägt
+ihr eigenes Eintrittsalter und ihre eigene Zillmerdauer. Davon getrennt
+werden die tatsächlich erreichten bedingten Bewertungsanker auf
+Tafelerschöpfung geprüft, einschließlich des rechten Jahrestags eines
+angebrochenen Jahres. Bei Berufsunfähigkeit umfasst der Tafelzugriff alle
+Alter bis Eintrittsalter zuzüglich Versicherungsdauer minus eins und alle
+Select-Dauern bis zur vorhandenen Kappungsgrenze. Nicht darstellbare
+Bewertungsergebnisse und arithmetische oder Domänenfehler führen zu einem
+Zerlegungsfehler mit Feld- oder Größenbezug. Die Feld- und Tarifprüfung
+belegt keine vollständige Konsistenz beliebig nachträglich veränderter
+Zustände und ersetzt keine Prüfung ihrer Entstehungsfolge.
+
+Bei nicht darstellbaren Extremtarifen ist die verbleibende
+Zustandsabhängigkeit der Tarifierbarkeit als Grenze zugelassen
+(Entscheidung vom 03.12.2026). Eine vollständige zustandsunabhängige
+Tarifierbarkeit wird nicht zugesagt: Ein Tarif kann in einem Zustand
+angenommen und bei einer später benötigten, nicht darstellbaren
+bedingten Größe benannt verweigert werden.
+
+Die Genauigkeitszusage gilt für darstellbare, realistische Größen.
+Bei extremen endlichen Größen können Auslöschung und Unterlauf auftreten;
+eine universelle relative Genauigkeit und eine zusätzliche Präzisionsregel
+sind nicht zugesagt. Auch diese numerische Grenze ist am 03.12.2026
+zugelassen worden.
+
+Die Prüfung der vollständigen KLV-Vorgangsfolge liegt bei der vorhandenen
+Vorgangsfolge. Der Aufrufer muss sie vor lokalen KLV-Aufrufen verwenden;
+sie prüft Reihenfolge und doppelte Herabsetzungen am selben Jahrestag.
+Die lokale Zerlegung erhält einen gegebenen Zustand und führt keine
+vollständige Ereignishistorie. Insbesondere belegt ein aus einer
+Teilkündigung entstandener Zustand für sich allein nicht seinen
+historischen Wirkungstag. Verbindlich gilt die am 03.12.2026 gewählte
+Aufrufvorbedingung (Weg 1): Allein die vorhandene Vorgangsfolge prüft
+die Abfolge; der Aufrufer übergibt deren Zustände unverändert an die
+lokale Zerlegung.
+
+Teilperioden werden durch Differenzen der erreichten Gewichte ihrer
+Jahresanker additiv zugeordnet. Bei Kapitallebensversicherung gilt
+$w=m/12$ innerhalb des Vertragsjahres. Bei Berufsunfähigkeit bleibt $w=0$
+bis zum Folgejahrestag und ist dort eins. Eine unterjährige BU-Reserve
+entsteht dadurch nicht. Die Ablaufzahlung bleibt eine Punktzahlung und
+wird nicht monatsanteilig ausgezahlt. Alle Größen bleiben ungerundet;
+negative Spar-, Risiko- und Zinsanteile sind zulässig.
+
+Kalenderzuordnung, Beitragsfälligkeitssoll, datierter Rentenplan,
+Zeitüberleitung, Beitragsüberträge und Nullbegrenzung gehören nicht zu
+dieser Zerlegung. Sie verwenden die gelieferten Jahresanker, ohne die
+Tarifformeln erneut zu bilden. Monatliche BU-Auszahlungen und Vorfälle
+außerhalb des Jahrestagsgitters sind nicht unterstützt. Eine Zerlegung
+mit Korrekturschicht verlangt einen eigens unterstützten Vertrag; ohne
+diesen wird sie verweigert. Unbekannte Zustände und Zeitregeln werden
+nicht durch Ersatzwerte ergänzt.
+
 # 5 Rechnungsgrundlagen
 
 ## 5.1 Tafelschicht und Domäne
