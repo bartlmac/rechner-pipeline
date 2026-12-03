@@ -178,3 +178,13 @@ erfüllt sie in `src/rechner_pipeline/plv/` (Ebene 3, außerhalb von
 sind Altlast und schrumpfen je Stufe. Die Frage „ob daraus eine
 Paketteilung folgt" ist damit beantwortet: kein eigenes Repository, ein
 Vertrag im Paket.
+
+## Nachtrag 2026-12-02 (ADR-033)
+
+Cashflow und das Gerüst des Rechnungswesens gehören zum Objekt PLV auf
+Ebene 3. Ihre neuen Schichten und Wachen stehen in
+[ADR-033](adr-033-cashflow-und-rechnungswesen.md). Für diese Grenzen prüfen
+Tests auch statisch lesbare Ladezugriffe aus `werkzeuge/` und `system/`.
+Das erweitert die Reichweite für diese Anwendungsgrenzen, nicht die
+Schichtenkarte für sämtliche externen Werkzeuge. Simulationswerkzeuge
+gehören weiter zur PLV als Ganzem auf Ebene 4.
