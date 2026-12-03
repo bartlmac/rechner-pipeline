@@ -10,6 +10,8 @@ Knoten: system/assurance
 """
 from __future__ import annotations
 
+import atexit
+from contextlib import ExitStack
 from functools import lru_cache
 import os
 from pathlib import Path
@@ -21,6 +23,10 @@ import tempfile
 
 from rechner_pipeline.gates._provenienz import git_stand
 from rechner_pipeline.models import kernabnahme as ka
+
+
+# Alle Staende bleiben bis zum Laufende verfuegbar, auch nach Verdraengung aus dem Cache.
+_pruefbaeume = ExitStack()
 
 
 def _git(repo: Path, *args: str) -> bytes:
@@ -70,7 +76,8 @@ def pruefbaum(repo: Path) -> Path:
 
 @lru_cache(maxsize=4)
 def _pruefbaum(repo: Path, commit: str, offen: tuple) -> Path:
-    ziel = Path(tempfile.mkdtemp(prefix='suite-pruefbaum-')) / 'repo'
+    ziel = Path(_pruefbaeume.enter_context(
+        tempfile.TemporaryDirectory(prefix='suite-pruefbaum-'))) / 'repo'
     _git(ziel.parent, 'clone', '--shared', '--no-hardlinks', str(repo), str(ziel))
     assert _git(ziel, 'rev-parse', 'HEAD').decode().strip() == commit
     # Zuerst alte Dateipfade entfernen: ein Elternpfad kann danach selbst
@@ -104,15 +111,23 @@ def _pruefbaum(repo: Path, commit: str, offen: tuple) -> Path:
         _git(ziel, '--literal-pathspecs', 'add', '--', *pfade)
     if _git(ziel, 'diff', '--cached', '--name-only', '-z'):
         # Ein Hilfscommit ausschliesslich in der Wegwerfkopie: keine Zeichnung.
-        botschaft = ('Aktuelle Arbeitsbytes der Autorisierungs-Fixtures\n\n'
-                     'Generated with Claude Code\n'
-                     'Claude-Session: https://claude.ai/code/session_01NVNwwyZqahpVMEgtxyfAMB\n')
+        botschaft = 'Aktuelle Arbeitsbytes der Autorisierungs-Fixtures'
         _git(ziel, '-c', 'user.name=Pruefung', '-c', 'user.email=pruefung@example.invalid',
-             '-c', 'commit.gpgsign=false', 'commit', '-s', '-m', botschaft)
+             '-c', 'commit.gpgsign=false', 'commit', '-m', botschaft)
     assert git_stand(ziel)['dirty'] == 'nein'
     assert _git(repo, 'rev-parse', 'HEAD').decode().strip() == commit
     assert _offene_dateien(repo) == offen, 'Arbeitsbaum waehrend des Fixture-Aufbaus veraendert'
     return ziel
+
+
+def raeume_pruefbaeume_auf() -> None:
+    """Nur die von diesem Prozess angelegten Kopien nach dem Testlauf entfernen."""
+    _pruefbaum.cache_clear()
+    _pruefbaeume.close()
+
+
+# Rueckfall auch fuer direkte Helfer-Prozesse ohne pytest-Sessionabschluss.
+atexit.register(raeume_pruefbaeume_auf)
 
 
 @lru_cache(maxsize=4)

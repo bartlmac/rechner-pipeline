@@ -139,6 +139,10 @@ def pytest_sessionstart(session) -> None:
 @pytest.hookimpl(trylast=True)
 def pytest_sessionfinish(session, exitstatus) -> None:
     """Hat sich der Baum waehrend des Laufs veraendert, ist der Lauf rot."""
+    from tests.kernregression_testhelfer import raeume_pruefbaeume_auf
+
+    # Auch jeder Worker besitzt Kopien; der Waechter gehoert nur dem Controller.
+    raeume_pruefbaeume_auf()
     waechter = getattr(session.config, "_baumwaechter", None)
     if waechter is None:
         return
