@@ -1,7 +1,7 @@
 """Die Vorgangsfolge eines Vertrags — EIN Zustand, den jeder Leser rechnet.
 
-Seit dem Entscheid des Maintainers vom 2026-10-01 (ADR-023, Nachtrag
-2026-10-01; Tarifplan KLV 7.1 bis 7.3) traegt ein Vertrag beliebig viele
+Ein Vertrag traegt gemaess ADR-023, Nachtrag 2026-10-01, und Tarifplan KLV
+7.1 bis 7.3 beliebig viele
 Beitragsherabsetzungen (``RED``) und Teilkuendigungen (``TKU``), in jeder
 Reihenfolge, verschraenkt mit dynamischen Erhoehungen (``ERH``) und einer
 Beitragsfreistellung (``PEX``). Vorher kannte der Kern hoechstens EINEN
@@ -30,7 +30,7 @@ jede Erhoehungsscheibe sind je ein Baustein. Ein Baustein traegt
 * seinen WIRKSAMEN Kern: den Modellpunkt mit der Summe nach allen
   Teilkuendigungen. Die Teilkuendigung trifft jeden Bestandteil des Bausteins
   mit demselben Anteil — fortgefuehrten Teil, beitragsfreie Teilsummen,
-  Zillmer-Rueckstand; der Kern ist summenhomogen (Fund N10), also ist der
+  Zillmer-Rueckstand; der Kern ist summenhomogen, also ist der
   teilgekuendigte Baustein der gewoehnliche Baustein mit kleinerer Summe;
 * seinen VERLAUF relativ zu diesem Kern (Abschnitte ``(ab, c, q)``): ``c``
   ist der fortgefuehrte Beitragsfaktor (jede Herabsetzung multipliziert ihn
@@ -47,12 +47,11 @@ bitgleich wie zuvor ueber ``ReduzierterVertrag`` (Test
 Reihenfolge. Ein beitragspflichtiger Vertrag ohne Vorgang wird gar nicht
 ueber diese Klasse gerechnet; seine Werte entstehen unveraendert im Kern. Ein
 beitragsfrei gestellter Vertrag ohne Herabsetzung und Teilkuendigung ist die
-Folge aus seinen Scheiben und der Freistellung (Kern 3.19.0, Pruefrunde H,
-H01): Die Bewertung liest Reserve und Rueckkaufswert des beitragsfreien
+Folge aus seinen Scheiben und der Freistellung (Kern 3.19.0): Die Bewertung liest Reserve und Rueckkaufswert des beitragsfreien
 Vertrags hier, statt sie daneben zu rechnen — dieselben Ausdruecke wie
-``monatsreserve_beitragsfrei`` fuer die Reserve, der Rueckkaufswert nach B3.
+``monatsreserve_beitragsfrei`` fuer die Reserve, der Rueckkaufswert nach Tarifplan KLV 6 und 7.2.
 
-**Regeln der Verkettung** (Tarifplan KLV 7.3, Annahmen B2 bis B4):
+**Regeln der Verkettung** (Tarifplan KLV 7.3):
 
 * Jeder Vorgang wirkt proportional auf den Vertrag in seinem AKTUELLEN
   Zustand.
@@ -62,7 +61,7 @@ Vertrags hier, statt sie daneben zu rechnen — dieselben Ausdruecke wie
   Tarifwerk: je Vertrag oder je Baustein), dazu eine noch getragene
   Korrekturschicht vollstaendig. Welche Bausteine betroffen sind, sagt das
   Tarifwerk (``tku_umfang``): alle (eigene Tarife der PLV) oder nur die
-  Grundversicherung (Bedingungswerk des uebernommenen Tarifs, Entscheid B1 vom 2026-10-01).
+  Grundversicherung (Bedingungswerk des uebernommenen Tarifs).
 * Beitragsherabsetzung mit Anteil f: der Beitrag jedes Bausteins mal f, der
   freiwerdende Anteil des Rueckkaufs-Tracks wird nach dem Verfahren des
   Tarifs (prospektiv / mit Abzug) in eine weitere fixierte beitragsfreie
@@ -71,14 +70,13 @@ Vertrags hier, statt sie daneben zu rechnen — dieselben Ausdruecke wie
   Beitragsfreistellung (benannt verweigert, Ausweg Teilkuendigung).
 * Nach einer Beitragsfreistellung kuendigt die Teilkuendigung den Anteil
   (1-f) der beitragsfreien Summe jedes betroffenen Bausteins; ausgezahlt
-  wird (1-f) mal der Rueckkaufswert des beitragsfreien Vertrags (B3,
-  Entscheid des Maintainers 2026-10-01: Rueckstellung abzueglich des
+  wird (1-f) mal der Rueckkaufswert des beitragsfreien Vertrags (Rueckstellung abzueglich des
   Stornoabzugs nach derselben Tarifregel, angewandt auf die beitragsfreie
   Summe; :func:`stornoabzug_auf`).
 * Nicht summenhomogen sind allein die Grenzen des Stornoabzugs
   (Mindest- und Hoechstbetrag) und die Stueckkosten des Beitrags. Beide
   werden nie skaliert, sondern auf dem Zustand gebildet, den der Vertrag
-  gerade hat (Annahme B4).
+  gerade hat.
 
 Knoten: klv
 """
@@ -124,10 +122,9 @@ ERH = "ERH"
 #: Zustand vor den Vorgaengen ihres Tages).
 RANG: Dict[str, int] = {PEX: 0, RED: 1, TKU: 2, ERH: 3}
 
-#: Umfang der Teilkuendigung — Tarifwerk-Merkmal der Generation (Entscheid
-#: B1 vom 2026-10-01, Tarifplan KLV 7.2): ``alle_bausteine`` kuendigt Grundversicherung
-#: und jede Erhoehungsscheibe mit demselben Anteil (eigene Tarife der PLV,
-#: Entscheid des Maintainers 2026-10-01); ``grundversicherung`` kuendigt
+#: Umfang der Teilkuendigung — Tarifwerk-Merkmal der Generation
+#: (Tarifplan KLV 7.2): ``alle_bausteine`` kuendigt Grundversicherung
+#: und jede Erhoehungsscheibe mit demselben Anteil (eigene Tarife der PLV); ``grundversicherung`` kuendigt
 #: nur die Grundversicherung, die Scheiben bleiben (Bedingungswerk des
 #: uebernommenen Tarifs, Ziffer 6).
 UMFANG_ALLE = "alle_bausteine"
@@ -138,8 +135,7 @@ TKU_UMFAENGE: Tuple[str, ...] = (UMFANG_ALLE, UMFANG_GRUND)
 
 def tku_umfang_fuer(red_verfahren: str, tku_umfang: Optional[str] = None) -> str:
     """Der Umfang der Teilkuendigung eines Tarifs — der angegebene, sonst der
-    des Bedingungswerks, das ``red_verfahren`` nennt (Entscheid B1 vom 2026-10-01, Tarifplan
-    KLV 7.2): ``teilkuendigung`` (ein Tarif ohne Beitragsherabsetzung, der
+    des Bedingungswerks, das ``red_verfahren`` nennt (Tarifplan KLV 7.2): ``teilkuendigung`` (ein Tarif ohne Beitragsherabsetzung, der
     uebernommene Tarif, Bedingungswerk Ziffer 6) -> nur die
     Grundversicherung; jedes andere -> alle Bausteine. Die EINE Stelle
     dieser Regel fuer Config, Uebernahme und Pruefstrecke; ein Tarif stellt
@@ -208,9 +204,8 @@ def stornoabzug_auf(kern: Rechenkern, a: int, summe: float, reserve: float) -> f
     Phase. Nur Summe und Reserve sind frei — die Verlaufszeile rechnet sie
     fuer den Vertrag ohne Vorgang, hier stehen die des Zustands, den der
     Vertrag gerade hat: nach Herabsetzungen die neue Gesamtsumme, nach einer
-    Beitragsfreistellung die beitragsfreie Summe und ihre Reserve (B3,
-    Entscheid des Maintainers 2026-10-01; verworfen: die Rueckstellung ohne
-    Abzug auszuzahlen, oder wie bisher keinen Rueckkaufswert). Die Grenzen werden nie skaliert (Annahme B4): Sie sind Betraege des
+    Beitragsfreistellung die beitragsfreie Summe und ihre Reserve (verworfen: die Rueckstellung ohne
+    Abzug auszuzahlen, oder wie bisher keinen Rueckkaufswert). Die Grenzen werden nie skaliert: Sie sind Betraege des
     Tarifs, keine Anteile.
 
     Die Verlaufszeile selbst bleibt unberuehrt (Charakterisierung); die
@@ -225,8 +220,7 @@ def stornoabzug_auf(kern: Rechenkern, a: int, summe: float, reserve: float) -> f
 
 def _positiver_rueckkaufstrack(reserven: Sequence[Monatsreserve]) -> float:
     """Summe der auf null begrenzten Rueckkaufs-Tracks der Bausteine — das
-    Gewicht, nach dem der vertragsweite Abzug verteilt wird (Runde F, F1;
-    dieselbe Bildung wie ``reduziere_geschichtet``). Keine Summe der
+    Gewicht, nach dem der vertragsweite Abzug verteilt wird (dieselbe Bildung wie ``reduziere_geschichtet``). Keine Summe der
     Basisschicht, deshalb nicht ``untergrenze_basissumme``."""
     return sum(max(0.0, r.vx_mrv) for r in reserven)
 
@@ -354,7 +348,7 @@ class Baustein:
     def beitragskern(self) -> Rechenkern:
         """Der Kern des FORTGEFUEHRTEN Teils (Summe ``c`` mal wirksame Summe):
         Er traegt den Beitrag des Bausteins, einschliesslich der je Baustein
-        festen Stueckkosten (Annahme B4; Pruefrunde T27, Befund 13)."""
+        festen Stueckkosten."""
         return Rechenkern(dataclasses.replace(
             self.kern.mp,
             sum_insured=self.beitragsfaktor * self.kern.mp.sum_insured))
@@ -417,12 +411,12 @@ class Vertragsstand:
     ) -> "Vertragsstand":
         """Der Vertrag vor jedem Vorgang: Grundversicherung und die schon
         bestehenden Scheiben, gewoehnlich. Kein Default fuer das Tarifwerk —
-        wer den Zustand baut, schreibt es hin (Pruefrunde T27, Befund 12)."""
+        wer den Zustand baut, schreibt es hin."""
         if tku_umfang not in TKU_UMFAENGE:
             raise VorgangsfolgeFehler(
                 f"tku_umfang {tku_umfang!r} unbekannt (bekannt: {list(TKU_UMFAENGE)})")
         # Die schon bestehenden Scheiben sind Erhoehungen wie die der Folge:
-        # dieselbe Jahresgrenze (Pruefrunde I, I12), sonst naehme der
+        # dieselbe Jahresgrenze, sonst naehme der
         # Anfangsstand still, was nach_erhoehung verweigert.
         for e, _k in scheiben:
             _jahr_der_folge(grund.mp, int(e), ERH)
@@ -450,7 +444,7 @@ class Vertragsstand:
 
     def nach_erhoehung(self, jahr: int, kern: Rechenkern) -> "Vertragsstand":
         """Eine dynamische Erhoehung: ein neuer, gewoehnlicher Baustein — auch
-        nach Herabsetzungen und Teilkuendigungen (Entscheid 2026-09-26)."""
+        nach Herabsetzungen und Teilkuendigungen."""
         _jahr_der_folge(self.grund_mp, jahr, ERH)
         if self.beitragsfrei:
             raise VorgangsfolgeFehler(
@@ -464,8 +458,7 @@ class Vertragsstand:
         """Die Beitragsfreistellung: Jeder Baustein fixiert seine beitragsfreie
         Summe auf seinem aktuellen Verlauf. Eine nach der Verankerung noch
         getragene Korrekturschicht geht wertstetig als Zuschlag in die Summe
-        der Grundversicherung ein (``zuschlag_bei_pex``, Entscheid
-        2026-09-15); liegt die Freistellung davor, laeuft sie als eigene
+        der Grundversicherung ein (``zuschlag_bei_pex``); liegt die Freistellung davor, laeuft sie als eigene
         Position weiter."""
         jahr = int(jahr)
         _jahr_der_folge(self.grund_mp, jahr, PEX)
@@ -544,7 +537,7 @@ class Vertragsstand:
         )
 
     def _reserve_bfr(self, monate: int, teile: Sequence[Baustein]) -> Dict[str, float]:
-        """Reserve und Rueckkaufswert des beitragsfreien Vertrags (Entscheid B3 vom 2026-10-01).
+        """Reserve und Rueckkaufswert des beitragsfreien Vertrags (Tarifplan KLV 6 und 7.2).
 
         Deckungskapital: je Baustein die beitragsfreie Summe auf dem
         beitragsfreien Reservesatz. Rueckkaufswert: diese Rueckstellung
@@ -587,7 +580,7 @@ class Vertragsstand:
 
         ``deckungskapital`` enthaelt die Korrekturschicht (eigene Position
         oder ueberfuehrt), ``korrekturschicht`` weist sie aus;
-        ``rueckkaufswert`` ist der des Zustands (beitragsfrei: Entscheid B3 vom 2026-10-01),
+        ``rueckkaufswert`` ist der des Zustands (auch nach Beitragsfreistellung),
         ``leistung`` die gefuehrte Summe des beitragspflichtigen Tracks,
         ``vs_bfr`` die beitragsfreie Gesamtsumme (0 vor der Freistellung)."""
         teile = self.bestehend(monate)
@@ -721,14 +714,14 @@ class Vertragsstand:
             nach_abzug = [1.0] * len(teile)
         elif self.stoab_je_baustein:
             # Je Baustein sein eigener Rueckkaufswert (Bedingungswerk Ziffer
-            # 4; Runde F, Nachbesserung 2) — auf dem Zustand des Bausteins.
+            # 4) — auf dem Zustand des Bausteins.
             nach_abzug = [
                 _abzugsfaktor(r.vx_mrv, stornoabzug_auf(
                     b.kern, jahr - b.erh_jahr, b.vs, r.drx_bpfl))
                 for b, r in zip(teile, vorher)]
         else:
             # Je Vertrag (Tarifplan 6): (1-f) x RKW des Vertrags, verteilt nach
-            # dem auf null begrenzten Rueckkaufs-Track der Bausteine (Runde F, F1).
+            # dem auf null begrenzten Rueckkaufs-Track der Bausteine.
             gesamt = self._reserve_pol(monate, teile)
             positiv = _positiver_rueckkaufstrack(vorher)
             faktor = min(1.0, gesamt.rkw / positiv) if positiv > 0.0 else 1.0
@@ -744,7 +737,7 @@ class Vertragsstand:
             umgewandelt = untergrenze_basissumme(
                 c * zeile.vx_mrv * nach_abzug[k] * (1.0 - f))
             # Die Korrekturschicht geht ungekuerzt in den umgewandelten Teil der
-            # Grundversicherung (Entscheid 2026-09-15; klv.md 7.1).
+            # Grundversicherung (klv.md 7.1).
             if i == 0 and zusatz:
                 umgewandelt += zusatz
             if zeile.vx_bfr <= 0.0:
@@ -788,7 +781,7 @@ class Vertragsstand:
         vs_vor = self.vs_bfr() if self.beitragsfrei else self.gesamt_vs()
         # Der Rueckkaufswert des BETROFFENEN Teils unmittelbar vor dem Vorgang
         # — je Vertrag oder je Baustein nach dem Tarifwerk; nach einer
-        # Beitragsfreistellung der des beitragsfreien Vertrags (B3).
+        # Beitragsfreistellung der des beitragsfreien Vertrags.
         if self.beitragsfrei:
             rkw_vor = self._reserve_bfr(monate, teile)["rkw"]
         else:

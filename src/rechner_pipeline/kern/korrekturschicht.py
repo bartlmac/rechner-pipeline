@@ -511,7 +511,7 @@ class Heilungsregel:
 
 #: Je Geschaeftsvorfall, ob er die Korrekturschicht aufloest.
 #:
-#: **Ziel der Zuordnung** (Beschluss 2026-08-28): Das Residuum soll so
+#: **Ziel der Zuordnung**: Das Residuum soll so
 #: schnell wie moeglich verschwinden, aber nur dort, wo es rechtskonform
 #: ist — naemlich wo der Vertrag ohnehin neu gerechnet wird.
 #:
@@ -628,8 +628,7 @@ def absorptions_zuschlag(
     Eine Beitragsfreistellung NACH der Verankerung laesst das Residuum
     nicht fallen, sondern fuehrt es in die beitragsfreie Summe ueber: Die
     beitragsfreie Summe ist eine GARANTIERTE Leistung, die Umwandlung muss
-    werthaltend sein (Entscheid des Maintainers 2026-09-15 zu 9.7, Klasse
-    A). Vorher hoerte die Bewertung an dieser Naht einfach auf, den
+    werthaltend sein (Grundsatzdokumentation 9.7, Klasse A). Vorher hoerte die Bewertung an dieser Naht einfach auf, den
     Schichtwert zu addieren — Deckungskapital und Rueckkaufswert fielen
     ohne Gegenbuchung, und dem Versicherten ginge im Moment einer
     Beitragsfreistellung Wert verloren, nur weil sein Vertrag migriert
@@ -648,7 +647,7 @@ def absorptions_zuschlag(
     Sagt ein Bedingungswerk sie GARANTIERT zu, traegt die Zusage den Wert
     und nicht die Reserve; dann ist die wertstetige Umwandlung nicht der
     richtige Weg und die aktuarielle Logik ist anzupassen. Im Fall
-    Baldrian kommt das nicht vor (Maintainer, 2026-09-15). Kein Schalter,
+    Baldrian kommt das nicht vor. Kein Schalter,
     solange kein Fall ihn braucht — eine tote Verzweigung waere schlechter
     als ein benannter Vorbehalt (dev-docs/offene-punkte.md).
     """

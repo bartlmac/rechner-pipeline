@@ -5,7 +5,7 @@ versionierte Software; das KI-System baut marginale Aenderungen ein
 (neue Tarifgeneration = Parametrierung, neues Produkt = Konfiguration
 des Rueckgrats), die Abnahme-Gates nehmen sie ab.
 
-Beschluss 2026-08-16 (Maintainer): Der Kern ist vollstaendig in der
+Der Kern ist vollstaendig in der
 Zustandsmodell-Welt — die historische Excel-Paritaet (617/617) war die
 EINMALIGE Abnahme des Uebersetzungsakts und ist KEIN laufender Referenzwert
 mehr; die klassischen Kommutationsspalten sind kein Bestandteil des
@@ -94,7 +94,7 @@ from rechner_pipeline.kern.zerlegung import zerlege
 
 #: Kern-Version (Abnahme-Referenz, siehe Docstring).
 #: 1.x/2.x = Migrations- und Backbone-Aera (Historie in Git).
-#: 3.0.0 = Zielbild-Schnitt (Beschluss Maintainer 2026-08-16): Kern
+#: 3.0.0 = Zielbild-Schnitt (2026-08-16): Kern
 #: vollstaendig in der Zustandsmodell-Welt; Kommutation als separater
 #: Zweitkern (damals rechner_pipeline.kommutationskern; seit ADR-013 ohne
 #: Konsumenten im Produktivpfad, seit ADR-027 nur noch Zeuge der
@@ -135,8 +135,7 @@ from rechner_pipeline.kern.zerlegung import zerlege
 #: 3.7.0 = Das Tarifwerk gilt auch NACH der Herabsetzung: die
 #: Folgebewertung des reduzierten Verlaufs (vertrags_monatsreserve_
 #: reduziert) traegt stoab_je_baustein als Pflichtargument ohne Default,
-#: Abzug je Baustein auf der herabgesetzten Summe (Pruefrunde T27,
-#: Befund 12); Rechenwerte der Vorgabe (vertragsweit) unveraendert.
+#: Abzug je Baustein auf der herabgesetzten Summe; Rechenwerte der Vorgabe (vertragsweit) unveraendert.
 #: 3.8.0 = Abschlusskostenrest nach einer Herabsetzung (prospektiv, mit
 #: Abzug): der fortgefuehrte Vertrag traegt f des noch nicht getilgten
 #: Rests (Zahlungspfad, Profil abschlusskosten), die beitragsfreie Summe
@@ -155,8 +154,7 @@ from rechner_pipeline.kern.zerlegung import zerlege
 #: negative umgewandelte Summe mehr (wie RKW = max(0, ...)).
 #: 3.12.0 = Herabsetzung (prospektiv, mit Abzug) wandelt den freiwerdenden
 #: Beitragsanteil auf dem Rueckkaufswert-Track V^MRV um, GENAU wie die
-#: Beitragsfreistellung — nicht auf der Rueckstellung V^bpfl (Entscheid
-#: des Maintainers 2026-09-30, F1 (b)): bei f -> 0 ist sie die
+#: Beitragsfreistellung — nicht auf der Rueckstellung V^bpfl: bei f -> 0 ist sie die
 #: vollstaendige Beitragsfreistellung, auch in der Zillmerdauer; mit Abzug
 #: wird (1-f) x RKW umgewandelt. Der umgewandelte Teil ist nie negativ
 #: (Floor, wie RKW = max(0, ...)). Geaendert nur der Rueckkaufs-Track und
@@ -165,12 +163,11 @@ from rechner_pipeline.kern.zerlegung import zerlege
 #: Referenzwerte des Kerns sind unveraendert.
 #: 3.13.0 = Herabsetzung mit Abzug (reduziere_geschichtet): umgewandelt
 #: wird genau (1-f) x RKW des Storno am selben Tag, auch wenn ein Baustein
-#: einen negativen Rueckkaufs-Track hat (Runde F, F1) — der Faktor ist RKW
+#: einen negativen Rueckkaufs-Track hat — der Faktor ist RKW
 #: geteilt durch die Summe der auf null begrenzten V^MRV, nicht durch die
 #: unbegrenzte Summe; vorher lag "mit Abzug" dort ueber "prospektiv". Ohne
 #: negativen Baustein bit-nah unveraendert (Rundung im letzten Bit).
-#: 3.14.0 = Keine Summe der Basisschicht wird negativ (Entscheid des
-#: Maintainers 2026-09-30, Runde F, F2): die beitragsfreie Summe der
+#: 3.14.0 = Keine Summe der Basisschicht wird negativ: die beitragsfreie Summe der
 #: Beitragsfreistellung (KLV ``beitragsfreie_summe``, spaetere PEX nach einer
 #: Herabsetzung) ist ``max(0, V^MRV / V^bfr)`` — dieselbe Regel, dieselbe
 #: Funktion (``konventionen.untergrenze_basissumme``) wie beim umgewandelten
@@ -180,12 +177,12 @@ from rechner_pipeline.kern.zerlegung import zerlege
 #: ``VS_bfr`` und alle Charakterisierungs-Referenzwerte sind unveraendert.
 #: 3.15.0 = Herabsetzung mit Abzug je Baustein (stoab_je_baustein): jeder
 #: Baustein wandelt seinen EIGENEN Rueckkaufswert (1-f) x RKW_i um, nicht
-#: einen gemeinsamen Anteil der Summe (Runde F, Nachbesserung 2: Auftrag
-#: "verteilt nach dem geklemmten Baustein-RKW"). Die Summe ist unveraendert;
+#: einen gemeinsamen Anteil der Summe (Verteilung nach dem geklemmten
+#: Baustein-RKW). Die Summe ist unveraendert;
 #: die Werte je Schicht aendern sich nur bei verschiedenen Abzuegen der
 #: Bausteine. Vertragsweiter Abzug und prospektiv unveraendert.
 #: 3.16.0 = Beitragsherabsetzung und Teilkuendigung sind zwei
-#: Geschaeftsvorfaelle (Entscheid des Maintainers 2026-10-01, ADR-023,
+#: Geschaeftsvorfaelle (ADR-023,
 #: klv.md 7.1/7.2): Die Korrekturschicht kennt den Vorfall ``TKU`` (heilt,
 #: die Schicht geht in die Auszahlung); ``NACH_BEITRAGSENDE_DEFINIERT``
 #: entfaellt, weil die Teilkuendigung kein Verfahren der Herabsetzung mehr
@@ -193,17 +190,16 @@ from rechner_pipeline.kern.zerlegung import zerlege
 #: Verweigerung einer Herabsetzung nach t nennt den Ausweg Teilkuendigung.
 #: Keine Formel und kein gerechneter Wert aendert sich; alle
 #: Charakterisierungs-Referenzwerte des Kerns sind unveraendert.
-#: 3.17.0 = Die Vorgangsfolge (kern.vorgangsfolge, Entscheid des Maintainers
-#: 2026-10-01, klv.md 7.1 bis 7.3): beliebig viele Herabsetzungen und
+#: 3.17.0 = Die Vorgangsfolge (kern.vorgangsfolge, klv.md 7.1 bis 7.3): beliebig viele Herabsetzungen und
 #: Teilkuendigungen je Vertrag, in jeder Reihenfolge, verschraenkt mit
 #: Erhoehungen und der Beitragsfreistellung; jeder Vorgang wirkt auf den
-#: Zustand, den der Vertrag gerade hat (B2). Neu gerechnet werden: der zweite
+#: Zustand, den der Vertrag gerade hat. Neu gerechnet werden: der zweite
 #: und jeder weitere Vorgang (vorher verweigert oder verworfen), die
-#: Teilkuendigung ueber alle Bausteine in den eigenen Tarifen (Entscheid B1;
+#: Teilkuendigung ueber alle Bausteine in den eigenen Tarifen (klv.md 7.2;
 #: der uebernommene Tarif kuendigt nur die Grundversicherung,
 #: Tarifwerk-Merkmal tku_umfang), die Teilkuendigung nach der
 #: Beitragsfreistellung mit dem Rueckkaufswert des beitragsfreien Vertrags
-#: (Entscheid B3: Rueckstellung abzueglich Stornoabzug nach derselben
+#: (Rueckstellung abzueglich Stornoabzug nach derselben
 #: Tarifregel auf der beitragsfreien Summe, stornoabzug_auf — am
 #: Ereignis-Anschluss; die Spalten RKW und VS_bfr der Verlaufszeile sind
 #: unveraendert). Ein Vertrag mit EINER Herabsetzung oder EINER
@@ -212,7 +208,7 @@ from rechner_pipeline.kern.zerlegung import zerlege
 #: sich nicht. Die Referenzpunkte sind Vertraege OHNE Vorgang; ihr Pfad ist
 #: unberuehrt — die Charakterisierung tastet RKW und den beitragsfreien
 #: Zweig ab und ist gruen.
-#: 3.18.0 = Pruefrunde G, zwei Funde der unabhaengigen Sollrechnung (Tarifplan
+#: 3.18.0 = Zwei Korrekturen anhand unabhaengiger Sollrechnung (Tarifplan
 #: KLV 7.1 und 7.3). (1) Der Abschlusskostenrest eines herabgesetzten
 #: Bausteins traegt den Faktor c an JEDEM Jahrestag 0..n
 #: (``Barwertpaesse.abschlusskostenfaktor``): Das Profil hat n Eintraege, am
@@ -220,17 +216,17 @@ from rechner_pipeline.kern.zerlegung import zerlege
 #: herabgesetzte Bausteine, die kuerzer laufen als die Zillmerdauer (spaete
 #: Erhoehungsscheibe, kurze Laufzeit), im letzten Vertragsjahr: der
 #: Rueckkaufs-Track und damit der Rueckkaufswert, um (1-c) x Rest x u (im
-#: Fund bis 15,61 EUR je Vertrag, in der Welt der Pruefer hoechstens 20,55
+#: untersuchten Einzelfall bis 15,61 EUR je Vertrag, im untersuchten Bestand hoechstens 20,55
 #: EUR); das Deckungskapital ist unveraendert. (2) Die Jahresgrenzen der
 #: zulaessigen Folgen stehen an einer Stelle (``beitragsreduktion.
 #: pruefe_vorgangsjahr``): ein Vorgang im Vertragsjahr 0 (Herabsetzung,
 #: Teilkuendigung, Beitragsfreistellung, Erhoehung) und eine
-#: Beitragsfreistellung ab dem Beitragsende (Entscheid 2026-10-01: nur
+#: Beitragsfreistellung ab dem Beitragsende (nur
 #: solange Beitraege laufen; danach ist der Vertrag ausfinanziert) werden
 #: benannt verweigert, statt still gerechnet. Kein Vertrag ohne Vorgang ist beruehrt: Sein Profil
 #: ist leer bzw. ueberall 1.0; alle Charakterisierungs-Referenzwerte des Kerns
 #: sind unveraendert.
-#: 3.19.0 = Pruefrunde H, H01 (Tarifplan KLV 6 und 7.2, Entscheid B3): Der
+#: 3.19.0 = Rueckkaufswert nach Beitragsfreistellung (Tarifplan KLV 6 und 7.2): Der
 #: Rueckkaufswert JEDES beitragsfreien Vertrags ist der des Zustands
 #: (``Vertragsstand.werte``: Rueckstellung minus Stornoabzug nach derselben
 #: Tarifregel, je Vertrag oder je Baustein) — nicht mehr nur am
@@ -244,8 +240,8 @@ from rechner_pipeline.kern.zerlegung import zerlege
 #: ``monatsgenau`` den Rueckkaufswert beitragsfreier Vertraege mit 0,00 fuehrt
 #: (``pruefe_abschluss`` meldet den Versionssprung als eigene Zeile); die
 #: Konvention ``jahreszeile`` fuehrt ihn weiter mit 0,00.
-#: 3.20.0 = Pruefrunde I, zwei Funde (Tarifplan KLV 7.3, ADR-024 fuenfter
-#: Nachtrag Punkt 3). (1) I12: Die Jahresgrenze der Erhoehung (0 < jahr < t)
+#: 3.20.0 = Zwei Eingangspruefungen (Tarifplan KLV 7.3, ADR-024 fuenfter
+#: Nachtrag Punkt 3). (1) Die Jahresgrenze der Erhoehung (0 < jahr < t)
 #: gilt an JEDEM Eingang des Kerns, der Erhoehungsscheiben entgegennimmt
 #: (``rechenkern.pruefe_scheibenjahre`` ruft ``beitragsreduktion.
 #: pruefe_vorgangsjahr``): ``vertrags_monatsreserve``, ``Vertragsstand.anfang``,
@@ -255,7 +251,7 @@ from rechner_pipeline.kern.zerlegung import zerlege
 #: Reserve eine Scheibe im Vertragsjahr 0 still; ein Aufruf, der vorher gruen
 #: war, ist damit rot — gemessen erzeugt ihn kein Produzent (Engine und
 #: Uebernahme bauen Scheiben ueber ``erhoehungs_scheibe``, die Scheibentabelle
-#: laesst nur 0 < j < t zu). (2) I14: Keine Tarifregel hat im Kern eine
+#: laesst nur 0 < j < t zu). (2) Keine Tarifregel hat im Kern eine
 #: Vorgabe mehr, deren Aufrufer sie kennen: ``erhoehungs_scheibe``
 #: (``gamma1_uebernehmen``), ``reduziere``, ``ReduzierterVertrag.nach`` und die
 #: Schicht-Rechnung (``verfahren``), ``reduziere_geschichtet`` (``verfahren``,
@@ -263,8 +259,7 @@ from rechner_pipeline.kern.zerlegung import zerlege
 #: Aufruf ohne die Regel ist ein TypeError statt der Regel des eigenen
 #: Geschaefts. Keine Formel und kein Wert aendert sich; alle
 #: Charakterisierungs-Referenzwerte des Kerns sind unveraendert.
-#: 3.21.0 = Rueckbau des zweiten Baldrian-Laufs (Auftrag des Maintainers,
-#: 2026-10-01; vor Fall 3, der Neufassung der Uebernahme). Der Kern rechnet
+#: 3.21.0 = Rueckbau des zweiten Baldrian-Laufs (2026-10-01; vor Fall 3, der Neufassung der Uebernahme). Der Kern rechnet
 #: die Ausgestaltungen nicht mehr, die allein der uebernommene Tarif TG2015
 #: brauchte: die volle Beitragsformel je Erhoehungsbaustein (gamma1 der
 #: Scheibe, 3.2.0), den Stornoabzug je Baustein (3.3.0 und seine Folgen in
@@ -283,8 +278,7 @@ from rechner_pipeline.kern.zerlegung import zerlege
 #: zurueckgebauten Faehigkeiten sind ausgesetzt, nicht geloescht
 #: (``tests/rueckbau_fall2_ausgesetzt.txt``); die Umkehrung dieses Standes ist
 #: die Kern-Aenderung von Fall 3.
-#: 3.22.0 = Umkehrung des Rueckbaus (Fall 3, Entwicklermandat des Maintainers,
-#: 2026-10-02; Gate A-K2): Der Kern rechnet die drei Ausgestaltungen wieder,
+#: 3.22.0 = Umkehrung des Rueckbaus (Fall 3, 2026-10-02; Gate A-K2): Der Kern rechnet die drei Ausgestaltungen wieder,
 #: die ein Tarifwerk der Spez belegen darf: die volle Beitragsformel je
 #: Erhoehungsbaustein (``scheiben_mit_gamma1``), den Stornoabzug je Baustein
 #: (``stoab_je_baustein``) und die Teilkuendigung nur der Grundversicherung

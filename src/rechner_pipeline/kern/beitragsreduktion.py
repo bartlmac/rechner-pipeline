@@ -32,11 +32,9 @@ Rueckkaufswerts geschieht.**
     Versicherungssumme umgewandelt — mit demselben Satz UND auf
     demselben Track, den auch die vollstaendige Beitragsfreistellung
     verwendet: dem Rueckkaufswert-Track V^MRV, nicht der
-    Deckungsrueckstellung V^bpfl (Entscheid des Maintainers
-    2026-09-30, F1 (b)). Innerhalb der Zillmerdauer liegen beide Tracks
+    Deckungsrueckstellung V^bpfl. Innerhalb der Zillmerdauer liegen beide Tracks
     um den noch nicht getilgten Abschlusskostenrest auseinander; auf
-    V^bpfl umgewandelt lag die Herabsetzung mit f -> 0 darunter (Messung
-    der Runde C, KLV a0 = 1: Beitragsfreistellung 4.898,47, Herabsetzung
+    V^bpfl umgewandelt lag die Herabsetzung mit f -> 0 darunter (KLV a0 = 1: Beitragsfreistellung 4.898,47, Herabsetzung
     mit f = 0 2.356,97), und der Tarifplan widersprach sich selbst.
 
 ``mit_abzug`` (verbreitetes Altverfahren)
@@ -57,12 +55,11 @@ Rueckkaufswert selbst.
 
 **Untergrenze.** Der umgewandelte Teil ist nie negativ (wie
 RKW = max(0, ...)): Keine Summe und keine Leistung wird negativ, auch
-nicht bei nicht positiver Rueckstellung im ersten Vertragsjahr (Befund
-RC01 der Runde C). Auf dem Rueckkaufs-Track entsteht dort nach der
+nicht bei nicht positiver Rueckstellung im ersten Vertragsjahr. Auf dem Rueckkaufs-Track entsteht dort nach der
 Nachmessung kein negativer Wert mehr; die Untergrenze bleibt als
 Eigenschaft der Regel.
 
-**Grenze des Floors (Entscheid des Maintainers 2026-09-30).** Der Floor auf
+**Grenze des Floors.** Der Floor auf
 null gilt fuer den umgewandelten Teil der BASISSCHICHT, nicht fuer die
 Korrekturschicht: Eine negative Schicht (rho < 0) kann den umgewandelten
 Teil darunter druecken, und die Summe wird dann nicht geklemmt. Die Schicht
@@ -71,10 +68,9 @@ einschlosse, machte aus einer Differenz zwischen zwei Systemen eine
 Tarifaussage und verdeckte genau die Abweichung, die die Schicht ausweisen
 soll. (Die Teilkuendigung kappt die Auszahlung dagegen auf null, weil dort
 Geld fliesst und ein Kunde aus einer Migrationsdifferenz keine
-Nachzahlungsforderung bekommt, Entscheid 2026-09-26 — siehe die Engine.)
+Nachzahlungsforderung bekommt — siehe die Engine.)
 
-**Zwei Geschaeftsvorfaelle** (Entscheid des Maintainers 2026-10-01,
-ADR-023; klv.md 7.1 und 7.2). Die BEITRAGSHERABSETZUNG (``RED``) senkt den
+**Zwei Geschaeftsvorfaelle** (ADR-023; klv.md 7.1 und 7.2). Die BEITRAGSHERABSETZUNG (``RED``) senkt den
 Beitrag auf f und wandelt den freiwerdenden Teil in beitragsfreie Summe um
 (``prospektiv`` oder ``mit_abzug``); es fliesst kein Geld, und sie setzt
 einen laufenden Beitrag voraus (``0 < jahr < t``). Die TEILKUENDIGUNG
@@ -119,16 +115,15 @@ from rechner_pipeline.kern.rechenkern import (
 #: im Modellpunkt.
 PROSPEKTIV = "prospektiv"
 MIT_ABZUG = "mit_abzug"
-#: Die Teilkuendigung — seit dem Entscheid 2026-10-01 ein EIGENER
+#: Die Teilkuendigung — ein EIGENER
 #: Geschaeftsvorfall (``TKU``) jeder Generation; als ``red_verfahren`` einer
 #: Generation heisst der Wert: Dieser Tarif kennt keine Beitragsherabsetzung
-#: (Entscheid des Maintainers 2026-10-01: der uebernommene Tarif kennt nur die
+#: (der uebernommene Tarif kennt nur die
 #: Teilkuendigung; sie kommt aus ihrer eigenen Rate, nicht aus einem
-#: Herabsetzungswunsch — die fruehere Annahme A1 ist ersetzt). Ob sie nur die
+#: Herabsetzungswunsch). Ob sie nur die
 #: Grundversicherung oder alle Bausteine kuerzt, sagt das Merkmal
-#: ``tku_umfang`` (Entscheid B1, klv.md 7.2). Herkunft: Quell-Verfahren der
-#: Baldrian-Uebernahme (Bedingungswerk Ziffer 6, A-M3-Befund des zweiten
-#: Laufs): Der Anteil (1-f) der
+#: ``tku_umfang`` (klv.md 7.2). Herkunft: Quell-Verfahren der
+#: Baldrian-Uebernahme (Bedingungswerk Ziffer 6): Der Anteil (1-f) der
 #: GRUNDVERSICHERUNG wird GEKUENDIGT und sein Rueckkaufswert
 #: ausgezahlt — kein beitragsfrei gestellter Teil bleibt zurueck, der
 #: Vertrag danach ist der zustandslose Vertrag mit f x S (die Quelle
@@ -140,8 +135,7 @@ VERFAHREN = (PROSPEKTIV, MIT_ABZUG, TEILKUENDIGUNG)
 #: der Fuehrung) tatsaechlich ausfuehrt. ``VERFAHREN`` sagt, welche Worte
 #: bekannt sind; dieses Tupel sagt, welche die Fuehrung rechnen kann. Ein
 #: Test haelt es gegen ``reduziere_geschichtet``: Was hier steht, laeuft;
-#: was fehlt, wird verweigert. Die Teilkuendigung war die Luecke (Befund
-#: Teilkuendigung im produktiven Pfad) und ist seit dem 2026-09-22 im
+#: was fehlt, wird verweigert. Die Teilkuendigung war die Luecke und ist seit dem 2026-09-22 im
 #: produktiven Pfad gebaut: Grund gekuendigt, Scheiben unveraendert, die
 #: Auszahlung bucht die Engine.
 PRODUKTIV_AUSFUEHRBAR = (PROSPEKTIV, MIT_ABZUG, TEILKUENDIGUNG)
@@ -195,7 +189,7 @@ def reduziere(
     ihn auf 60 Prozent. ``1.0`` ist keine Reduktion, ``0.0`` die
     vollstaendige Beitragsfreistellung.
 
-    **Nur am Vertragsstichtag** (Beschluss 2026-08-28). Die Signatur nimmt
+    **Nur am Vertragsstichtag**. Die Signatur nimmt
     ein Vertragsjahr, keine Monate. Die Rumpfjahr-Konvention der
     KORREKTURSCHICHT ist seit 2026-08-31 entschieden (9.6-Nachtrag:
     Verankerung und Bewertung am unterjaehrigen t_a) — sie regelt aber
@@ -308,7 +302,7 @@ def pruefe_vorgangsjahr(mp: Any, jahr: int, art: str) -> None:
     Tarifplan KLV 7.3: zulaessig ist eine Folge mit jedem Vorgang im
     Vertragsjahr ``0 < a < n``; Herabsetzung, Erhoehung und
     Beitragsfreistellung nur waehrend der Beitragszahlung, ``0 < a < t``
-    (Entscheid 2026-10-01: eine Beitragsfreistellung gibt es nur, solange
+    (eine Beitragsfreistellung gibt es nur, solange
     Beitraege laufen; GeVo-Katalog der T-Box). Jede Folge ausserhalb wird
     benannt verweigert, mit dem Ausweg. Durch diese Funktion gehen die
     Einzelreduktion (:func:`reduziere`, :func:`reduziere_geschichtet`) und
@@ -317,7 +311,7 @@ def pruefe_vorgangsjahr(mp: Any, jahr: int, art: str) -> None:
 
     Bis Kern 3.17.0 fehlte die untere Grenze: Herabsetzung und Teilkuendigung
     im Vertragsjahr 0 und eine Beitragsfreistellung im Jahr 0 oder ab dem
-    Beitragsende rechnete der Kern still (Pruefrunde G, Fund G02). Am Jahrestag 0
+    Beitragsende rechnete der Kern still. Am Jahrestag 0
     ist der Vertrag gerade erst entstanden — es gibt keinen Stand, den ein
     Vorgang aendern koennte; was dort gewollt ist, ist ein anderer Vertrag.
     """
@@ -381,7 +375,7 @@ def _abzugsfaktor(mrv: float, stoab: float) -> float:
     der Herabsetzung mit Abzug der Rueckkaufs-Track (klv.md 7.1, wie bei
     der Beitragsfreistellung), und der Abzug ist hoechstens der Wert, von
     dem er abgezogen wird — wie beim Rueckkaufswert selbst
-    (RKW = max(0, V^MRV - StoAb); Angriffsrunde nach T27: bei kleinen
+    (RKW = max(0, V^MRV - StoAb); bei kleinen
     Summen trieb der Mindestabzug die umgewandelte Summe unter null, und
     negative Leistungen folgten). Bei nicht positivem Rueckkaufswert gibt
     es nichts abzuziehen: Dann rechnet das Verfahren wie das
@@ -418,7 +412,7 @@ def _reduziere_eine_schicht(
     # Der fortgefuehrte Teil bleibt unveraendert; nur der freiwerdende
     # Anteil wird umgewandelt — auf dem Rueckkaufswert-Track V^MRV, GENAU
     # wie die Beitragsfreistellung (S_bfr = V^MRV / V^bfr, klv.md 6):
-    # Entscheid des Maintainers 2026-09-30, F1 (b). Auf V^bpfl umgewandelt
+    # Auf V^bpfl umgewandelt
     # lag die Herabsetzung mit f -> 0 innerhalb der Zillmerdauer um den
     # Abschlusskostenrest unter der Beitragsfreistellung (KLV a0 = 1:
     # 2.356,97 gegen 4.898,47). Der Anteil (1-f) des Rests folgt dem
@@ -426,12 +420,12 @@ def _reduziere_eine_schicht(
     # "Abschlusskosten folgen dem Beitrag"): ein Verlust des Unternehmens,
     # beim Verfahren mit Abzug teilweise durch den Stornoabzug gedeckt.
     #
-    # Untergrenze null (RC01, Runde C): der umgewandelte Teil ist nie
+    # Untergrenze null: der umgewandelte Teil ist nie
     # negativ, wie RKW = max(0, ...). Ohne sie ging bei nicht positivem
     # Wert eine NEGATIVE Summe in den Vertrag, und die Leistungen mit ihr
-    # (-239,41 auf dem Modellpunkt des Angreifers, x=20, n=t=40, f=0,001,
+    # (-239,41 auf dem untersuchten Modellpunkt, x=20, n=t=40, f=0,001,
     # als die Umwandlung noch auf der Rueckstellung lag; auf dem Testpunkt
-    # RC01 auf KLV_DEFAULT -305,02, alt — tests/test_herabsetzung_mrv_track.py).
+    # auf KLV_DEFAULT -305,02, alt — tests/test_herabsetzung_mrv_track.py).
     # Der Floor gilt fuer die Basisschicht; die Korrekturschicht kommt
     # darunter noch hinzu (siehe unten) und wird nicht mehr geklemmt.
     umgewandelt = untergrenze_basissumme(
@@ -442,15 +436,14 @@ def _reduziere_eine_schicht(
     # anteilig zum fortgefuehrten: Die Herabsetzung ist eine
     # Neuvereinbarung, das Gesamt-Deckungskapital EINSCHLIESSLICH Schicht
     # ist der Startwert der Neuberechnung, und danach fuehrt allein die
-    # Logik des Zielsystems (Entscheid des Maintainers 2026-09-15; 9.7
-    # Klasse A). Beim verlustfreien Verfahren ist dk_nach damit exakt
+    # Logik des Zielsystems (Grundsatzdokumentation 9.7, Klasse A). Beim verlustfreien Verfahren ist dk_nach damit exakt
     # dk_vor + zusatz_dk — kein Sprung an der Naht.
     #
     # Als eigener Summand, nicht in den Ausdruck darueber gezogen: Ohne
     # Schicht bleibt die Rechnung bitgleich zu der, die die
     # Charakterisierungswerte des Kerns tragen.
     #
-    # UNGEKUERZT, auch mit Abzug (Angriffsrunde nach T27): Der Stornoabzug
+    # UNGEKUERZT, auch mit Abzug: Der Stornoabzug
     # ist ein Betrag des Grundvertrags, (1-f) x StoAb, und steckt schon im
     # Summanden darueber (klv.md 7.1; Grundsatz 9.7: den Abzug traegt die
     # Basisschicht, nicht die Schicht). Mit einem Abzugsfaktor
@@ -540,7 +533,7 @@ def reduziere_geschichtet(
     umgewandelte Betrag stammt. Beim verlustfreien Verfahren entfaellt
     die Frage, dort wird kein Abzug erhoben.
 
-    **Je Baustein, wo das Tarifwerk es sagt** (Runde D): Bei
+    **Je Baustein, wo das Tarifwerk es sagt**: Bei
     ``stoab_je_baustein=True`` (Bedingungswerk Ziffer 4) gilt der Abzug je
     BAUSTEIN mit eigenen Grenzen, und der Rueckkaufswert des Vertrags ist
     die Summe der auf null begrenzten Baustein-Rueckkaufswerte. Umgewandelt
@@ -567,14 +560,14 @@ def reduziere_geschichtet(
         # Teilkuendigung (Bedingungswerk Ziffer 6) trifft NUR die
         # Grundversicherung: Ihr Anteil (1-f) wird gekuendigt und
         # ausgezahlt, der Rest laeuft zustandslos mit f x S; die
-        # Erhoehungsscheiben laufen UNVERAENDERT weiter (A-M3-Befund des
-        # zweiten Laufs: derselbe dDK mit und ohne Scheiben). Gebaut als
+        # Erhoehungsscheiben laufen UNVERAENDERT weiter (derselbe dDK mit
+        # und ohne Scheiben). Gebaut als
         # Teilkuendigung im produktiven Pfad (2026-09-22).
         #
         # ``zusatz_dk`` — die Korrekturschicht — geht NICHT in die Teile:
         # Es gibt keinen beitragsfreien Teil, in den sie eingehen koennte.
-        # Sie geht vollstaendig in die AUSZAHLUNG (Entscheid 2026-09-15:
-        # "Schicht geht vollstaendig in die Neuberechnung ein" — deren
+        # Sie geht vollstaendig in die AUSZAHLUNG (die Schicht geht
+        # vollstaendig in die Neuberechnung ein — deren
         # einziges Vehikel ist hier die Zahlung an den Kunden); die Engine
         # bucht sie dort (``ereignisse._Vertrag.herabsetzen``). Der Vertrag
         # danach traegt keine Schicht mehr.
@@ -623,7 +616,7 @@ def reduziere_geschichtet(
         # (``reduziere``: ``_abzugsfaktor``). Die Summe ist (1-f) x
         # ``gesamt.rkw`` (die Summe der auf null begrenzten Baustein-Werte),
         # und ein Baustein mit negativem Rueckkaufs-Track wandelt nichts um
-        # (Floor je Schicht). Runde F, Nachbesserung 2: Vorher bekam jede
+        # (Floor je Schicht). Vorher bekam jede
         # Schicht denselben Faktor ``gesamt.rkw / sum max(0, V^MRV_i)`` — die
         # Summe stimmte, die Werte je Schicht nicht: Der Baustein mit dem
         # kleineren Abzug wandelte mehr um als seinen eigenen Rueckkaufswert,
@@ -631,8 +624,8 @@ def reduziere_geschichtet(
         # Zillmerdauer 5, f = 0,5, Herabsetzung Jahr 2, V^MRV Grund 2.605,86 /
         # Scheibe 275,25, Abzug 200,00 / 101,41: umgewandelt Grund 1.166,62
         # statt 1.202,93, Scheibe 123,23 statt 86,92 — Summe 1.289,85 gleich).
-        # Der Auftrag sagt "verteilt nach dem geklemmten
-        # Baustein-RKW"; der gemeinsame Faktor tat es nur ohne verschiedene
+        # Die Verteilung folgt dem geklemmten
+        # Baustein-RKW; der gemeinsame Faktor tat es nur ohne verschiedene
         # Abzuege (Tarifplan klv.md 7.1 steht nicht dagegen).
         nach_abzug = [
             _abzugsfaktor(k.verlaufszeile(jahr - e).vx_mrv,
@@ -642,7 +635,7 @@ def reduziere_geschichtet(
         # Abzug je Vertrag (Tarifplan 6): einmal auf den Gesamtwerten
         # gebildet, ``gesamt.rkw`` = max(0, sum V^MRV - StoAb). Umgewandelt wird
         # (1-f) x dieser RKW — genau so viel, auch wenn ein Baustein einen
-        # negativen Rueckkaufs-Track hat (Runde F, F1) —, verteilt nach dem auf
+        # negativen Rueckkaufs-Track hat —, verteilt nach dem auf
         # null begrenzten Rueckkaufs-Track der Schicht (die Baustein-Groesse,
         # auf der der vertragsweite Abzug aufsitzt; ein Baustein-RKW mit eigenem
         # Abzug gibt es hier nicht). Der Faktor ist RKW geteilt durch die Summe
@@ -697,7 +690,7 @@ def reduzierte_teile(
     ``schicht`` ist die Korrekturschicht (Parameter, Verankerungsmonat)
     eines uebernommenen Vertrags. Liegt der Verankerungspunkt vor der
     Herabsetzung, geht ihr Wert VOLLSTAENDIG in die Neuberechnung ein
-    (Entscheid des Maintainers 2026-09-15) — danach traegt der Vertrag
+    (Grundsatzdokumentation 9.7) — danach traegt der Vertrag
     keine Schicht mehr.
     """
     pruefe_scheibenjahre(grund.mp, scheiben)
@@ -714,8 +707,7 @@ def reduzierte_teile(
         for i, (erh_jahr, red) in enumerate(teile)
     ]
     # Erhoehungen AB dem Reduktionsjahr: Die Dynamik laeuft nach einer
-    # Herabsetzung weiter, bezogen auf die Summe danach (Entscheid des
-    # Projekts 2026-09-26). Jede spaetere Scheibe ist ein gewoehnlicher,
+    # Herabsetzung weiter, bezogen auf die Summe danach. Jede spaetere Scheibe ist ein gewoehnlicher,
     # nicht herabgesetzter Baustein. Vorher liess dieser Pfad sie still
     # weg — die Bewertung fuehrte eine gebuchte Erhoehung nicht.
     aus += [(j, nachher_zugekommen(k)) for j, k in scheiben if j >= jahr]
@@ -761,7 +753,7 @@ def vertrags_monatsreserve_reduziert(
     die Summe der Schichtwerte, jede an ihrem versetzten Stichtag.
 
     WO der Stornoabschlag greift, sagt das Tarifwerk der Generation — und
-    zwar auch NACH der Herabsetzung (Pruefrunde T27, Befund 12: der
+    zwar auch NACH der Herabsetzung (der
     reduzierte Verlauf kannte den Schalter nicht, ein Folge-Rueckkauf nach
     Teilkuendigung verlor den Abzug je Baustein, und die P-B1-Kontrolle
     rechnete ueber denselben Weg). Deshalb hat ``stoab_je_baustein`` hier
@@ -956,8 +948,7 @@ class ReduzierterVertrag:
         Zillmerdauer lag der Rueckkaufswert damit um (1-f) x alpha x t x
         BJB x azd/azd_full zu hoch, und ein Storno zahlte zu viel — der
         gekuendigte Anteil und der verbliebene Vertrag fuehrten den
-        Rueckstand beide (Angriffsrunde 2 der Pruefrunde T27, Fund N10;
-        ein Vergleich erst ab Jahr 10 lag nach der
+        Rueckstand beide (ein Vergleich erst ab Jahr 10 lag nach der
         Zillmerdauer, und war blind). Fuer eine unveraenderte Scheibe
         (anteil 1) ist der Folgekern der Kern selbst.
         """
