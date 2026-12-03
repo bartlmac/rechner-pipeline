@@ -50,7 +50,7 @@ def test_referenzrechner_datei_und_eingaben_sind_gebunden():
     assert hashlib.sha256(FIXTURE.read_bytes()).hexdigest() == h['eingaben_sha256']
     assert h['datum'] == '2026-12-03'
     assert h['neuberechnung'] == 'LibreOffice headless'
-    assert h['wertfeld'] == 'faelle[].vergleich[groesse].referenz'
+    assert h['wertfeld'] == 'faelle[].werte'
     assert DATEN['toleranz'] == {'absolut_eur': 1e-6, 'relativ': 1e-9}
 
 

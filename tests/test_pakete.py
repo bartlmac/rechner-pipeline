@@ -11,7 +11,7 @@ Geprueft wird Mechanik: Pflichtdateien, Pruefsummen, keine fremde Datei.
 Die Bindungspruefung kontrolliert beide Commitstaende und ihre Geschichte.
 Die CI laedt dafuer die vollstaendige lokale Geschichte.
 
-Weg B bindet die historischen Gegenstaende an den NACH-Commit des Pakets.
+Die Paketbindung ordnet die historischen Gegenstaende dem NACH-Commit des Pakets zu.
 Der heutige Kern darf davon abweichen; seinen Nichtberuehrungsnachweis
 liefert die echte Einzelvertragsregression auf der nachgefahrenen Welt.
 Die lokale Geschichte muss deshalb vollstaendig vorliegen.
@@ -39,7 +39,7 @@ PFLICHT = ("fall.conf", "rezept.sh", "ERWARTUNG", "STAND", "SHA256SUMS")
 
 def _pakethelfer():
     pfad = REPO / "werkzeuge/welt/paketstand.py"
-    spez = importlib.util.spec_from_file_location("a128_paketstand", pfad)
+    spez = importlib.util.spec_from_file_location("paketstand_pruefung", pfad)
     modul = importlib.util.module_from_spec(spez)
     spez.loader.exec_module(modul)
     return modul
@@ -176,7 +176,7 @@ def test_vollnachfahrt_und_einzelvertragliche_kernregression(tmp_path):
             "--welt", str(welt), "--fallquelle", str(fall),
             "--linie", str(tmp_path / "vorlage"), "--out", str(tmp_path / "regression"),
             "--stichtag", "2026-01-01", "--stichtag", "2026-06-30",
-            "--konvention", "monatsgenau", "--begruendung", "Paketregression Weg B"],
+            "--konvention", "monatsgenau", "--begruendung", "Paketregression nach ADR-027"],
             env=env, stdout=log, stderr=subprocess.STDOUT, timeout=3600)
     assert r.returncode == 0, (tmp_path / "regression.log").read_text()[-5000:]
     import json

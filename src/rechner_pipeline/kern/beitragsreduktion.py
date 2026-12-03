@@ -141,7 +141,7 @@ VERFAHREN = (PROSPEKTIV, MIT_ABZUG, TEILKUENDIGUNG)
 #: bekannt sind; dieses Tupel sagt, welche die Fuehrung rechnen kann. Ein
 #: Test haelt es gegen ``reduziere_geschichtet``: Was hier steht, laeuft;
 #: was fehlt, wird verweigert. Die Teilkuendigung war die Luecke (Befund
-#: T26-12) und ist seit dem Bauauftrag des Maintainers (2026-09-22) im
+#: Teilkuendigung im produktiven Pfad) und ist seit dem 2026-09-22 im
 #: produktiven Pfad gebaut: Grund gekuendigt, Scheiben unveraendert, die
 #: Auszahlung bucht die Engine.
 PRODUKTIV_AUSFUEHRBAR = (PROSPEKTIV, MIT_ABZUG, TEILKUENDIGUNG)
@@ -569,7 +569,7 @@ def reduziere_geschichtet(
         # ausgezahlt, der Rest laeuft zustandslos mit f x S; die
         # Erhoehungsscheiben laufen UNVERAENDERT weiter (A-M3-Befund des
         # zweiten Laufs: derselbe dDK mit und ohne Scheiben). Gebaut als
-        # Bauauftrag T26-12 (Entscheid des Maintainers 2026-09-22).
+        # Teilkuendigung im produktiven Pfad (2026-09-22).
         #
         # ``zusatz_dk`` — die Korrekturschicht — geht NICHT in die Teile:
         # Es gibt keinen beitragsfreien Teil, in den sie eingehen koennte.
@@ -689,7 +689,7 @@ def reduzierte_teile(
 
     Vier Stellen brauchen sie: die Ereignis-Engine beim Ziehen, die
     Bewertung am Stichtag, die Ledger-Herleitung (P-B1) und die
-    Fuehrungsprobe. Genau solche Wiederholungen waren der Befund T25-06:
+    Fuehrungsprobe. Genau solche Wiederholungen verursachten den Fehler:
     Vier Abschriften derselben Regel, und die beiden "unabhaengigen"
     Gegenrechnungen bestaetigten den Fehler der Bewertung, statt ihn zu
     widerlegen. Hier steht sie einmal.
@@ -957,7 +957,7 @@ class ReduzierterVertrag:
         BJB x azd/azd_full zu hoch, und ein Storno zahlte zu viel — der
         gekuendigte Anteil und der verbliebene Vertrag fuehrten den
         Rueckstand beide (Angriffsrunde 2 der Pruefrunde T27, Fund N10;
-        der Test von T26-12 verglich erst ab Jahr 10, nach der
+        ein Vergleich erst ab Jahr 10 lag nach der
         Zillmerdauer, und war blind). Fuer eine unveraenderte Scheibe
         (anteil 1) ist der Folgekern der Kern selbst.
         """

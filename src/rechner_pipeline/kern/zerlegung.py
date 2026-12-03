@@ -29,7 +29,7 @@ def zerlege(vertrag_id: str, zustand: KLVStand | BUStand,
     prüfen, einschließlich Reihenfolge und doppelter RED am selben Jahrestag.
     zerlege bewertet den gelieferten Zustand und den einzelnen lokalen Vorfall;
     aus lokalen Zuständen rekonstruiert es keine Ereignishistorie. Verbindlich gilt
-    Weg 1 (03.12.2026): Allein die Vorgangsfolge prüft die Abfolge; der Aufrufer
+    die Aufrufvorbedingung vom 03.12.2026: Allein die Vorgangsfolge prüft die Abfolge; der Aufrufer
     übergibt deren Zustände unverändert. Das ist eine Aufrufvorbedingung.
 
     Bei nicht darstellbaren Extremtarifen ist die verbleibende zustandsabhängige

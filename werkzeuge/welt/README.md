@@ -361,7 +361,7 @@ Entscheider oder Pfade des Rechners trägt, ist es nie.
   einen anderen Zweck aufstellt, schreibt beide selbst und nennt sie in den
   Einstellungen.
 
-## Kernregression nach Weg B
+## Kernregression und Paketbindung (ADR-027)
 
 Die historische Nachfahrt verwendet weiterhin ausschließlich VOR und NACH
 aus dem Paket. Danach vergleicht `kernregression.sh` den ganzen NACH-Baum

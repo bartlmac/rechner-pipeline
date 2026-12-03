@@ -372,7 +372,7 @@ does not extend source access, gate authority, or mandate/write rights.
   without it. A failing case ends with the signed CASE ABORT A-M5
   (presented with `gates.fall_belegen abbruch`, signed by the programme
   lead with the right the mandate gives it); afterwards nothing in the
-  case can be signed (ADR-026). Since A-128, the A-K2 regression record is
+  case can be signed (ADR-026). Since 2026-12-03, the A-K2 regression record is
   produced by `gates.kernregression_lauf`
   from two complete package exports and an independently reconstructed
   portfolio inventory. New acceptances require that record and the last

@@ -452,7 +452,7 @@ Tarifwerke, Referenzwerte oder die Fall-3-Erwartung.
   ADR. Der Skill `entwickle-im-zielsystem` nennt `zielsystem/` und `plv/`
   in der Schichtenkarte; das README nennt beide Pakete bei ihrer Ebene.
 
-## Umsetzung A-128 vom 03.12.2026: Stichtagssicht im Bestandsdatenvertrag
+## Umsetzung vom 03.12.2026 (#90): Stichtagssicht im Bestandsdatenvertrag
 
 Die Regressionsprüfung muss unabhängig von beiden Bewertungsexporten
 feststellen, welche Policen zu einem beauftragten Zeitpunkt in Kraft sind.

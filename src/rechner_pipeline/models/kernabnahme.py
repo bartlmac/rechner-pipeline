@@ -6,7 +6,7 @@ einschliesslich der Aenderungen, die ausserhalb eines Falls entstanden
 sind (wie A-M4 ihn verlangt, regelt ``models.standabnahme``). Zwei
 Pruefungen: (1) die qualitative Pruefung der Aenderungen am
 Rechenkern entlang seiner Module, mit den Commits des Zweigs; (2) das
-Ergebnis der Regression. Seit A-128 (03.12.2026) erzeugt
+Ergebnis der Regression. Seit dem 03.12.2026 erzeugt
 ``gates.kernregression_lauf`` den einzelvertraglichen Nachweis. Die fruehere
 benannte Ausnahme bleibt historisch lesbar; neue Abnahmen verlangen ihn.
 
@@ -130,14 +130,14 @@ DECKUNG_UNTER_AUSNAHME = (
 #: Die Fundstelle der Ausnahme im Beleg selbst.
 AUSNAHME_GRUNDLAGE = "ADR-018, Nachtrag 2026-10-01"
 
-#: Seit A-128 (03.12.2026) verlangt der echte Produzent eine Regression.
+#: Seit dem 03.12.2026 verlangt der echte Produzent eine Regression.
 #: Die Konstante bleibt als ausdrueckliche Vertragsgrenze und fuer die
 #: historischen Darstellungsproben erhalten. Zwei Waechter halten fest:
 #: kein Abschalten ohne Produzenten, kein Produzent mit erlaubter Ausnahme.
 #: Der damalige Entscheid 2026-10-01 erlaubte bis zum Werkzeug ausschliesslich
 #: die benannte Ausnahme; die gebundenen historischen Pakete behalten ihn.
 REGRESSION_AUSNAHME_ERLAUBT = False
-#: A-128: Rohpunkte, Plan und Quellen werden mit dem Laufledger nachgerechnet.
+#: Rohpunkte, Plan und Quellen werden mit dem Laufledger nachgerechnet.
 REGRESSION_SCHEMA_VERSION = 2
 #: Zum Lesen und Darstellen der frueheren Ausnahme, keine neue Freigabe.
 AUSNAHME_SCHEMA_VERSION = 1

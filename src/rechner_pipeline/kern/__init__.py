@@ -1,6 +1,6 @@
 """Der stabile Rechenkern — Thiele-/Zustandsmodell-Welt, parametrisierte API.
 
-Beschluss Projektleitung/Aktuariat 2026-08-11: Der Rechenkern ist stabile,
+Der Rechenkern ist stabile,
 versionierte Software; das KI-System baut marginale Aenderungen ein
 (neue Tarifgeneration = Parametrierung, neues Produkt = Konfiguration
 des Rueckgrats), die Abnahme-Gates nehmen sie ab.
@@ -303,7 +303,7 @@ from rechner_pipeline.kern.zerlegung import zerlege
 #: Vorfälle als eigene Abschnitte auf den bestehenden Zustandsanschlüssen.
 #: Additive Fähigkeit; bestehende Bewertungsfunktionen und Referenzwerte
 #: bleiben unverändert. Jahresanker unterscheiden vor- und nachschüssige
-#: Leistung sowie die Reserve vor und nach der Ablaufzahlung (A-128).
+#: Leistung sowie die Reserve vor und nach der Ablaufzahlung.
 __version__ = "3.23.0"
 
 __all__ = [

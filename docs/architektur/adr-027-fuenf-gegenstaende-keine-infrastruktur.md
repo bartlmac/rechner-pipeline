@@ -126,7 +126,7 @@ Paket wird auf dem neuen Stand neu festgehalten.
 Die damals offene Frage nach einem eigenen Nachfahrstand beantwortet der
 folgende Nachtrag.
 
-## Nachtrag 2026-12-03: Paketbindung an den eigenen Kernstand (Weg B)
+## Nachtrag 2026-12-03: Paketbindung an den eigenen Kernstand
 
 **Entscheidung des Maintainers vom 03.12.2026:** Ein festgehaltener Fall
 bleibt an den Kernstand gebunden, auf dem er gezeichnet wurde. Das Paket

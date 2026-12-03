@@ -332,13 +332,13 @@
   "herkunft": {
     "datum": "2026-12-03",
     "eingaben_datei": "zerlegung_abnahmefaelle.json",
-    "eingaben_sha256": "ccd99dc08e4a704dcce27fce6b2ad433ec3b39c9b004ad70a235f376debdb5bb",
-    "ergebnisquelle": "ergebnis-1.json",
-    "ergebnisquelle_sha256": "fe5b2a0b741bf3ed235a3be61b72e1a5cd8e3a65bae76b0d62cca34a44222754",
+    "eingaben_sha256": "e3988eec9239a51fd35b913e332df3e6ff97a5beb5ab87263419385a793afcad",
+    "ergebnisquelle": "plv/mathematik/referenzrechner/referenzrechner-beitragszerlegung.xlsx",
+    "ergebnisquelle_sha256": "2664f97568fcea27a3631fd0702fb4f1e266d54a16838038abeddbf11c240107",
     "excel_datei": "referenzrechner-beitragszerlegung.xlsx",
     "excel_sha256": "2664f97568fcea27a3631fd0702fb4f1e266d54a16838038abeddbf11c240107",
     "neuberechnung": "LibreOffice headless",
-    "wertfeld": "faelle[].vergleich[groesse].referenz"
+    "wertfeld": "faelle[].werte"
   },
   "schema_version": 1,
   "toleranz": {

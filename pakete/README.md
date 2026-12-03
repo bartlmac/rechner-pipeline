@@ -107,7 +107,7 @@ keine Datei darüber hinaus trägt.
 Die heutige Kernabnahme verwendet zusätzlich die tatsächliche
 Einzelvertragsregression aus `werkzeuge/welt/kernregression.sh` auf einer
 explizit gewählten Datenbasis. Ihre Mechanik und Grenzen beschreibt
-[werkzeuge/welt/README.md](../werkzeuge/welt/README.md#kernregression-nach-weg-b).
+[werkzeuge/welt/README.md](../werkzeuge/welt/README.md#kernregression-und-paketbindung-adr-027).
 Die Paketsuite hält historische Fingerabdrücke gegen den gebundenen NACH-
 Commit. Sie verlangt für den heutigen Stand den numerischen Vergleich und
 ändert dazu weder `ERWARTUNG` noch das historische Rezept.

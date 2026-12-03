@@ -710,7 +710,7 @@ def zuschlag_bei_pex(
     Die EINE Tuer fuer alle Konsumenten — Ereignis-Engine, Bewertung,
     Ledger-Herleitung und Fuehrungsprobe fragen dieselbe Regel hier ab,
     statt sie je fuer sich abzutippen. Genau das Abtippen war der Befund
-    (Review T25-06): ``rkw()`` rechnete die Schicht mit,
+    bei der Korrekturschicht: ``rkw()`` rechnete die Schicht mit,
     ``beitragsfreie_summe()`` nicht, und die beiden Gegenrechnungen
     wiederholten den Fehler, statt ihn zu widerlegen.
 

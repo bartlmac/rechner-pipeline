@@ -129,7 +129,7 @@ GATE_VERSION_DEFAULT = "1.0.0"
 #: geltenden Fallauftrag rot). Schema 9 bleibt lesbar. Seit den Pruefrunden
 #: I und J (ohne neues Schema, ADR-026): eine GEZEICHNETE Ablehnung traegt
 #: ``freigabe`` und ``zeichnung`` und im Fall (ausser an A-M6) ``fallauftrag``.
-#: Version 11 (A-128, 2026-12-03): neue A-K2-Annahmen verlangen den echten
+#: Version 11 (2026-12-03): neue A-K2-Annahmen verlangen den echten
 #: einzelvertraglichen Regressionsnachweis; die fruehere Ausnahme genuegt
 #: nicht mehr. Die Felder bleiben erhalten, die Akzeptanzmenge aendert sich
 #: (Gate 6.0.0). Historische Schema-10-Zeichnungen bleiben lesbar.

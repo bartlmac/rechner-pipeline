@@ -79,7 +79,7 @@ GATE = "A-K2.kernaenderung"
 #: Kernstand nur noch die Dateien des Gegenstands
 #: (``models.kernabnahme.gehoert_zum_kernstand``); eine fremde Datei daneben
 #: machte ihn vorher still "anders".
-#: 3.0.0 (A-128, 2026-12-03): kein neuer Ausnahmebeleg; ein echter
+#: 3.0.0 (2026-12-03): kein neuer Ausnahmebeleg; ein echter
 #: Regressionsnachweis wird nur nach vollstaendiger Nachpruefung angezeigt.
 GATE_VERSION = "3.0.0"
 

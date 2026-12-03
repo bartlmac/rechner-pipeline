@@ -497,7 +497,7 @@ Inkrement (`integriere-migrationsinkrement`) und wird mit `A-K2` durch
 gezeichneten Fallauftrag `A-M6` bis zur Migrationsabnahme `A-M4` oder zum
 Abbruch `A-M5` (ADR-026).
 
-## Umsetzung A-128 vom 03.12.2026: einzelvertraglicher Regressionsnachweis
+## Umsetzung vom 03.12.2026 (#90): einzelvertraglicher Regressionsnachweis
 
 Der beauftragte Bau ersetzt die im Nachtrag vom 01.10.2026 befristete
 Ausnahme. `REGRESSION_AUSNAHME_ERLAUBT` ist nun falsch. Neue Vorlagen brauchen

@@ -295,7 +295,7 @@ Die lokale Zerlegung erhält einen gegebenen Zustand und führt keine
 vollständige Ereignishistorie. Insbesondere belegt ein aus einer
 Teilkündigung entstandener Zustand für sich allein nicht seinen
 historischen Wirkungstag. Verbindlich gilt die am 03.12.2026 gewählte
-Aufrufvorbedingung (Weg 1): Allein die vorhandene Vorgangsfolge prüft
+Aufrufvorbedingung: Allein die vorhandene Vorgangsfolge prüft
 die Abfolge; der Aufrufer übergibt deren Zustände unverändert an die
 lokale Zerlegung.
 

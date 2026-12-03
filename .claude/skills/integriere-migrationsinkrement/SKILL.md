@@ -93,7 +93,7 @@ knotengebundener Inkremente, nie ein langlebiger Branch.
 - Ein Merge-Konflikt auf dem Trunk betrifft fremde Knoten.
 - Zwei offene Fälle beanspruchen denselben Knoten.
 
-## Kernregression (A-128, Weg B)
+## Kernregression und Paketbindung (ADR-027)
 
 Die Standard-Suite prüft die schnellen Paketbindungen. Nachfahrt und
 Kernregression laufen auf Anforderung: `PLV_TEST_NACHFAHRWELT` nennt eine

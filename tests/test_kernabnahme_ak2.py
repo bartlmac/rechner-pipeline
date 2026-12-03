@@ -361,7 +361,7 @@ def test_historische_regel_ohne_werkzeug_verweigert_ergebnisbehauptungen(tmp_pat
 
 
 def test_zaehler_und_formal_richtige_differenzen_allein_sind_keine_regression(tmp_path):
-    """A-128: Die fruehere Zaehlerpruefung ersetzt keinen echten Lauf."""
+    """Die fruehere Zaehlerpruefung ersetzt keinen echten Lauf."""
     assert ka.REGRESSION_AUSNAHME_ERLAUBT is False
     fall, aenderung = _belege(tmp_path)
     sauber = {**aenderung, "git": {**aenderung["git"], "dirty": "nein"}}

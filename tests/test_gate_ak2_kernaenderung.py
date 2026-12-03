@@ -11,7 +11,7 @@ Der Kern der Regressionsregel steht in
 ``test_eine_stichprobe_ist_keine_regression``: Wer nur eine Stichprobe
 rechnet, findet den Fehler nicht, der einen von tausend Vertraegen trifft —
 und genau der ist der gesuchte. Sie gilt fuer jeden ECHTEN Regressionsbeleg;
-seit A-128 stammt der vollständige Beleg aus dem tatsächlichen Produzenten.
+seit dem 03.12.2026 stammt der vollständige Beleg aus dem tatsächlichen Produzenten.
 
 Seit Schema 3 des Aenderungsbelegs (2026-10-01) gilt geaendert: Ein
 unveraenderter Kern ist ein gueltiger Beleg (jeder Fall traegt sein A-K2),
