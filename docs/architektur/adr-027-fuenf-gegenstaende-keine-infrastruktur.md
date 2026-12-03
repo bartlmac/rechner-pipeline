@@ -101,6 +101,9 @@ liest nicht in `pakete/`.
 
 ## Der Stand von `main` und die abgenommenen Gegenstände
 
+Dieser Abschnitt beschreibt das bisherige Verfahren. Der Nachtrag vom
+03.12.2026 ersetzt seine Bindung an den jeweils aktuellen Baum.
+
 `main` trägt den Stand **nach** dem jüngsten festgehaltenen Fall: Was der
 Fall am Zielsystem gebaut hat, liegt im Code. Der Stand davor ist ein
 Commit der Geschichte, den das Paket nennt (`STAND`). Die Routine stellt
@@ -120,9 +123,44 @@ festgehaltene Fall (`tests/test_pakete.py`). Wer einen davon ändert, ändert
 das Zielsystem: Die Änderung braucht eine Abnahme in der Linie, und das
 Paket wird auf dem neuen Stand neu festgehalten.
 
-Offen bleibt, ob die Routine einen Fall künftig auf einem Stand nachfährt,
-den das Paket selbst nennt, statt auf dem Stand des Baums. Heute nennt
-`STAND` nur den Stand vor dem Fall.
+Die damals offene Frage nach einem eigenen Nachfahrstand beantwortet der
+folgende Nachtrag.
+
+## Nachtrag 2026-12-03: Paketbindung an den eigenen Kernstand (Weg B)
+
+**Entscheidung des Maintainers vom 03.12.2026:** Ein festgehaltener Fall
+bleibt an den Kernstand gebunden, auf dem er gezeichnet wurde. Das Paket
+nennt neben dem Stand vor dem Fall einen vollständigen Nachfahrcommit und
+den Fingerabdruck seines Kernstands. Die Routine stellt die Welt auf dem
+Vorstand auf und fährt den Fall in einem eigenen Codebaum auf dem genannten
+Nachfahrstand. Der aktuelle Entwicklungsbaum wird dabei nicht umgeschaltet.
+Ein fehlender Stand ist ein blockierender Befund; die Routine weicht nicht
+auf einen anderen Kern aus.
+
+Eine Änderung am aktuellen Kern erzwingt damit kein Neufesthalten eines
+unberührten Falls. Stattdessen beweist eine Regression auf identischen
+Eingaben die Gleichheit seiner Ergebnisse mit dem festgehaltenen Stand,
+einzelvertraglich und ohne Aufhebung gegenläufiger Abweichungen. Das setzt
+ADR-007, Regeln 2 und 3, um. Die historische Nachfahrt prüft weiterhin die
+Ergebnisprüfsummen des Pakets. Der Vergleich mit dem neuen Kern übernimmt
+keine alten Abnahmeurteile für den geänderten Gegenstand.
+
+Neu festgehalten wird ein Fall erst, wenn seine Ergebnisse sich tatsächlich
+ändern und der Mensch die Änderung entschieden hat. Die menschliche
+Kernabnahme A-K2 und Tarifwerkabnahme A-T1 bleiben erforderlich; eine grüne
+Regression ersetzt sie nicht. Die besondere Kernregression legt zusätzlich
+die Wirkung auf jeden Vertrag des ausdrücklich benannten Vollbestands vor.
+Die Frage nach dem maßgeblichen Abnahmebestand entscheidet der Mensch.
+
+Die Nachfahrbindung und die gezeichneten Gegenstände sind getrennte
+Prüfungen: Ein Commit identifiziert den ausführbaren Baum, Fingerabdrücke
+seinen Kern und sein Tarifwerk. Die Ergänzung der Paketmetadaten ändert
+deren Prüfsummen, nicht die festgehaltenen Ergebnisprüfsummen. Eine bereits
+begonnene Welt behält ihre ursprüngliche Paketidentität.
+
+Bewusst unverändert bleiben Kernformeln, Referenzwerte, normative Mathematik
+und Tarifwerk. Es entstehen weder Kernforks je Migration noch automatische
+Freigaben. Die zuvor nötige Neufesthaltung bei bloßer Codeänderung entfällt.
 
 ## Folgen
 

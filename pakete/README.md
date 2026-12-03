@@ -71,12 +71,14 @@ hinweg.
 
 ## Auf welchem Stand
 
-`STAND` nennt den Commit vor dem Fall. Die Routine stellt die Welt auf ihm
-auf und fährt den Fall auf dem Stand des Baums nach. Der Baum muss dazu Kern
-und Tarifwerk so tragen wie der festgehaltene Fall; ein Test hält das fest
-(`tests/test_pakete.py`). Ändert sich einer der beiden Gegenstände, ist das
-Paket auf dem neuen Stand nicht mehr nachfahrbar und wird neu festgehalten
-(ADR-027).
+`STAND` nennt den Commit vor dem Fall und künftig den eigenen Nachfahrcommit
+mit dem Fingerabdruck des Kernstands. Die Routine verwendet getrennte
+Codebäume für beide Stände. Fehlende Commits blockieren den Lauf. Eine
+Regression vergleicht die Fallergebnisse mit dem aktuellen Kern; neue
+Kernänderungen verschieben den historischen Nachfahrstand nicht. Nur
+tatsächlich geänderte Fallergebnisse führen nach menschlicher Entscheidung
+zum Neufesthalten (ADR-027, Nachtrag 03.12.2026). Die Ergebnisprüfsummen
+bleiben bei einer bloßen Ergänzung der Paketbindung unverändert.
 
 ## Die Pakete
 

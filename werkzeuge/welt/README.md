@@ -274,12 +274,13 @@ zuletzt angenommen hat.
 werkzeuge/welt/laufzeit_aufstellen.sh <welt> <paket> [--bis <haltepunkt>]
 ```
 
-Stellt die Welt auf dem Stand auf, den das Paket nennt (`STAND`), und fährt
-danach das Paket auf dem Stand dieses Baums nach. Der Stand vor dem Fall
-liegt dabei als eigener Baum in der Welt (`<welt>/baum-vor`, ein Klon dieses
-Baums auf dem Commit); der Codebaum selbst wird nicht bewegt. Der Commit muss
-ein Vorfahr des Baums sein; ein Paket aus einer anderen Geschichte des
-Repositorys hält das Skript an, bevor es etwas anlegt.
+Stellt die Welt auf dem Vorzustand des Pakets auf und fährt danach auf
+seinem eigenen Nachfahrcommit (`STAND`). Beide liegen als getrennte lokale
+Codebäume in der Welt; der Entwicklungsbaum wird nicht bewegt. Die Routine
+prüft die Erreichbarkeit und Zusammengehörigkeit beider Stände, bevor sie
+etwas anlegt. Eine Regression prüft die Fallergebnisse auf dem aktuellen
+Kern, ohne alte Abnahmeurteile auf ihn zu übertragen (ADR-027, Nachtrag
+03.12.2026). Ergebnisänderungen brauchen eine menschliche Entscheidung.
 
 Die Schlüssel der Welt liegen dabei unter `~/.plv-schluessel/<name der
 welt>` (anders nur mit `SCHLUESSEL=...`): je Welt ein eigenes Verzeichnis.

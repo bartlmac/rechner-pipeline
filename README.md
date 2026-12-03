@@ -167,8 +167,10 @@ Seite und die Einrichtung einzelner Rechner.
   ergeben einen benannten Fehler mit Ausweg, keinen stillen Ersatzwert.
 - **Abgenommenes bleibt nachfahrbar:** Fall 3 hat den Stand von Rechenkern
   und Tarifwerk abgenommen und über Prüfsummen gebunden. `tests/test_pakete.py`
-  hält fest, dass der Baum diesen Stand trägt. Wer Kern, Grundsatzdokumentation
-  oder Tarifpläne ändert, braucht eine neue Abnahme.
+  prüft den eigenen Nachfahrstand und die Regression auf dem aktuellen Kern
+  (ADR-027, Nachtrag 03.12.2026). Wer Kern, Grundsatzdokumentation oder
+  Tarifpläne ändert, braucht eine neue Abnahme; ein neues Fallpaket braucht
+  es erst bei tatsächlich geänderten Fallergebnissen.
 - **Gepinnte Abhängigkeiten:** die direkten in `pyproject.toml`, die
   transitive Hülle in `requirements*.txt`; ein Test hält sie geschlossen.
 

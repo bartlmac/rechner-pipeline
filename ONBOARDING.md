@@ -177,11 +177,12 @@ sie gegen ihn.
 **Kern und Tarifwerk.** Fall 3 hat den Stand des Rechenkerns (Code,
 Referenzwerte, Grundsatzdokumentation) und des Tarifwerks (die Dateien unter
 `plv/tarifplaene/` und die eigenen Generationen der Bestands-Configs)
-abgenommen und über Prüfsummen gebunden. `tests/test_pakete.py` hält fest,
-dass der Baum diesen Stand trägt, sonst ließe sich Fall 3 aus `main` nicht
-mehr nachfahren. Eine Änderung daran ist eine Änderung des Zielsystems. Sie
-braucht eine Abnahme (`A-K2` für den Kern, `A-T1` für das Tarifwerk) und ein
-neues Paket.
+abgenommen und über Prüfsummen gebunden. Das Paket nennt seinen eigenen
+Nachfahrstand; die Regression hält seine Ergebnisse gegen den aktuellen
+Kern (`tests/test_pakete.py`, ADR-027, Nachtrag 03.12.2026). Eine Änderung
+am Zielsystem braucht eine Abnahme (`A-K2` für den Kern, `A-T1` für das
+Tarifwerk). Ein neues Paket braucht es erst bei tatsächlich geänderten
+Fallergebnissen nach menschlicher Entscheidung.
 
 **Regeln.**
 

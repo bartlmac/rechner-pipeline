@@ -123,11 +123,12 @@ does not extend source access, gate authority, or mandate/write rights.
   `kern` package, the frozen reference values, the
   Grundsatzdokumentation) and the Tarifwerk (`plv/tarifplaene`, the
   portfolio configs) are signed (A-K2, A-T1). A recorded case replays
-  only on a tree that carries them as recorded
-  (`tests/test_pakete.py`). Touching one of them — even a docstring in
-  `kern/` — is a change of the target system: it needs an acceptance in
-  the line, and the package has to be recorded again. Do not do it as a
-  side effect.
+  on its own recorded commit (`tests/test_pakete.py`, ADR-027 addendum
+  2026-12-03). Touching one of them — even a docstring in `kern/` — is a
+  change of the target system and needs acceptance in the line. Regression
+  proves the recorded case's results unchanged on the current kernel;
+  record the package again only when those results actually change and
+  the human has decided the change. Do not do it as a side effect.
 - **Layer map** (import allowlist enforced by
   `python -m rechner_pipeline.ontologie.code_karte`):
   `quellen -> ontologie -> spez -> kern -> bestand -> qa -> gates`.
