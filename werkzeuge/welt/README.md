@@ -27,6 +27,7 @@ Protokoll in der Welt. Sie rechnen und prüfen nichts selbst.
 | `laufzeit_aufstellen.sh` | Welt und festgehaltenen Fall in einem Aufruf: die Welt auf dem Stand vor dem Fall, der Fall auf dem Stand danach |
 | `abgenommen.py` | der Commit, auf dem eine Linie ein Gate angenommen hat (gelesen von den Skripten) |
 | `gezeichnet.py` | ob ein Mensch ein Gate schon selbst gezeichnet hat (gelesen vom Nachfahren) |
+| `paketstand.py` | vollständige Paket- und Commitbindung prüfen, die tatsächlichen Laufbaumdateien vergleichen und eine private Paketkopie anlegen |
 | [`fall-baldrian-klv-tg2015.conf`](../../migrationen/baldrian/fall-baldrian-klv-tg2015.conf) | der Fall der Vorführung: Lieferung, Stichtag, Auftrag; liegt bei der Baldrian unter `migrationen/baldrian/` |
 | `einstellungen.beispiel.conf` | Vorlage der Einstellungen für eine Welt mit vorhandenen Schlüsseln |
 | `mandat.vorlage.txt` | Vorlage des Mandats der simulierten Rollen |
@@ -184,7 +185,7 @@ Das **Paket** ist ein Verzeichnis:
 | `erarbeitet/` | was im Fall erarbeitet wurde und kein Kommando neu erzeugt, unter demselben Pfad wie im Fall |
 | `nachlieferung/` | was die Quelle im Lauf des Falls nachgeliefert hat |
 | `ERWARTUNG` | `<sha256>  <pfad im fall>` je Ergebnis, das byteweise gleich sein muss |
-| `STAND` | `VOR=<commit>`: der Stand des Codebaums, auf dem die Linie des festgehaltenen Falls abgenommen war |
+| `STAND` | `VOR=<commit>` für den Weltaufbau, `NACH=<commit>` für die Nachfahrt und `KERNSTAND_SHA256=<sha256>`; Commits sind vollständige Hashes |
 | `SHA256SUMS` | Prüfsummen aller Dateien des Pakets |
 
 Im Paket liegen keine Schlüssel und keine Zeichnungen. Das Skript fährt
@@ -282,6 +283,15 @@ etwas anlegt. Eine Regression prüft die Fallergebnisse auf dem aktuellen
 Kern, ohne alte Abnahmeurteile auf ihn zu übertragen (ADR-027, Nachtrag
 03.12.2026). Ergebnisänderungen brauchen eine menschliche Entscheidung.
 
+Die beiden lokalen Klone heißen `<welt>/baum-vor` und `<welt>/baum-nach`.
+Die historischen Helfer werden jeweils aus ihrem eigenen Baum ausgeführt.
+Die private, geprüfte Paketkopie liegt unter `<welt>/nachfahrpaket`; Änderungen
+am ursprünglichen Paket ändern die verwendeten Bytes nicht. Eine Fortsetzung
+prüft die ursprüngliche Bindung und die tatsächlichen versionierten Dateien,
+unabhängig von Markierungen im Git-Index. Ladbarer Python-Bytecode wird mit
+der vorhandenen Prüfung gegen seinen Quelltext gehalten. Fehlende Geschichte muss vorher
+lokal bereitgestellt werden; die Routine holt nichts aus dem Netz.
+
 Die Schlüssel der Welt liegen dabei unter `~/.plv-schluessel/<name der
 welt>` (anders nur mit `SCHLUESSEL=...`): je Welt ein eigenes Verzeichnis.
 Bricht das Aufstellen ab, bevor der Fall angelegt ist, beginnt ein neuer
@@ -312,9 +322,10 @@ Pakets. Die Listen nennen Pfade relativ zum Fall, eine je Zeile.
 Den Stand vor dem Fall liest das Skript aus der Linie der Welt (`<welt>/linie`
 oder `--linie`): der Commit, auf dem die Linie den Kern angenommen hat, auf
 den der Fallauftrag den Fall gestellt hat. Er wird gelesen, nie angegeben;
-eine Linie ohne solche Annahme ergibt kein Paket, eine Welt ohne Linie ein
-Paket ohne `STAND` (das sich nachfahren, aber nicht in einem Aufruf
-aufstellen lässt).
+eine Linie ohne solche Annahme und eine Welt ohne Linie ergeben kein Paket.
+Den Nachfahrcommit liest der Paketbauer aus der jüngsten Kernannahme des
+Falls, bei unverändertem Kern aus der Linie. Dessen Kernstand muss dem
+exportierten sauberen Baum entsprechen; der Commit muss lokal vorliegen.
 
 Was erarbeitet ist und welche Ergebnisse byteweise gleich sein müssen,
 entscheidet, wer das Rezept schreibt. Das Skript hält Rezept und Paket

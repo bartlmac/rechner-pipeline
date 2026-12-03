@@ -41,7 +41,7 @@ Die Haltepunkte von `baldrian-klv-tg2015-fall3`, in ihrer Reihenfolge:
 | `erarbeitet/` | was im Fall die Agenten erarbeitet haben und kein Kommando erzeugt: die Fragmente der Extraktion, die Übersetzungsvorschrift für den Bestandsabzug, der Abzugsabgleich |
 | `nachlieferung/` | was die abgebende Gesellschaft im Lauf des Falls auf Rückfrage geliefert hat, und Festlegungen der übernehmenden |
 | `ERWARTUNG` | Prüfsummen der Ergebnisse, die beim Nachfahren byte-gleich entstehen müssen |
-| `STAND` | der Commit, auf dem die Welt vor dem Fall aufgestellt wird |
+| `STAND` | `VOR` für den Weltaufbau, `NACH` für die historische Nachfahrt, `KERNSTAND_SHA256` für deren vollständigen Kernstand |
 | `SHA256SUMS` | die Prüfsummen des Pakets selbst |
 
 Ein Paket trägt keine Schlüssel, keine Zeichnungen und keine Ablage. Die
@@ -71,7 +71,7 @@ hinweg.
 
 ## Auf welchem Stand
 
-`STAND` nennt den Commit vor dem Fall und künftig den eigenen Nachfahrcommit
+`STAND` nennt den Commit vor dem Fall und den eigenen Nachfahrcommit
 mit dem Fingerabdruck des Kernstands. Die Routine verwendet getrennte
 Codebäume für beide Stände. Fehlende Commits blockieren den Lauf. Eine
 Regression vergleicht die Fallergebnisse mit dem aktuellen Kern; neue

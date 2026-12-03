@@ -55,6 +55,7 @@ if [ -n "$LINIE_ORT" ]; then
 elif [ -d "$WELT/linie/entscheide" ]; then
   LINIE_ORT="$WELT/linie"
 fi
+[ -n "$LINIE_ORT" ] || halt "ohne Linie kein gebundenes Paket"
 [ -f "$REZEPT" ] || halt "--rezept <rezept.sh> angeben"
 for l in "$L_ERARBEITET" "$L_ERWARTUNG"; do [ -z "$l" ] || [ -f "$l" ] || halt "Liste $l nicht gefunden"; done
 [ ! -e "$ZIEL" ] || halt "$ZIEL liegt schon — ein Paket wird nie ueberschrieben"
@@ -116,7 +117,12 @@ if [ -n "$LINIE_ORT" ]; then
   auftrag=(); [ -f "$FALL/abgeleitet/auftrag/fallauftrag.json" ] && auftrag=("$FALL/abgeleitet/auftrag/fallauftrag.json")
   vor="$("$PY" "$HIER/abgenommen.py" "$LINIE_ORT/entscheide" A-K2 "${auftrag[@]}")" || abbruch "die Linie $LINIE_ORT nennt keinen abgenommenen Kernstand"
   [[ "$vor" =~ ^[0-9a-f]{40}$ ]] || abbruch "die Linie $LINIE_ORT nennt keinen Commit: $vor"
-  printf 'VOR=%s\n' "$vor" > "$TMP/STAND" || abbruch "STAND nicht schreibbar"
+  nach_ort="$FALL/entscheide"
+  if ! nach="$("$PY" "$HIER/abgenommen.py" "$nach_ort" A-K2 2>/dev/null)"; then
+    nach="$("$PY" "$HIER/abgenommen.py" "$LINIE_ORT/entscheide" A-K2)" || abbruch "kein angenommener Nachfahrstand"
+  fi
+  PYTHONPATH="$HIER/../../src" "$PY" "$HIER/paketstand.py" --baum "$BAUM" --vor "$vor" --nach "$nach" > "$TMP/STAND" \
+    || abbruch "Nachfahrstand nicht bindbar"
 fi
 
 # Rezept und Paket gehoeren zusammen.
