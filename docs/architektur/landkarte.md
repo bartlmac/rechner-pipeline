@@ -41,7 +41,7 @@ flowchart TD
     betrieb["betrieb<br/>13 Module"]
     fall["fall<br/>1 Module"]
     gates["gates<br/>25 Module"]
-    kern["kern<br/>13 Module"]
+    kern["kern<br/>18 Module"]
     models["models<br/>18 Module"]
     ontologie["ontologie<br/>16 Module"]
     plv["plv<br/>6 Module"]
@@ -93,8 +93,8 @@ Deshalb sind KLV und BU hier korrekt unverbunden.
 ```mermaid
 %% Fachknoten — erzeugt von ontologie.landkarte
 flowchart TD
-    bu["bu<br/>48 Module"]
-    klv["klv<br/>98 Module"]
+    bu["bu<br/>52 Module"]
+    klv["klv<br/>102 Module"]
     system_architektur["system/architektur<br/>4 Module"]
     system_assurance["system/assurance<br/>18 Module"]
     system_entscheid["system/entscheid<br/>17 Module"]
@@ -139,17 +139,24 @@ flowchart TD
     rechner_pipeline_kern_model_point_py["model_point"]
     rechner_pipeline_kern_produkte___init___py["__init__"]
     rechner_pipeline_kern_produkte_bu_py["bu"]
+    rechner_pipeline_kern_produkte_bu_zerlegung_py["bu_zerlegung"]
     rechner_pipeline_kern_produkte_klv_py["klv"]
+    rechner_pipeline_kern_produkte_klv_zerlegung_py["klv_zerlegung"]
     rechner_pipeline_kern_rechenkern_py["rechenkern"]
     rechner_pipeline_kern_tafeln_py["tafeln"]
     rechner_pipeline_kern_vorgangsfolge_py["vorgangsfolge"]
     rechner_pipeline_kern_zahlungspfad_py["zahlungspfad"]
+    rechner_pipeline_kern_zerlegung_py["zerlegung"]
+    rechner_pipeline_kern_zerlegung_eingaben_py["zerlegung_eingaben"]
+    rechner_pipeline_kern_zerlegung_typen_py["zerlegung_typen"]
     rechner_pipeline_kern_zustandsmodell_py["zustandsmodell"]
     rechner_pipeline_kern___init___py --> rechner_pipeline_kern_konventionen_py
     rechner_pipeline_kern___init___py --> rechner_pipeline_kern_model_point_py
     rechner_pipeline_kern___init___py --> rechner_pipeline_kern_rechenkern_py
     rechner_pipeline_kern___init___py --> rechner_pipeline_kern_tafeln_py
     rechner_pipeline_kern___init___py --> rechner_pipeline_kern_vorgangsfolge_py
+    rechner_pipeline_kern___init___py --> rechner_pipeline_kern_zerlegung_py
+    rechner_pipeline_kern___init___py --> rechner_pipeline_kern_zerlegung_typen_py
     rechner_pipeline_kern___init___py --> rechner_pipeline_kern_zustandsmodell_py
     rechner_pipeline_kern_beitragsreduktion_py --> rechner_pipeline_kern_konventionen_py
     rechner_pipeline_kern_beitragsreduktion_py --> rechner_pipeline_kern_korrekturschicht_py
@@ -162,10 +169,13 @@ flowchart TD
     rechner_pipeline_kern_produkte___init___py --> rechner_pipeline_kern_produkte_klv_py
     rechner_pipeline_kern_produkte_bu_py --> rechner_pipeline_kern_tafeln_py
     rechner_pipeline_kern_produkte_bu_py --> rechner_pipeline_kern_zustandsmodell_py
+    rechner_pipeline_kern_produkte_bu_zerlegung_py --> rechner_pipeline_kern_produkte_bu_py
+    rechner_pipeline_kern_produkte_bu_zerlegung_py --> rechner_pipeline_kern_zerlegung_typen_py
     rechner_pipeline_kern_produkte_klv_py --> rechner_pipeline_kern_konventionen_py
     rechner_pipeline_kern_produkte_klv_py --> rechner_pipeline_kern_model_point_py
     rechner_pipeline_kern_produkte_klv_py --> rechner_pipeline_kern_tafeln_py
     rechner_pipeline_kern_produkte_klv_py --> rechner_pipeline_kern_zustandsmodell_py
+    rechner_pipeline_kern_produkte_klv_zerlegung_py --> rechner_pipeline_kern_zerlegung_typen_py
     rechner_pipeline_kern_rechenkern_py --> rechner_pipeline_kern_beitragsreduktion_py
     rechner_pipeline_kern_rechenkern_py --> rechner_pipeline_kern_model_point_py
     rechner_pipeline_kern_rechenkern_py --> rechner_pipeline_kern_produkte___init___py
@@ -182,6 +192,21 @@ flowchart TD
     rechner_pipeline_kern_zahlungspfad_py --> rechner_pipeline_kern_produkte_klv_py
     rechner_pipeline_kern_zahlungspfad_py --> rechner_pipeline_kern_tafeln_py
     rechner_pipeline_kern_zahlungspfad_py --> rechner_pipeline_kern_zustandsmodell_py
+    rechner_pipeline_kern_zerlegung_py --> rechner_pipeline_kern_produkte_bu_zerlegung_py
+    rechner_pipeline_kern_zerlegung_py --> rechner_pipeline_kern_produkte_klv_zerlegung_py
+    rechner_pipeline_kern_zerlegung_py --> rechner_pipeline_kern_zerlegung_eingaben_py
+    rechner_pipeline_kern_zerlegung_py --> rechner_pipeline_kern_zerlegung_typen_py
+    rechner_pipeline_kern_zerlegung_eingaben_py --> rechner_pipeline_kern_beitragsreduktion_py
+    rechner_pipeline_kern_zerlegung_eingaben_py --> rechner_pipeline_kern_model_point_py
+    rechner_pipeline_kern_zerlegung_eingaben_py --> rechner_pipeline_kern_produkte_bu_py
+    rechner_pipeline_kern_zerlegung_eingaben_py --> rechner_pipeline_kern_produkte_klv_py
+    rechner_pipeline_kern_zerlegung_eingaben_py --> rechner_pipeline_kern_rechenkern_py
+    rechner_pipeline_kern_zerlegung_eingaben_py --> rechner_pipeline_kern_tafeln_py
+    rechner_pipeline_kern_zerlegung_eingaben_py --> rechner_pipeline_kern_vorgangsfolge_py
+    rechner_pipeline_kern_zerlegung_eingaben_py --> rechner_pipeline_kern_zerlegung_typen_py
+    rechner_pipeline_kern_zerlegung_typen_py --> rechner_pipeline_kern_produkte_bu_py
+    rechner_pipeline_kern_zerlegung_typen_py --> rechner_pipeline_kern_rechenkern_py
+    rechner_pipeline_kern_zerlegung_typen_py --> rechner_pipeline_kern_vorgangsfolge_py
     rechner_pipeline_kern_zustandsmodell_py --> rechner_pipeline_kern_konventionen_py
     rechner_pipeline_kern_zustandsmodell_py --> rechner_pipeline_kern_tafeln_py
 ```

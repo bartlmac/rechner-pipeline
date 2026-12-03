@@ -86,6 +86,12 @@ from rechner_pipeline.kern.vorgangsfolge import (
     vorgang,
 )
 
+from rechner_pipeline.kern.zerlegung_typen import (
+    KLVStand, BUStand, Kernperiode, Kernvorgang, Zerlegung, Zerlegungsfehler,
+    Betraege, Jahresanker, Jahreskomponente, Gewichtung, Zeitpunkt,
+)
+from rechner_pipeline.kern.zerlegung import zerlege
+
 #: Kern-Version (Abnahme-Referenz, siehe Docstring).
 #: 1.x/2.x = Migrations- und Backbone-Aera (Historie in Git).
 #: 3.0.0 = Zielbild-Schnitt (Beschluss Maintainer 2026-08-16): Kern
@@ -292,9 +298,18 @@ from rechner_pipeline.kern.vorgangsfolge import (
 #: aus dem Tarifrechner der Lieferung, eingetragen vom Tafel-Import des Falls
 #: nach der Spez (``quellen.tafel_import``, Provenienz je Tafel im XML); eine
 #: reine Datenaufnahme, kein bestehender qx-Wert bewegt sich.
-__version__ = "3.22.0"
+#: 3.23.0 = Öffentliche Beitragszerlegung je Zustand und relativer Periode.
+#: Kosten aus Tarifprofilen, Risiko aus Übergängen und Folgereserven,
+#: Vorfälle als eigene Abschnitte auf den bestehenden Zustandsanschlüssen.
+#: Additive Fähigkeit; bestehende Bewertungsfunktionen und Referenzwerte
+#: bleiben unverändert. Jahresanker unterscheiden vor- und nachschüssige
+#: Leistung sowie die Reserve vor und nach der Ablaufzahlung (A-128).
+__version__ = "3.23.0"
 
 __all__ = [
+    "zerlege", "KLVStand", "BUStand", "Kernperiode", "Kernvorgang",
+    "Zerlegung", "Zerlegungsfehler", "Betraege", "Jahresanker",
+    "Jahreskomponente", "Gewichtung", "Zeitpunkt",
     "ModelPoint",
     "KLVModelPoint",
     "KLV_DEFAULT",
