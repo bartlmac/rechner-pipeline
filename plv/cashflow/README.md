@@ -38,3 +38,7 @@ sodass der Code später unverändert in ein eigenes Paket gehoben werden kann.
 Die Summenprobe verlangt endliche numerische Beiträge. Nicht endliche
 Werte werden mit einer Fehlermeldung abgewiesen. Dieselbe numerische
 Spalte darf für Jahr und Beitrag angegeben werden.
+
+Die Wachen behandeln bekannte kurze Schichtnamen ebenfalls als intern.
+Ein Verzeichnispfad allein ist kein Laden von Code; explizite Dateilader
+werden unabhängig von Dateiendung oder Verzeichnisform geprüft.

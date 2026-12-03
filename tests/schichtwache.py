@@ -3,7 +3,9 @@
 Die Code-Karte bleibt die Wache für das Paket. Diese Ergänzung prüft auch
 werkzeuge und system, unabhängig davon, ob das Zielmodul schon existiert.
 Erfasst werden Importe, relative import_module-Aufrufe mit Basispaket und
-literale Pfade einschließlich Path-Verknüpfungen und einfacher Zuweisungen.
+literale Codepfade einschließlich Path-Verknüpfungen und einfacher Zuweisungen.
+Verzeichnispfade allein sind Daten; bekannte explizite Lader werden auch
+für Verzeichnisse und abweichende Dateiendungen geprüft.
 Keine vollständige Datenfluss- oder Scope-Analyse: berechnete Namen, getattr,
 exec und dateiübergreifende Weitergaben bleiben außerhalb dieser Prüfung.
 
@@ -71,7 +73,7 @@ def _normalisiere(name, *, code=False):
         teile = teile[start:]
         if teile[-1].endswith((".py", ".pyw", ".pyc", ".pyo")):
             teile[-1] = teile[-1].rsplit(".", 1)[0]
-        elif "." in teile[-1] and not code:
+        elif not code:
             return name
         if teile[-1] == "__init__":
             teile.pop()

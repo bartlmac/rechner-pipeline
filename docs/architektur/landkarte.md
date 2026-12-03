@@ -41,11 +41,14 @@ flowchart TD
     betrieb["betrieb<br/>13 Module"]
     cashflow["cashflow<br/>2 Module"]
     fall["fall<br/>1 Module"]
+    finanzen["finanzen<br/>1 Module"]
     gates["gates<br/>24 Module"]
     kern["kern<br/>13 Module"]
     models["models<br/>18 Module"]
     ontologie["ontologie<br/>16 Module"]
     plv["plv<br/>6 Module"]
+    plv_finanzdaten["plv_finanzdaten<br/>1 Module"]
+    plv_soll["plv_soll<br/>1 Module"]
     qa["qa<br/>8 Module"]
     quellen["quellen<br/>13 Module"]
     spez["spez<br/>6 Module"]
@@ -101,6 +104,7 @@ flowchart TD
     system_cashflow["system/cashflow<br/>2 Module"]
     system_entscheid["system/entscheid<br/>17 Module"]
     system_fall["system/fall<br/>1 Module"]
+    system_rechnungswesen["system/rechnungswesen<br/>3 Module"]
     system_zielsystem["system/zielsystem<br/>15 Module"]
     bu -- 3 --> system_assurance
     bu -- 19 --> system_entscheid

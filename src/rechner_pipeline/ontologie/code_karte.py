@@ -107,6 +107,9 @@ SCHICHT_ERLAUBT: Dict[str, Set[str]] = {
     "plv": {"plv", "kern", "bestand", "models", "zielsystem"},
     # ADR-033: eigenes System der PLV, nur interne Importe.
     "cashflow": {"cashflow"},
+    "plv_soll": {"plv_soll", "kern", "bestand", "plv_finanzdaten"},
+    "plv_finanzdaten": {"plv_finanzdaten"},
+    "finanzen": {"finanzen", "plv_finanzdaten"},
     "fall": set(),
     "__init__": set(),                               # Paketwurzel
 }
@@ -127,6 +130,7 @@ EBENE_JE_SCHICHT: Dict[str, str] = {
     "__init__": "tool",
     "kern": "vorzeige", "bestand": "vorzeige", "betrieb": "vorzeige",
     "plv": "vorzeige", "cashflow": "vorzeige",
+    "plv_soll": "vorzeige", "plv_finanzdaten": "vorzeige", "finanzen": "vorzeige",
 }
 
 #: Module der Ebene 4 innerhalb von src: Sie erzeugen synthetische

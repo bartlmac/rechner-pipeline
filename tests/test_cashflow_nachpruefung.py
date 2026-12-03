@@ -284,3 +284,13 @@ def test_src_geschwisterpakete_der_top_level_wurzel_bleiben_erlaubt(tmp_path, te
     _geladen(tmp_path, quelle)
     _schreibe(tmp_path / teil / "erlaubt.py", quelle)
     assert befunde_w2(tmp_path) == []
+
+
+@pytest.mark.parametrize("ziel, verboten", [("kern", True), ("cashflow", False)])
+def test_w1_unterscheidet_kurze_fremde_und_eigene_paketnamen(tmp_path, ziel, verboten):
+    quelle = (f'import sys\nsys.path.insert(0, {str(tmp_path / "src/rechner_pipeline")!r})\n'
+              f'import {ziel} as geladen\n')
+    _geladen(tmp_path, quelle)
+    ort = tmp_path / "src/rechner_pipeline/cashflow"
+    _schreibe(ort / "probe_kurz.py", quelle)
+    assert bool(befunde_w1(ort)) is verboten

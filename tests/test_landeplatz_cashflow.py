@@ -13,6 +13,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
+from rechner_pipeline.ontologie.code_karte import SCHICHT_ERLAUBT
 from tests.schichtwache import innerhalb, ladeziele
 
 WURZEL = Path(__file__).resolve().parents[1]
@@ -21,6 +22,8 @@ NACHBARN = ("src", "werkzeuge", "system")
 
 
 def _aus_dem_system(name: str) -> bool:
+    if name.split(".")[0] in SCHICHT_ERLAUBT:
+        name = "rechner_pipeline." + name
     return innerhalb(name, "rechner_pipeline") and not innerhalb(name, "rechner_pipeline.cashflow")
 
 
