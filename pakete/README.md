@@ -96,3 +96,11 @@ Abschnitt „Das Paket bauen“ in
 [werkzeuge/welt/README.md](../werkzeuge/welt/README.md) beschreibt es. Im
 Repository liegt ein Paket nur, wenn es seinen Prüfsummen entspricht und
 keine Datei darüber hinaus trägt.
+
+Die heutige Kernabnahme verwendet zusätzlich die tatsächliche
+Einzelvertragsregression aus `werkzeuge/welt/kernregression.sh` auf einer
+explizit gewählten Datenbasis. Ihre Mechanik und Grenzen beschreibt
+[werkzeuge/welt/README.md](../werkzeuge/welt/README.md#kernregression-nach-weg-b).
+Die Paketsuite hält historische Fingerabdrücke gegen den gebundenen NACH-
+Commit. Sie verlangt für den heutigen Stand den numerischen Vergleich und
+ändert dazu weder `ERWARTUNG` noch das historische Rezept.

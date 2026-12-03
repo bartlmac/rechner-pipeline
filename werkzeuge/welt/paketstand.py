@@ -15,9 +15,10 @@ import sys
 import tempfile
 from pathlib import Path, PurePosixPath
 
-from rechner_pipeline.gates.kernstand_belegen import _sammelhash, kernstand_hash
+from rechner_pipeline.gates.kernstand_belegen import (
+    KernstandFehler, kernstand_hash, kernstand_hash_commit,
+)
 from rechner_pipeline.gates._provenienz import bytecode_fehler
-from rechner_pipeline.models.kernabnahme import gehoert_zum_kernstand, kernstand_pfade
 
 
 def git(baum: Path, *args: str) -> bytes:
@@ -28,17 +29,10 @@ def git(baum: Path, *args: str) -> bytes:
 
 
 def commit_hash(baum: Path, commit: str) -> str:
-    eintraege = []
-    for wurzel in kernstand_pfade():
-        namen = git(baum, "ls-tree", "-rz", "--name-only", commit, "--", wurzel).decode().split("\0")
-        zaehler = 0
-        for name in filter(None, namen):
-            if gehoert_zum_kernstand(name):
-                eintraege.append((name, git(baum, "show", f"{commit}:{name}")))
-                zaehler += 1
-        if not zaehler:
-            raise ValueError(f"Nachfahrstand {commit}: Gegenstand {wurzel} fehlt")
-    return _sammelhash(eintraege)
+    try:
+        return kernstand_hash_commit(baum, commit)
+    except KernstandFehler as exc:
+        raise ValueError(str(exc)) from exc
 
 
 def pruefe_paket(paket: Path) -> tuple[bytes, bytes]:

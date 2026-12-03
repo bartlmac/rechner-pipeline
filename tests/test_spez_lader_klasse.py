@@ -78,6 +78,7 @@ def _messen(quelle: str):
 #: Zugriff auf eine Spez-Datei oder eine Validierung am Lader vorbei ist ein
 #: Befund — der Leser muss den Lader rufen und hier eingetragen werden.
 INVENTAR = {
+    "werkzeuge/welt/kernregression_export.py": (1, 1, 0),
     # A-M4 bindet seit Pruefrunde G (G04) die Spez der Generation und haelt
     # jeden Beleg an ihre Regeln — ueber den Lader und die Tuer der Strecke.
     "gates/abnahmebericht.py": (1, 1, 0),
@@ -240,6 +241,7 @@ def test_heben_kennt_nur_deklarierte_uebergaenge():
 #: ``spez``); A-M4 fuehrt einen Bruch der Belege und ihrer Bindung unter 20
 #: (Code ``suite_scope_contract``).
 EXIT_BEI_LADERFEHLER = {
+    "werkzeuge/welt/kernregression_export.py": 2,
     "quellen/tafel_import.py": 2,
     "gates/generation_golden.py": 30,
     "gates/abnahmebericht.py": 20,
@@ -509,6 +511,35 @@ def test_a_m4_verweigert_eine_spez_fremder_version_benannt(kopie_mit_alter_spez,
     assert "geltend sind" in meldung, meldung
 
 
+@pytest.mark.parametrize("art", sorted(LADERFEHLER))
+def test_kernregression_verweigert_eine_fremde_spez_benannt(art, pk1_basis, tmp_path, capsys, monkeypatch):
+    """Die neuen Fuehrungswert-Eingaben laufen durch denselben Spez-Lader.
+
+    Die uebrige Bestandsbewertung ist fuer diesen einzelnen Fehlerpfad
+    ersetzt; Rechenweg, Lader, Bytes und oeffentlicher Fehlerfang sind echt.
+    """
+    from tests.test_kernregression_export import _helfer
+
+    fall = _pk1_kopie(pk1_basis, tmp_path)
+    lader = _stoere_spez(fall, "klv/tg2012", art)
+    helper = _helfer("export")
+    aufruf = {"argv": ["--fall", str(fall), "--generation", "klv/tg2012",
+        "--abzug-1", "a.csv", "--abzug-2", "b.csv", "--gevo-protokoll", "g.csv",
+        "--bestand", "bestand.parquet", "--config", "bestand.toml",
+        "--stichtag-1", "2026-01-01", "--stichtag-2", "2027-01-01",
+        "--repo-root", str(REPO)]}
+
+    def fuehrungswertpfad(plan, repo):
+        return helper._fuehrungswertargumente(aufruf, repo, lambda p: Path(p).read_bytes())
+
+    monkeypatch.setattr(helper, "exportiere", fuehrungswertpfad)
+    meldung = _verweigert_benannt(lambda: helper.main([
+        "--plan", str(tmp_path / "plan.json"), "--repo-root", str(REPO),
+        "--out", str(tmp_path / "export.json")]), capsys)
+    assert lader in meldung
+    assert not (tmp_path / "export.json").exists()
+
+
 def test_jeder_leser_hat_seinen_verhaltenstest():
     """Die Menge der Leser (Ratsche) und die Menge der Verhaltenstests sind
     dieselbe: ein neuer Leser ohne Verhaltenstest ist rot. Und jeder
@@ -531,6 +562,7 @@ def test_jeder_leser_hat_seinen_verhaltenstest():
 
 
 VERHALTENSTESTS = {
+    "werkzeuge/welt/kernregression_export.py": "test_kernregression_verweigert_eine_fremde_spez_benannt",
     "gates/abnahmebericht.py": "test_a_m4_verweigert_eine_spez_fremder_version_benannt",
     "gates/generation_golden.py": "test_p_k1_verweigert_eine_spez_fremder_version",
     "quellen/tafel_import.py": "test_der_tafelimport_verweigert_eine_spez_fremder_version",

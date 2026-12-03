@@ -32,9 +32,10 @@ startet keinen Gate-Lauf.
 | P-Q2 | `gates.abox_merge` | Zusammenführung der Extraktions-Fragmente zur A-Box |
 | P-Q3 (Version `2.0.0`) | `gates.abox_validate` | die A-Box gegen die T-Box |
 | P-K1 (Version `1.0.0`) | `gates.generation_golden` | den parametrierten Kern gegen die Erwartungswerte der Lieferung |
-| P9 (Version `5.0.0`) | `gates.gate_entscheid` | die Snapshots der menschlichen Gates |
+| P9 (Version `6.0.0`) | `gates.gate_entscheid` | die Snapshots der menschlichen Gates |
 | P-B1 (Version `4.0.0`) | `gates.bestand_validate` | den geführten Bestand |
-| A-K2-Vorlage (Version `2.0.0`) | `gates.kernstand_belegen` | die Änderung des Kernstands (Rechenkern, Referenzwerte, Grundsatzdokumentation) gegenüber dem zuletzt abgenommenen Stand; legt Beleg und lesbare Sicht als Vorlage für A-K2 vor |
+| A-K2-Vorlage (Version `3.0.0`) | `gates.kernstand_belegen` | die Änderung des Kernstands (Rechenkern, Referenzwerte, Grundsatzdokumentation) gegenüber dem zuletzt abgenommenen Stand; legt Beleg und lesbare Sicht als Vorlage für A-K2 vor |
+| A-K2-Regression (Version `1.0.0`) | `gates.kernregression_lauf` | vollständige Einzelvertragsexporte zweier ganzer Pakete auf demselben gebundenen Datenplan; erzeugt den Regressionsbeleg, entscheidet keine Abnahmegrenze |
 | A-T1-Vorlage (Version `2.0.0`) | `gates.tarifwerk_belegen` | die Änderung des Tarifwerks (Tarifpläne und Parametrierung der eigenen Generationen) gegenüber dem zuletzt abgenommenen Stand; legt Beleg und lesbare Sicht als Vorlage für A-T1 vor |
 | A-M-Vorlagen (Version `6.0.0`) | `gates.aktuartest --abnahme A-M1\|A-M2\|A-M3` | rechnet das Ergebnis des aktuariellen Tests (`qa.aktuarieller_test`: je Vertrag am eigenen Verankerungszeitpunkt, am Rechenpunkt ohne Interpolation, ohne Summation — nur Verteilungsgrößen der Residuen je Historientyp) von innen nach außen nach und rendert die Entscheidungsvorlage für das jeweilige Gate A-M1, A-M2 oder A-M3 (im Bestands-Scope alle drei Pflichtvorgänger von A-M4, im Tarif-Scope nur A-M1); Transportsicherung wird getrennt ausgewiesen |
 | A-M4-Vorlage (Version `14.0.0`) | `gates.abnahmebericht` | die Migrationssuite und die Pflichtbelege des Migrationscontrollings; rendert die Entscheidungsvorlage für A-M4 |
@@ -78,6 +79,8 @@ Versionen:
 - `4.0.0`: A-M4 verlangt zusätzlich das Tarifwerk der PLV (A-T1, Rolle `tarifwerkstand`, `gates.tarifwerk_belegen`). Die Basislinie der T-Box fällt weg (Erstabnahme im Linienbereich, Verweis `stand_belegen verweisen --linie`). Mit `--linie` wird nur unter der Spitze der Versionslinie der Zeichnungsordnung gezeichnet, und jede Vorbedingung wird gegen die Ordnung gelesen, unter der sie gezeichnet wurde. P9-Schema 9 mit Scope `linie` und `zeichnung.ordnungsglied_sha256` (ADR-025).
 - `5.0.0`: Jede Annahme eines Falls außer dem Auftrag selbst verlangt den geltenden, vom Vorstand gezeichneten Fallauftrag `A-M6` auf der heutigen Lieferung (`eingang.json`, `fall.json`) und nennt ihn signiert (`fallauftrag`). Simulierte Rollen zeichnen nur unter dem Mandat, das der Auftrag ihnen nennt. Neu ist der Fallabbruch `A-M5`, gezeichnet von der Programmleitung mit dem Recht aus dem Auftrag; danach ist im Fall nichts mehr zeichenbar. P9-Schema 10 mit `auftrag`, `abbruch` und `fallauftrag` (ADR-026). Eine Annahme gründet nur auf Annahmen des Falls unter dem geltenden Auftrag, die Linie des Aufrufs ist die Linie des Auftrags, und A-M5 geht auch bei verletztem Eingang, mit dem Befund im Abbruch (ADR-026, Nachtrag Runde G). Zugleich ist die Linie Pflicht: Ohne `--linie` wird nicht entschieden, und keine Vorbedingung wird ohne sie gelesen (ADR-025, Nachtrag 2026-10-01).
 
+- `6.0.0`: Neue A-K2-Annahmen verlangen den echten Regressionsbeleg in Fassung 2 einschließlich vollständiger Exporte, unabhängigem Eingangsinventar und erfolgreichem letzten Laufledger. Die frühere Werkzeugausnahme und frei behauptete Zähler reichen nicht mehr. A-M4 verwendet denselben Belegleser. P9-Schema 11 bildet diesen Vertragswechsel ab; historische Snapshots bleiben in ihrer ursprünglichen Fassung lesbar (ADR-018, Umsetzung A-128).
+
 Prüfrunde T28-03: Beim Erzeugen von A-M6 stammen der Lieferungsvergleich und der gebundene Hash von `eingang.json` aus derselben Lesung; das P9-Schema verlangt ihre Gleichheit. Vor dem Schreiben vergleicht der Erzeuger außerdem die Hashes der registrierten Quellen mit seinem Dateiinventar. P9 bleibt `5.0.0`: Ein Auftrag mit zwei verschiedenen Eingangshashes war bereits beim Gebrauch ungültig; ältere signierte Aufträge ohne Quelleninventar bleiben lesbar.
 
 ### P-B1: der geführte Bestand
@@ -112,6 +115,22 @@ den Beleg nach, statt ihm zu glauben.
 Versionen:
 
 - `2.0.0`: Ein Vergleichsstand, dem der Gegenstand an den heutigen Pfaden fehlt, wird verweigert. Vorher schrieb ein solcher Lauf einen Beleg: Gegen einen Stand vor dem Umzug nach `plv/` belegte A-T1 das Tarifwerk „vorher“ als leer und jeden Tarifplan und jede Generation als neu (ADR-028, Nachtrag). Im selben Sprung zählen beide nur noch die Dateien ihres Gegenstands: im Kern Code und Rechnungsgrundlagen, bei den Referenzwerten die JSON-Dateien, bei den Tarifplänen die Markdown-Dateien. Eine fremde Datei daneben (eine PDF der Doku-Engine, eine `.DS_Store`) machte den Stand vorher still „anders“. P9 und `stand_belegen` lesen diese Fingerabdrücke nur; ihre Versionen folgen ihren eigenen Regeln.
+
+- `3.0.0` (nur Kernstand-Vorlage): Der Produzent erzeugt keine Werkzeugausnahme mehr. Er erhält einen vom Regressionsproduzenten geschriebenen und vollständig nachgeprüften Beleg unverändert; eine fehlende oder ungültige Regression bleibt ausdrücklich unbelegt. Die bisherige Ausnahme wird nur von historischen Paketen mit deren gebundenem Code erzeugt.
+
+### A-K2-Regression: zwei Pakete auf denselben Eingaben
+
+`1.0.0` erzeugt einen Beleg in Fassung 2 aus einem expliziten Datenplan und
+zwei Einzelvertragsexporten. Das Eingangsinventar wird aus den Rohtabellen
+und den historischen Originalberichten rekonstruiert. Jede Bestands-/Policen-
+Identität und jeder Punkt muss genau einmal vorkommen. Zahlen, Typen und
+vollständige Feldstrukturen werden verglichen. Historische Originalwerte,
+ganze Paketstände, Kernstände, Helfer und Laufumgebung sind gebunden.
+Ein Fehlversuch ersetzt den letzten grünen Laufledger; A-K2 und A-M4
+prüfen den erfolgreichen Abschluss und dessen genaue Eingangs-/Ausgangsbytes.
+Ein vollständiger Beleg mit Abweichungen ist ein nachprüfbares Ergebnis,
+keine fachliche Freigabe. Der äußere Regressionsaufruf hält bei jeder
+Abweichung an. Bestand, Datenbasis und Zulässigkeit entscheidet der Mensch.
 
 
 ### A-M-Vorlagen: der aktuarielle Test

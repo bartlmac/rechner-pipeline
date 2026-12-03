@@ -55,8 +55,9 @@ knotengebundener Inkremente, nie ein langlebiger Branch.
   ...`). Jeder offene Fall verweist danach neu (`stand_belegen verweisen
   --linie linie`); eine Änderung, die ein Fall erzwingt, zeichnet die
   Rolle im Fall. Vor dem Merge gehört die Abnahme des Inkrements zur
-  menschlichen Abnahme; die Regression von A-K2 steht bis zu ihrem
-  Werkzeug als benannte Ausnahme darin, nie als bestanden.
+  menschlichen Abnahme; die Regression von A-K2 stammt aus dem echten Regressionsproduzenten
+  und seinem erfolgreichen letzten Laufledger. Die frühere Werkzeugausnahme
+  bleibt ausschließlich im gebundenen Code historischer Pakete.
 
 ## Ablauf je Inkrement
 
@@ -89,3 +90,30 @@ knotengebundener Inkremente, nie ein langlebiger Branch.
   Koordination.
 - Ein Merge-Konflikt auf dem Trunk betrifft fremde Knoten.
 - Zwei offene Fälle beanspruchen denselben Knoten.
+
+## Kernregression (A-128, Weg B)
+
+Vor A-K2 zwei saubere, ganze lokale Codebäume bereitstellen. ALT ist bei
+einer Nachfahrwelt der NACH-Commit ihres Pakets. NEU ist der vorgeschlagene
+Stand. Beide verwenden dieselbe Umgebung und dieselben eingefrorenen Daten.
+Das Werkzeug zeichnet nichts; die Auswahl des maßgeblichen Bestands und jede
+fachliche Grenze bleiben beim Menschen.
+
+```bash
+PYTHON=.venv/bin/python bash werkzeuge/welt/kernregression.sh \
+  --alt-baum /tmp/welt/lauf/baum-nach --neu-baum "$PWD" \
+  --welt /tmp/welt/lauf \
+  --fallquelle /tmp/welt/lauf/baum-nach/faelle/baldrian-klv-tg2015-fall3 \
+  --linie /tmp/kernvorlage --out /tmp/kernregression \
+  --stichtag 2026-01-01 --stichtag 2026-06-30 \
+  --konvention monatsgenau --begruendung "Vorgeschlagenes Kerninkrement"
+```
+
+Für ein geliefertes Bestandsabbild statt `--welt` und `--fallquelle` die
+beiden Argumente `--bestand /tmp/lieferung` und `--config /tmp/bestand.toml`
+angeben. Optional kann dieselbe ausdrücklich benannte Fallquelle zusätzlich
+ihre vier historischen QA-Aufträge liefern. Ausgabeordner müssen neu sein.
+Jede Abweichung und jeder Fehler hält den äußeren Lauf an. Ein Fehler vor
+Ende des Producers hinterlässt einen roten Laufledger. Keine Datei unter
+`eingang/` oder `entscheide/` wird geschrieben; der Vorschlag liegt unter
+`abgeleitet/kern/` des genannten Fall- oder Linienbereichs.

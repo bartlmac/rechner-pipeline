@@ -497,6 +497,70 @@ Inkrement (`integriere-migrationsinkrement`) und wird mit `A-K2` durch
 gezeichneten Fallauftrag `A-M6` bis zur Migrationsabnahme `A-M4` oder zum
 Abbruch `A-M5` (ADR-026).
 
+## Umsetzung A-128 vom 03.12.2026: einzelvertraglicher Regressionsnachweis
+
+Der beauftragte Bau ersetzt die im Nachtrag vom 01.10.2026 befristete
+Ausnahme. `REGRESSION_AUSNAHME_ERLAUBT` ist nun falsch. Neue Vorlagen brauchen
+den echten Nachweis von `gates.kernregression_lauf`; die historische Ausnahme
+bleibt als solche darstellbar. Es wird keine historische Zeichnung ersetzt
+oder nachsigniert.
+
+Die Eingabe ist eine eingefrorene Vollmenge: entweder explizit gelieferte
+P-B1-Bundles oder die Nachfahrwelt mit ihrem geführten Bestand, den beiden
+Fallbeständen und den historischen Vergleichsstrecken. Der Mensch benennt
+den für A-K2 maßgeblichen Bestand. Die Maschine rekonstruiert Vertrags- und
+Punktinventar aus den gebundenen Rohdaten. Ein Bestand/Police-Paar zählt
+einmal; dieselbe Nummer in einem anderen Bestand ist ein anderes Paar.
+Jeder Punkt muss genau einmal in beiden vollständigen Exporten vorkommen.
+Terminale Policen bekommen ausdrückliche Punkte. Alle zugesagten Größen,
+Typen und die Aktivität werden geprüft; Differenzen dürfen sich nicht
+gegenseitig aufheben. Das numerische Maximum ergänzt die vollständige
+Abweichungsliste und ersetzt sie nicht.
+
+Die beiden Paketstände rechnen in getrennten Prozessen. Der Vergleicher
+lädt keinen anderen Kern in seinen Prozess. Ein neuer Paketstand kann die
+Schichtprovenienz eines historischen Falls nicht erneut bestätigen:
+Die vorhandenen Fallkommandos verlangen dort ausdrücklich ihren eigenen
+Systemstand. Deshalb nimmt ein enger externer Beobachter die vollständigen
+QA-Aufträge während der unveränderten, erfolgreichen ALT-Fallkommandos als
+Daten auf. Er erkennt nur die zwei statisch benannten QA-Funktionen und
+ändert weder Frames, Funktionen noch Rückgaben. Alle Datenklassenfelder,
+Pflichtregeln, Punktparameter, Schichten, Profile und Stichproben bleiben
+explizit. Der ALT-Datenreplay muss die ursprünglichen Einzelwerte exakt
+reproduzieren. NEU rechnet dieselben festen Aufträge mit denselben
+bestehenden QA-Engines. Der Führungswert wird je Paket aus denselben
+Bestands-, Neben-, Config- und Spezifikationsbytes neu berechnet. Es gibt
+keine Neukalibrierung und keine Abschaltung der Schichtwache. Ein
+erfolgreicher NEU-Fallkommandolauf wird damit nicht behauptet.
+
+Der Ergebnisbeleg hat Schema 2 und enthält Roh-Exporte, Plan, Quellen,
+Übergangsbindungen, Eingangsidentität und alle Differenzen. Der gemeinsame
+Leser für A-K2 und A-M4 berechnet Mengen und Differenzen erneut und hält
+Quellen, vollständige Paketstände und den letzten erfolgreichen Laufledger
+dagegen. Ein fehlgeschlagener neuer Versuch sperrt einen älteren grünen
+Beleg. `kernstand_belegen` überschreibt den Regressionsnachweis nicht;
+seine Sicht zeigt ihn nur nach erfolgreicher Nachprüfung.
+
+Die Herkunft der Rechenwerte beruht auf dem tatsächlich durchgeführten
+festen äußeren Aufruf mit zwei getrennten Paketprozessen, Baumprüfungen
+vor und nach dem Rechnen und frisch erzeugten Exporten. Der reine
+Belegproduzent führt diese Paketläufe nicht selbst aus. Er prüft die
+übergebenen Daten und ihre Bindungen; absichtlich gleichseitig gefälschte
+ALT- und NEU-Rohwerte kann dieser Vergleich nicht erkennen. Metadatenhashes
+und Laufledger sind keine Ausführungsattestation. Ein isoliert mit fremden
+Rohvektoren hergestellter Beleg ersetzt daher den dokumentierten äußeren
+Lauf nicht. Eine fälschungssichere Ausführungsattestation ist hier bewusst
+nicht Bestandteil.
+
+Die geänderte Akzeptanzmenge verlangt Gate-Version 6.0.0 und
+P9-Schema 11; Schema 10 bleibt mit Gate-Version 5.0.0 lesbar.
+`kernstand_belegen` steigt auf 3.0.0. Eine erfolgreiche Regression ist
+keine qualitative Kernprüfung und keine menschliche A-K2-Zeichnung.
+
+Bewusst nicht entschieden sind die Wahl des Abnahmebestands und die
+menschliche Zustimmung zu einem vorgeschlagenen Kerninkrement. Die
+Erzeugung dieses Nachweises erteilt keine Zeichnungsbefugnis.
+
 ## Bewusst nicht Bestandteil
 
 Die Modellierung simulierter Rückfragen (nächste Ausbaustufe der Regie);

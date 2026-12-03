@@ -106,6 +106,16 @@ class Bestandsdaten(Protocol):
         """Eine Tabelle atomar, bei Bedarf nur einmal, veroeffentlichen."""
         ...
 
+    def stichtagssicht(self, stamm: Any, historie: Any, stichtag: date) -> Any:
+        """In-force-Policen am Tag aus Stamm und Journal bestimmen.
+
+        Massgeblich sind Zugang, Ablauf und der letzte wirksame Zustand;
+        der Ursprung ist POL am Versicherungsbeginn. Die Tabellen wurden
+        zuvor durch die Bestandspruefung gebunden. Ein unbekannter
+        Journalvertrag fuehrt zu BestandsdatenFehler.
+        """
+        ...
+
     def rollen_dateien(self) -> Mapping[str, str]:
         """Die Zuordnung von Eingangsrollen zu Dateinamen liefern."""
         ...

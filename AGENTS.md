@@ -365,9 +365,12 @@ does not extend source access, gate authority, or mandate/write rights.
   without it. A failing case ends with the signed CASE ABORT A-M5
   (presented with `gates.fall_belegen abbruch`, signed by the programme
   lead with the right the mandate gives it); afterwards nothing in the
-  case can be signed (ADR-026). Until the
-  regression tool exists, the A-K2 regression record is the named
-  EXCEPTION "nicht gefahren, Werkzeug noch nicht erstellt", never a pass.
+  case can be signed (ADR-026). Since A-128, the A-K2 regression record is
+  produced by `gates.kernregression_lauf`
+  from two complete package exports and an independently reconstructed
+  portfolio inventory. New acceptances require that record and the last
+  successful run ledger. The historical exception remains readable in its
+  pinned code state; it is not produced for new acceptances.
   During a running migration (from the signed case order A-M6 to the
   migration acceptance A-M4 or the case abort A-M5) `agent/rechenkern` may
   change the kernel: temporarily for check calculations or permanently as

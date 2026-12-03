@@ -284,9 +284,68 @@ def _verankerungsprobe() -> bytes:
     return ziel.getvalue().to_pybytes()
 
 
+
+def _pruefe_stichtagssicht(umsetzung: object) -> List[str]:
+    """Eigenstaendige Datums-/Statuskontrolle ohne Fuehrungsimport."""
+    import pandas as pd
+    from rechner_pipeline.models.bestand import STAMM_SPALTEN, STATUS_HISTORIE_SPALTEN
+
+    befunde = []
+    zeilen = []
+    for pid in range(1, 6):
+        z = {n: (0 if t == "int64" else 0.0 if t == "float64"
+                 else pd.Timestamp("2000-01-01") if t == "datetime64[ns]" else "PROBE")
+             for n, t in STAMM_SPALTEN}
+        z.update(police_id=pid, status_id=1, status_code="POL", sex="M", produkt="klv",
+                 insurance_start=pd.Timestamp("2000-01-01"), bestandszugang=pd.Timestamp("2000-01-01"),
+                 insurance_end=pd.Timestamp("2030-01-01"), payment_end=pd.Timestamp("2030-01-01"),
+                 date_of_birth=pd.Timestamp("1970-01-01"), entry_age=30, duration=30,
+                 premium_duration=30, zahlweise=1, sum_insured=10000.0)
+        if pid == 2:
+            z.update(bestandszugang=pd.Timestamp("2002-01-01"), status_id=2, status_code="PEX",
+                     status_date=pd.Timestamp("2001-01-01"))
+        elif pid == 3:
+            z.update(status_id=2, status_code="STO", status_date=pd.Timestamp("2001-01-01"))
+        elif pid == 4:
+            z.update(insurance_end=pd.Timestamp("2001-01-01"), duration=1,
+                     premium_duration=1, payment_end=pd.Timestamp("2001-01-01"))
+        elif pid == 5:
+            z.update(produkt="bu", sum_insured=0.0, bu_rente=1200.0,
+                     status_id=2, status_code="BU", status_date=pd.Timestamp("2001-01-01"))
+        zeilen.append(z)
+    stamm = pd.DataFrame(zeilen).astype(dict(STAMM_SPALTEN))
+    historie = pd.DataFrame([{"police_id": p, "status_id": 2, "status_code": s,
+                             "status_date": pd.Timestamp("2001-01-01")}
+                            for p, s in ((2, "PEX"), (3, "STO"), (5, "BU"))]).astype(dict(STATUS_HISTORIE_SPALTEN))
+    stamm_vor, historie_vor = stamm.copy(deep=True), historie.copy(deep=True)
+    for tag, soll in (("1999-12-31", {}), ("2000-01-01", {1: "POL", 3: "POL", 4: "POL", 5: "POL"}),
+                      ("2001-01-01", {1: "POL", 5: "BU"}),
+                      ("2002-01-01", {1: "POL", 2: "PEX", 5: "BU"}), ("2030-01-01", {})):
+        try:
+            sicht = umsetzung.stichtagssicht(stamm, historie, date.fromisoformat(tag))  # type: ignore[attr-defined]
+            ist = dict(zip(sicht["police_id"], sicht["status_code"]))
+            if ist != soll or len(sicht) != len(soll):
+                befunde.append(f"stichtagssicht({tag}) liefert {ist!r} statt {soll!r}")
+        except Exception as exc:  # noqa: BLE001 - Fremdumsetzung wird geprueft
+            befunde.append(f"stichtagssicht({tag}) wirft {_ausnahme(exc)}")
+    if not stamm.equals(stamm_vor) or not historie.equals(historie_vor):
+        befunde.append("stichtagssicht veraendert die uebergebenen Tabellen")
+    fremd = historie.iloc[:1].copy()
+    fremd["police_id"] = 999
+    try:
+        umsetzung.stichtagssicht(stamm, fremd, date(2002, 1, 1))  # type: ignore[attr-defined]
+    except BestandsdatenFehler:
+        pass
+    except Exception as exc:  # noqa: BLE001
+        befunde.append(f"stichtagssicht fremde Police wirft {_ausnahme(exc)}, erwartet BestandsdatenFehler")
+    else:
+        befunde.append("stichtagssicht nimmt eine fremde Journalpolice an")
+    return befunde
+
+
 def pruefe_bestandsdaten(umsetzung: object) -> List[str]:
     """Bestands- und Manifestpflichten mit echten Bytes und Fehlerfaellen pruefen."""
-    befunde: List[str] = []
+    befunde: List[str] = _pruefe_stichtagssicht(umsetzung)
     bestand = b"konformitaetsprobe-bestand"
     bestand_sha = hashlib.sha256(bestand).hexdigest()
     verankerung = _verankerungsprobe()

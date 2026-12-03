@@ -373,6 +373,12 @@ def zeichne_kernstand(fall: Path, repo_root: Path, *, von: str = "HEAD", **kw):
         "--fall", str(fall), "--repo-root", str(repo_root), "--von", von,
         "--begruendung", "Kernstand des Falls (Suite)"])
     assert beleg.exit_code == 0, beleg.errors
+    from rechner_pipeline.models import kernabnahme as ka
+
+    if not ka.REGRESSION_AUSNAHME_ERLAUBT:
+        from tests.kernregression_testhelfer import bereite_regression
+
+        bereite_regression(fall, repo_root)
     ergebnis = gate_entscheid.main([
         "--fall", str(fall), "--gate", "A-K2", "--entscheid", "angenommen",
         "--entscheider", "rechenkern-verantwortung",

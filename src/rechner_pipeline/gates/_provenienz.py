@@ -27,6 +27,7 @@ import hashlib
 import json
 import re
 import subprocess
+import sys
 from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional, Tuple
 
@@ -454,17 +455,14 @@ def bytecode_fehler(paket: Path) -> List[str]:
     return befunde
 
 
-def paket_sha256(paket: Path) -> str:
-    """SHA-256 eines Paketbaums, pfad- und laengengetrennt (``.py``, ``.xml``)."""
-    paket = Path(paket)
-    dateien = sorted(
-        pfad for pfad in paket.rglob("*")
-        if pfad.is_file() and pfad.suffix in {".py", ".xml"}
-    )
+PAKET_ENDUNGEN = (".py", ".xml")
+
+
+def paket_sha256_aus_bytes(eintraege) -> str:
+    """Dasselbe Hashverfahren fuer Platte und historische Git-Blobs."""
     h = hashlib.sha256()
-    for pfad in dateien:
-        relativ = pfad.relative_to(paket).as_posix().encode("utf-8")
-        inhalt = pfad.read_bytes()
+    for name, inhalt in sorted(eintraege):
+        relativ = name.encode("utf-8")
         h.update(len(relativ).to_bytes(8, "big"))
         h.update(relativ)
         h.update(len(inhalt).to_bytes(8, "big"))
@@ -472,9 +470,26 @@ def paket_sha256(paket: Path) -> str:
     return h.hexdigest()
 
 
+def paket_sha256(paket: Path) -> str:
+    """SHA-256 eines Paketbaums, pfad- und laengengetrennt (``.py``, ``.xml``)."""
+    paket = Path(paket)
+    return paket_sha256_aus_bytes(
+        (pfad.relative_to(paket).as_posix(), pfad.read_bytes())
+        for pfad in paket.rglob("*")
+        if pfad.is_file() and pfad.suffix in PAKET_ENDUNGEN)
+
+
 def systemstand(repo_root: Path) -> Dict[str, str]:
     """Den fuer P-K1 und P9 gemeinsam vergleichbaren Systemstand liefern."""
     return {**_git_stand(repo_root), "quellcode_sha256": _quellcode_sha256()}
+
+
+def laufumgebung() -> dict:
+    """Python und installierte Paketversionen, ohne Pfade oder Umgebungswerte."""
+    import importlib.metadata
+
+    return {"python": sys.version, "pakete": sorted(
+        [d.metadata["Name"], d.version] for d in importlib.metadata.distributions())}
 
 
 def _beleg_hash(kern: Mapping[str, Any]) -> str:

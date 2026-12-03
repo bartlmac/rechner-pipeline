@@ -430,7 +430,7 @@ SKRIPTE = tuple(sorted(s.name for s in WELT_SKRIPTE.glob("*.sh")))
 def test_die_skripte_des_verzeichnisses_sind_die_bekannten():
     # Positivkontrolle der beiden Tests darunter: Sie laufen ueber das, was im
     # Verzeichnis liegt — ein leeres Muster liesse sie ohne einen Fall gruen.
-    assert SKRIPTE == ("fall_nachfahren.sh", "fall_starten.sh", "fall_zeichnen.sh", "laufzeit_aufstellen.sh",
+    assert SKRIPTE == ("fall_nachfahren.sh", "fall_starten.sh", "fall_zeichnen.sh", "kernregression.sh", "laufzeit_aufstellen.sh",
                        "paket_bauen.sh", "welt_aufstellen.sh", "zugang.sh")
 
 
@@ -1438,7 +1438,7 @@ def test_der_detektor_sieht_jedes_kommando_und_faellt_was_falsch_ist():
     # sieht, faellt hier auf statt still aus der Pruefung.
     assert {name: len(ks) for name, ks in SKRIPT_KOMMANDOS.items()} == {
         "welt_aufstellen.sh": 10, "fall_starten.sh": 4, "fall_zeichnen.sh": 1, "fall_nachfahren.sh": 3,
-        "zugang.sh": 7, "paket_bauen.sh": 0, "laufzeit_aufstellen.sh": 0}
+        "zugang.sh": 7, "paket_bauen.sh": 0, "laufzeit_aufstellen.sh": 0, "kernregression.sh": 0}
     module = {k.modul for ks in SKRIPT_KOMMANDOS.values() for k in ks}
     assert {"rechner_pipeline.betrieb.tageslauf", "rechner_pipeline.gates.gate_entscheid",
             "rechner_pipeline.gates.fall_belegen", "rechner_pipeline.fall",

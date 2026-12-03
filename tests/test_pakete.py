@@ -11,12 +11,10 @@ Geprueft wird Mechanik: Pflichtdateien, Pruefsummen, keine fremde Datei.
 Ob der Commit unter STAND in der Geschichte liegt, prueft dieser Test NICHT:
 Die CI holt nur den letzten Commit; das prueft das Nachfahren selbst.
 
-Dazu die zweite Bedingung des Nachfahrens: Das Rezept uebernimmt die Urteile
-der Zeichnungen A-K2 und A-T1 und haelt dafuer Kern und Tarifwerk des Baums
-gegen die Fingerabdruecke des festgehaltenen Falls. Aendert ein Commit einen
-dieser gezeichneten Gegenstaende, haelt das Nachfahren an — oder, bei der
-Grundsatzdokumentation, die das Rezept nicht einzeln prueft, zeichnete es
-A-K2 ueber einen anderen Gegenstand. Beides faellt hier schon am Baum auf.
+Weg B bindet die historischen Gegenstaende an den NACH-Commit des Pakets.
+Der heutige Kern darf davon abweichen; seinen Nichtberuehrungsnachweis
+liefert die echte Einzelvertragsregression auf der nachgefahrenen Welt.
+Die lokale Geschichte muss deshalb vollstaendig vorliegen.
 
 Knoten: klv
 """
@@ -24,52 +22,27 @@ Knoten: klv
 from __future__ import annotations
 
 import hashlib
-import re
+import importlib.util
+import os
+import subprocess
+import sys
+import tempfile
 import shutil
 from pathlib import Path
 
-from rechner_pipeline.gates import kernstand_belegen, tarifwerk_belegen
-from rechner_pipeline.models import kernabnahme, tarifwerkabnahme
+import pytest
+
 
 REPO = Path(__file__).resolve().parents[1]
 PAKETE = REPO / "pakete"
 PFLICHT = ("fall.conf", "rezept.sh", "ERWARTUNG", "STAND", "SHA256SUMS")
 
-#: Die Schritte des Rezepts, die einen gezeichneten Gegenstand gegen den
-#: festgehaltenen Fall halten, und was die drei Fingerabdruecke dahinter
-#: bedeuten (in der Reihenfolge des Rezepts).
-PRUEFSCHRITTE = {
-    "kern": ("Der belegte Kern ist der des festgehaltenen Falls",
-             ("kern_der_linie", "kern", "referenzwerte")),
-    "tarifwerk": ("Das belegte Tarifwerk ist das des festgehaltenen Falls",
-                  ("tarifwerk_der_linie", "tarifwerk", "parametrierung")),
-}
-
-#: Der ganze Kernstand (Code, Referenzwerte, Grundsatzdokumentation —
-#: ``models.kernabnahme.KERNSTAND``) je Paket, gemessen am Stand, den der
-#: Fall hinterlassen hat. Das Rezept prueft Code und Referenzwerte einzeln;
-#: die Grundsatzdokumentation deckt nur dieser Wert.
-#: baldrian-klv-tg2015-fall3: gemessen am 2026-10-08 nach der redaktionellen
-#: Ueberarbeitung von Kern-Docstrings und Grundsatzdokumentation, mit der das
-#: Paket neu festgehalten wurde, und am 2026-10-09 nach dem Umzug der
-#: Grundsatzdokumentation nach plv/mathematik/ (ADR-028; vorher c4d5a35c...,
-#: davor Stand 6aa7c14: 90705868...;
-#: ``kernstand_belegen.kernstand_hash``).
-KERNSTAND_DES_FALLS = {
-    "baldrian-klv-tg2015-fall3":
-        "0b4b98df0c2093367370327c6b62c93f967e41d8d5cb0ed0cf0612583ca28718",
-}
-
-AUSWEG = (
-    "Der Baum traegt einen anderen gezeichneten Gegenstand als der "
-    "festgehaltene Fall. Kern (src/rechner_pipeline/kern, die Referenzwerte, "
-    "die Grundsatzdokumentation) und Tarifwerk (plv/tarifplaene, "
-    "plv/configs/*.toml) sind abgenommen (A-K2, A-T1); wer sie aendert, aendert "
-    "den Gegenstand einer Zeichnung, und das Paket ist auf diesem Stand nicht "
-    "mehr nachfahrbar. Ausweg: die Aenderung zuruecknehmen — oder sie als "
-    "Aenderung des Zielsystems fuehren: Abnahme in der Linie, das Paket auf "
-    "dem neuen Stand neu festhalten (ADR-027)."
-)
+def _pakethelfer():
+    pfad = REPO / "werkzeuge/welt/paketstand.py"
+    spez = importlib.util.spec_from_file_location("a128_paketstand", pfad)
+    modul = importlib.util.module_from_spec(spez)
+    spez.loader.exec_module(modul)
+    return modul
 
 
 def _befunde(paket: Path) -> list[str]:
@@ -121,83 +94,89 @@ def test_die_pruefung_sieht_eine_veraenderte_und_eine_fremde_datei(tmp_path):
     ]
 
 
-def _soll(paket: Path) -> dict[str, dict[str, str]]:
-    """Die Fingerabdruecke, gegen die das Rezept beim Nachfahren haelt."""
-    rezept = (paket / "rezept.sh").read_text(encoding="utf-8")
-    soll: dict[str, dict[str, str]] = {}
-    for gegenstand, (schritt, namen) in PRUEFSCHRITTE.items():
-        if schritt not in rezept:
-            continue
-        summen = re.findall(r"\b[0-9a-f]{64}\b", rezept.split(schritt, 1)[1])[:3]
-        assert len(summen) == 3, f"{paket.name}: {schritt} ohne drei Fingerabdruecke"
-        soll[gegenstand] = dict(zip(namen, summen))
-    return soll
-
-
-def _abweichungen(wurzel: Path, paket: Path) -> list[str]:
-    """Wo der Baum unter ``wurzel`` nicht der des festgehaltenen Falls ist."""
-    soll = _soll(paket)
-    ist = {}
-    if "kern" in soll:
-        ist["kern"] = kernstand_belegen.kern_modul_hash(wurzel)
-        ist["referenzwerte"] = kernstand_belegen.referenzwerte_hash(wurzel)
-    if "tarifwerk" in soll:
-        stand = tarifwerk_belegen.lebender_stand(wurzel)
-        ist["tarifwerk"] = stand["tarifwerk_sha256"]
-        ist["parametrierung"] = stand["parametrierung_sha256"]
-    befunde = [
-        f"{name}: {ist[name]} statt {wert}"
-        for werte in soll.values() for name, wert in werte.items()
-        if name in ist and ist[name] != wert
-    ]
-    if paket.name in KERNSTAND_DES_FALLS:
-        kernstand = kernstand_belegen.kernstand_hash(wurzel)
-        if kernstand != KERNSTAND_DES_FALLS[paket.name]:
-            befunde.append(
-                f"kernstand: {kernstand} statt {KERNSTAND_DES_FALLS[paket.name]}")
-    return befunde
-
-
-def test_jedes_paket_ist_auf_dem_stand_des_baums_nachfahrbar():
+def test_jedes_paket_ist_auf_seinem_gebundenen_stand_nachfahrbar():
+    h = _pakethelfer()
     pakete = sorted(p for p in PAKETE.iterdir() if p.is_dir())
     assert pakete
     for paket in pakete:
-        assert _abweichungen(REPO, paket) == [], f"{paket.name}: {AUSWEG}"
-    # Positivkontrolle: Das Paket von Fall 3 nennt beide Gegenstaende, und
-    # sein Kernstand ist gemessen — sonst pruefte die Schleife nichts.
-    fall3 = PAKETE / "baldrian-klv-tg2015-fall3"
-    assert set(_soll(fall3)) == {"kern", "tarifwerk"}
-    assert fall3.name in KERNSTAND_DES_FALLS
+        _manifest, stand = h.pruefe_paket(paket)
+        daten = h.lies_stand(stand)
+        h.pruefe(REPO, daten)
+        assert h.commit_hash(REPO, daten["NACH"]) == daten["KERNSTAND_SHA256"]
 
 
-def _gezeichnete_gegenstaende(ziel: Path) -> Path:
-    """Kopie der Pfade von Kernstand und Tarifwerk — ein Baum zum Verfaelschen."""
-    for pfad in (*kernabnahme.kernstand_pfade(), tarifwerkabnahme.TARIFPLAENE,
-                 tarifwerkabnahme.CONFIG_VERZEICHNIS):
-        quelle = REPO / pfad
-        if quelle.is_dir():
-            shutil.copytree(quelle, ziel / pfad,
-                            ignore=shutil.ignore_patterns("__pycache__"))
-        else:
-            (ziel / pfad).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(quelle, ziel / pfad)
-    return ziel
+def test_die_bindung_sieht_falschen_nachfahrstand_und_kernhash():
+    h = _pakethelfer()
+    _manifest, stand = h.pruefe_paket(PAKETE / "baldrian-klv-tg2015-fall3")
+    daten = h.lies_stand(stand)
+    h.pruefe(REPO, daten)
+    with pytest.raises(ValueError, match="erreichbar"):
+        h.pruefe(REPO, {**daten, "NACH": "0" * 40})
+    with pytest.raises(ValueError, match="Kernstand"):
+        h.pruefe(REPO, {**daten, "KERNSTAND_SHA256": "0" * 64})
 
 
-def test_die_pruefung_sieht_jeden_veraenderten_gezeichneten_gegenstand(tmp_path):
-    fall3 = PAKETE / "baldrian-klv-tg2015-fall3"
-    faelle = {
-        "src/rechner_pipeline/kern/konventionen.py": {"kern", "kernstand"},
-        "tests/fixtures/kern_referenzwerte": {"referenzwerte", "kernstand"},
-        "plv/mathematik/grundsatzdokumentation.md": {"kernstand"},
-        "plv/tarifplaene/klv.md": {"tarifwerk"},
-    }
-    for nummer, (pfad, erwartet) in enumerate(faelle.items()):
-        baum = _gezeichnete_gegenstaende(tmp_path / str(nummer))
-        assert _abweichungen(baum, fall3) == [], "die Kopie ist der Stand des Falls"
-        ort = baum / pfad
-        if ort.is_dir():
-            ort = sorted(ort.glob("*.json"))[0]
-        ort.write_bytes(ort.read_bytes() + b"\n")
-        getroffen = {b.split(":", 1)[0] for b in _abweichungen(baum, fall3)}
-        assert getroffen == erwartet, pfad
+def _pruefe_nachfahrwelt(welt, paket):
+    """Eine wiederverwendete reale Welt wird gegen alle Originalbytes geprueft."""
+    h = _pakethelfer()
+    manifest, stand = h.pruefe_paket(paket)
+    daten = h.lies_stand(stand)
+    assert h.pruefe_paket(welt / "nachfahrpaket")[0] == manifest
+    h.pruefe(REPO, daten, welt / "baum-nach")
+    h.pruefe_baum(welt / "baum-vor", daten["VOR"])
+    bindung = " ".join((hashlib.sha256(manifest).hexdigest(), daten["VOR"],
+                        daten["NACH"], daten["KERNSTAND_SHA256"]))
+    assert (welt / "nachfahrbindung").read_text().strip() == bindung
+    assert any(z.startswith(f"NACHGEFAHREN: {paket.name},")
+               for z in (welt / "nachfahren.log").read_text().splitlines())
+    fall = welt / "baum-nach/faelle" / paket.name
+    for zeile in (paket / "ERWARTUNG").read_text().splitlines():
+        if not zeile.strip() or zeile.startswith("#"):
+            continue
+        sha, name = zeile.split("  ", 1)
+        assert hashlib.sha256((fall / name).read_bytes()).hexdigest() == sha, name
+    return fall
+
+
+@pytest.mark.langsam
+def test_vollnachfahrt_und_einzelvertragliche_kernregression(tmp_path):
+    """Historie auf ihrem Stand, heutige Werte aus zwei ganzen Paketprozessen.
+
+    PLV_TEST_NACHFAHRWELT darf eine zuvor vollstaendig gefahrene Wegwerf-Welt
+    unter /tmp nennen. Alle Paket-/Baum-/Ergebnisbytes werden erneut geprueft;
+    die numerische Regression wird fuer jeden heutigen Kern neu ausgefuehrt.
+    Ohne diese explizite Eingabe wird die Welt hier vollstaendig aufgebaut.
+    """
+    paket = PAKETE / "baldrian-klv-tg2015-fall3"
+    env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "PYTHON": sys.executable,
+           "BAUM": str(REPO), "PYTHONPATH": str(REPO / "src")}
+    vorgeschlagen = os.environ.get("PLV_TEST_NACHFAHRWELT")
+    if vorgeschlagen:
+        welt = Path(vorgeschlagen).resolve()
+        assert welt.is_relative_to(Path(tempfile.gettempdir()).resolve()), "nur Wegwerf-Welten"
+    else:
+        aussen = tmp_path / "wegwerfwelt"
+        welt = aussen / "lauf"
+        env.update(SCHLUESSEL=str(aussen / "schluessel"),
+                   MANDATGEBER="Simuliertes Entwicklungsmandat",
+                   ENTSCHEIDER="Simulierte historische Rolle")
+        with (tmp_path / "nachfahrt.log").open("w") as log:
+            r = subprocess.run(["bash", str(REPO / "werkzeuge/welt/laufzeit_aufstellen.sh"),
+                                str(welt), str(paket)], env=env, stdout=log, stderr=subprocess.STDOUT,
+                               timeout=7200)
+        assert r.returncode == 0, (tmp_path / "nachfahrt.log").read_text()[-5000:]
+    fall = _pruefe_nachfahrwelt(welt, paket)
+    with (tmp_path / "regression.log").open("w") as log:
+        r = subprocess.run(["bash", str(REPO / "werkzeuge/welt/kernregression.sh"),
+            "--alt-baum", str(welt / "baum-nach"), "--neu-baum", str(REPO),
+            "--welt", str(welt), "--fallquelle", str(fall),
+            "--linie", str(tmp_path / "vorlage"), "--out", str(tmp_path / "regression"),
+            "--stichtag", "2026-01-01", "--stichtag", "2026-06-30",
+            "--konvention", "monatsgenau", "--begruendung", "Paketregression Weg B"],
+            env=env, stdout=log, stderr=subprocess.STDOUT, timeout=3600)
+    assert r.returncode == 0, (tmp_path / "regression.log").read_text()[-5000:]
+    import json
+    beleg = json.loads((tmp_path / "vorlage/abgeleitet/kern/regression.json").read_bytes())
+    assert beleg["vertraege_geprueft"] > 0 and beleg["punkte_geprueft"] > beleg["vertraege_geprueft"]
+    assert beleg["abweichungen"] == [] and beleg["groesste_abweichung"] == 0
+    assert _pruefe_nachfahrwelt(welt, paket) == fall

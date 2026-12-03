@@ -185,6 +185,7 @@ KOMMANDOS_MIT_REPO_ROOT = Counter({
     ("gates/gate_entscheid.py", True): 1,
     ("gates/generation_golden.py", True): 1,
     ("gates/kernstand_belegen.py", True): 1,
+    ("gates/kernregression_lauf.py", True): 1,
     ("gates/migrationssuite_lauf.py", True): 1,
     ("gates/stand_belegen.py", True): 2,
     ("gates/tarifwerk_belegen.py", True): 1,

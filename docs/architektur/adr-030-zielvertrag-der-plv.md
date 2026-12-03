@@ -452,6 +452,19 @@ Tarifwerke, Referenzwerte oder die Fall-3-Erwartung.
   ADR. Der Skill `entwickle-im-zielsystem` nennt `zielsystem/` und `plv/`
   in der Schichtenkarte; das README nennt beide Pakete bei ihrer Ebene.
 
+## Umsetzung A-128 vom 03.12.2026: Stichtagssicht im Bestandsdatenvertrag
+
+Die Regressionsprüfung muss unabhängig von beiden Bewertungsexporten
+feststellen, welche Policen zu einem beauftragten Zeitpunkt in Kraft sind.
+Eine bloße Anzahl oder die Kennzeichnung des Exporters reicht dafür nicht.
+Der Bestandsdatenvertrag 0.7.0 ergänzt deshalb `stichtagssicht`: Stamm,
+Historie und expliziter Stichtag hinein, geführter Bestand hinaus.
+Der PLV-Adapter reicht diese Abfrage an die vorhandene Bestandsführung
+weiter. Es entsteht keine zweite Journal- oder Bewertungslogik und keine
+neue direkte Kante des Tools zur PLV. Die Konformitätsprüfung enthält
+unabhängige Fälle für Zugang, Beginn, Ablauf, POL/PEX/BU, terminale Zustände
+und einen fremden Journalverweis.
+
 ## Bewusst nicht Bestandteil
 
 - ein zweites Zielsystem; der Vertrag wird an der PLV gebaut und an ihr

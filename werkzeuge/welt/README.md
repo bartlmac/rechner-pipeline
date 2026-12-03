@@ -27,6 +27,8 @@ Protokoll in der Welt. Sie rechnen und prüfen nichts selbst.
 | `laufzeit_aufstellen.sh` | Welt und festgehaltenen Fall in einem Aufruf: die Welt auf dem Stand vor dem Fall, der Fall auf dem Stand danach |
 | `abgenommen.py` | der Commit, auf dem eine Linie ein Gate angenommen hat (gelesen von den Skripten) |
 | `gezeichnet.py` | ob ein Mensch ein Gate schon selbst gezeichnet hat (gelesen vom Nachfahren) |
+| `kernregression.sh` | zwei ganze Pakete auf derselben eingefrorenen Datenbasis vergleichen, A-K2-Vorlage ohne Zeichnung |
+| `kernregression_plan.py`, `kernregression_export.py`, `kernregression_auftraege.py`, `kernregression_start.py` | feste Datenkopie, validierte historische QA-Aufträge, getrennte Bewertungen und Regressionsproduzent |
 | `paketstand.py` | vollständige Paket- und Commitbindung prüfen, die tatsächlichen Laufbaumdateien vergleichen und eine private Paketkopie anlegen |
 | [`fall-baldrian-klv-tg2015.conf`](../../migrationen/baldrian/fall-baldrian-klv-tg2015.conf) | der Fall der Vorführung: Lieferung, Stichtag, Auftrag; liegt bei der Baldrian unter `migrationen/baldrian/` |
 | `einstellungen.beispiel.conf` | Vorlage der Einstellungen für eine Welt mit vorhandenen Schlüsseln |
@@ -358,3 +360,40 @@ Entscheider oder Pfade des Rechners trägt, ist es nie.
 - Mandat und Stellungnahme sind Vorlagen der Vorführung. Wer eine Welt für
   einen anderen Zweck aufstellt, schreibt beide selbst und nennt sie in den
   Einstellungen.
+
+## Kernregression nach Weg B
+
+Die historische Nachfahrt verwendet weiterhin ausschließlich VOR und NACH
+aus dem Paket. Danach vergleicht `kernregression.sh` den ganzen NACH-Baum
+mit einem ganzen vorgeschlagenen Paket auf denselben Eingabebytes. Beide
+Bäume müssen sauber sein und bleiben während des Laufs unverändert.
+Der Aufruf und die Alternative mit geliefertem Bestandsabbild stehen im
+Skill [integriere-migrationsinkrement](../../.agents/skills/integriere-migrationsinkrement/SKILL.md).
+Die Auswahl der maßgeblichen Datenbasis trifft der Mensch.
+
+Die Datenkopie enthält vollständige P-B1-Bundles und optional den ausdrücklich
+benannten Fall ohne `entscheide/` oder Schlüssel. Der historische ALT-Aufruf
+validiert die bisherigen Schichtbelege unverändert und nimmt seine
+vollständigen QA-Aufträge als Daten auf. Anschließend rechnen beide Pakete
+diese Aufträge mit ihren vorhandenen QA-Engines. Der Führungswert wird aus
+demselben Bestand mit jedem Paket neu berechnet. Das ist eine Kernregression,
+keine neue Ausführung der Fallabnahme unter dem vorgeschlagenen Stand.
+
+Der Plan bindet jede Datei, die Originalberichte und jeden Vergleichspunkt.
+Die Exporte binden außerdem ganze Paket- und Kernstände, Interpreter,
+installierte Paketversionen und die festen Rechenhelfer. Der Belegproduzent
+rekonstruiert das Inventar aus den Eingabebytes und vergleicht sämtliche
+Werte samt Feldstrukturen. Verträge werden als Bestands-/Policen-Paare gezählt;
+dieselbe Police kann in verschiedenen Beständen vorkommen. Zahlenabweichungen
+und Unterschiede an anderen Werten bleiben einzeln sichtbar. Eine Abweichung
+hält den äußeren Lauf an. Eine fachliche Zulässigkeitsgrenze setzt das
+Werkzeug nicht; auch ein Nullergebnis zeichnet keine Kernabnahme.
+
+Die Paketsuite kann eine ausdrücklich benannte, bereits vollständig
+nachgefahrene Wegwerf-Welt unter `/tmp` wiederverwenden
+(`PLV_TEST_NACHFAHRWELT`). Sie prüft dabei jedes Originalergebnis, beide
+historischen Bäume und sämtliche Paketbytes erneut. Die Kernregression wird
+für jeden heutigen Stand neu gefahren. Ohne diese Eingabe fährt die Suite
+die ganze historische Nachfahrt selbst, mit eigenen Schlüsseln ausschließlich
+im äußeren temporären Behälter. Dafür muss die lokale Git-Geschichte die
+beiden gebundenen Commits enthalten; CI lädt sie vollständig.

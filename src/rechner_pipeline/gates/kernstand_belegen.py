@@ -18,11 +18,11 @@ gueltiger, zeichenbarer Beleg (er sagt dann genau das). Zwei Pruefungen:
    und welche sich bewegt haben. Daneben die lesbare Sicht fuer den
    Pruefer (``abgeleitet/kern/aenderung.md``), aus dem Beleg erzeugt —
    nie umgekehrt.
-2. **Regression.** Das Werkzeug ist noch nicht gebaut. Solange
-   :data:`models.kernabnahme.REGRESSION_AUSNAHME_ERLAUBT` gilt, schreibt
-   dieser Producer ``abgeleitet/kern/regression.json`` als benannte
-   AUSNAHME: Zustand ``nicht_gefahren``, Grund "Werkzeug noch nicht
-   erstellt" — kein Feld, das wie ein Ergebnis aussieht.
+2. **Regression.** ``gates.kernregression_lauf`` bildet den echten Nachweis
+   aus den getrennten Bewertungsexporten. Dieser Producer uebernimmt einen
+   passenden, nachgeprueften Nachweis in die Sicht und laesst seine Bytes
+   unveraendert. Ohne ihn bleibt die Sicht ausdruecklich unbelegt. Die
+   fruehere benannte Ausnahme wird fuer neue Abnahmen nicht mehr erzeugt.
 
 Das Gate (``gate_entscheid --gate A-K2``) glaubt dem Beleg nicht, es
 rechnet ihn mit :func:`baue_aenderungsbeleg` nach. Git-Zugriff nur ueber
@@ -79,7 +79,9 @@ GATE = "A-K2.kernaenderung"
 #: Kernstand nur noch die Dateien des Gegenstands
 #: (``models.kernabnahme.gehoert_zum_kernstand``); eine fremde Datei daneben
 #: machte ihn vorher still "anders".
-GATE_VERSION = "2.0.0"
+#: 3.0.0 (A-128, 2026-12-03): kein neuer Ausnahmebeleg; ein echter
+#: Regressionsnachweis wird nur nach vollstaendiger Nachpruefung angezeigt.
+GATE_VERSION = "3.0.0"
 
 #: Schema des Aenderungsbelegs. 4 (2026-10-01, ADR-025): der Gegenstand
 #: ohne die Tarifplaene (sie gehoeren zum Tarifwerk, A-T1). 3 (2026-10-01):
@@ -87,8 +89,8 @@ GATE_VERSION = "2.0.0"
 #: ``origin/main``, ein unveraenderter Kern ist ein gueltiger Beleg. 2
 #: kannte nur Hashes und Versionen.
 KERN_AENDERUNG_SCHEMA_VERSION = 4
-#: Schema des Regressionsbelegs (Ergebnis wie Ausnahme).
-KERN_REGRESSION_SCHEMA_VERSION = 1
+#: Schema des echten Regressionsbelegs; die historische Ausnahme bleibt 1.
+KERN_REGRESSION_SCHEMA_VERSION = ka.REGRESSION_SCHEMA_VERSION
 ART = "kernstand"
 
 _VERSION = re.compile(r"""^__version__\s*=\s*["']([^"']+)["']""", re.M)
@@ -146,6 +148,22 @@ def kernstand_hash(repo_root: Path) -> Optional[str]:
                 for d in ort.rglob("*")
                 if d.is_file() and ka.gehoert_zum_kernstand(d.relative_to(repo_root).as_posix()))
     return _sammelhash(eintraege) if eintraege else None
+
+
+def kernstand_hash_commit(repo_root: Path, commit: str) -> str:
+    """Derselbe vollstaendige Gegenstand in einem lokalen Git-Commit."""
+    eintraege = []
+    for wurzel in ka.kernstand_pfade():
+        namen = git_dateien(repo_root, commit, wurzel)
+        if not namen:
+            raise KernstandFehler(f"im Commit {commit} fehlt der Gegenstand {wurzel}")
+        for name in namen:
+            if ka.gehoert_zum_kernstand(name):
+                inhalt = git_inhalt(repo_root, commit, name)
+                if inhalt is None:
+                    raise KernstandFehler(f"im Commit {commit} fehlt {name}")
+                eintraege.append((name, inhalt))
+    return _sammelhash(eintraege)
 
 
 def kern_version(text: Optional[str]) -> Optional[str]:
@@ -317,7 +335,7 @@ def nachgerechnet(repo_root: Path, beleg: Dict[str, Any]) -> Dict[str, Any]:
 def regressionsausnahme(aenderung: Dict[str, Any]) -> Dict[str, Any]:
     """Der Regressionsbeleg als benannte AUSNAHME — gebunden an den Uebergang."""
     return {
-        "schema_version": KERN_REGRESSION_SCHEMA_VERSION,
+        "schema_version": ka.AUSNAHME_SCHEMA_VERSION,
         "zustand": ka.ZUSTAND_NICHT_GEFAHREN,
         "grund": ka.GRUND_NICHT_GEFAHREN,
         "grundlage": ka.AUSNAHME_GRUNDLAGE,
@@ -401,8 +419,11 @@ def rendere_sicht(beleg: Dict[str, Any], regression: Optional[Dict[str, Any]]) -
         z += ["Regressionsbeleg liegt nicht vor.", ""]
     else:
         z += [f"Regressionsbeleg: {regression.get('vertraege_geprueft')} von "
-              f"{regression.get('vertraege_gesamt')} Vertraegen durchgerechnet, "
-              f"{len(regression.get('abweichungen') or [])} Abweichung(en) je Vertrag.", ""]
+              f"{regression.get('vertraege_gesamt')} Bestand/Police-Paaren durchgerechnet, "
+              f"{regression.get('punkte_geprueft')} Punkte, "
+              f"{len(regression.get('abweichungen') or [])} Abweichung(en). "
+              f"Groesste numerische Abweichung: {regression.get('groesste_abweichung')}. "
+              "Nichtnumerische Unterschiede stehen ebenfalls in der Abweichungsliste.", ""]
     z += ["## Gegenstand der Abnahme", ""]
     for g in beleg.get("gegenstand") or []:
         z.append(f"- {_c(g['pfad'])} — {_md(g['begruendung'])}")
@@ -480,12 +501,26 @@ def main(argv: Optional[List[str]] = None) -> ToolboxResult:
     if ka.REGRESSION_AUSNAHME_ERLAUBT:
         regression = regressionsausnahme(beleg)
         ausgaben[ka.REGRESSION_RELATIV] = _json_bytes(regression)
+    elif (fall / ka.REGRESSION_RELATIV).is_file():
+        from rechner_pipeline.gates.kernregression_lauf import pruefe_ergebnis
+
+        try:
+            roh = (fall / ka.REGRESSION_RELATIV).read_bytes()
+            vorhanden = json.loads(roh)
+            fehler = pruefe_ergebnis(
+                vorhanden, fall, beleg, repo,
+                regression_sha256=hashlib.sha256(roh).hexdigest(),
+                aenderung_sha256=hashlib.sha256(ausgaben[ka.AENDERUNG_RELATIV]).hexdigest())
+            if not fehler:
+                regression = vorhanden
+        except (OSError, ValueError, TypeError):
+            pass  # Fehlender/ungueltiger Nachweis bleibt sichtbar unbelegt.
     # Die Sicht aus genau den Bytes der Belege, wie das Gate sie beim Zeichnen
     # neu erzeugt (gates.sichten, Runde G): Faellt eine Schreibstelle aus,
     # gehoeren Beleg und Sicht nicht zusammen, und A-K2 wird nicht gezeichnet.
     ausgaben[ka.SICHT_RELATIV] = rendere_sicht(
         json.loads(ausgaben[ka.AENDERUNG_RELATIV]),
-        json.loads(ausgaben[ka.REGRESSION_RELATIV]) if regression is not None else None,
+        regression,
     ).encode("utf-8")
     for relativ, daten in ausgaben.items():
         _ersetze(fall / relativ, daten)
@@ -496,7 +531,8 @@ def main(argv: Optional[List[str]] = None) -> ToolboxResult:
         "module_mit_aenderung": sum(1 for m in beleg["module"] if m["hinzu"] or m["weg"]
                                     or m["commits"] or m["nicht_committet"]),
         "commits": len(beleg["commits"]),
-        "regression": (ka.ANZEIGE_REGRESSION if regression is not None else
+        "regression": (ka.ANZEIGE_REGRESSION if ka.ist_ausnahme(regression) else
+                       "vorhandener Regressionsbeleg nachgeprueft" if regression is not None else
                        "nicht geschrieben — die Ausnahme ist nicht mehr erlaubt; den "
                        "Regressionsproduzenten fahren"),
     }

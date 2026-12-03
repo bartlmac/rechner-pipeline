@@ -40,12 +40,12 @@ flowchart TD
     bestand["bestand<br/>26 Module"]
     betrieb["betrieb<br/>13 Module"]
     fall["fall<br/>1 Module"]
-    gates["gates<br/>24 Module"]
+    gates["gates<br/>25 Module"]
     kern["kern<br/>13 Module"]
     models["models<br/>18 Module"]
     ontologie["ontologie<br/>16 Module"]
     plv["plv<br/>6 Module"]
-    qa["qa<br/>8 Module"]
+    qa["qa<br/>10 Module"]
     quellen["quellen<br/>13 Module"]
     spez["spez<br/>6 Module"]
     zielsystem["zielsystem<br/>9 Module"]
@@ -57,21 +57,21 @@ flowchart TD
     betrieb -- 32 --> models
     gates -- 3 --> bestand
     gates -- 13 --> fall
-    gates -- 49 --> models
+    gates -- 52 --> models
     gates -- 13 --> ontologie
-    gates -- 9 --> qa
+    gates -- 11 --> qa
     gates -- 4 --> quellen
     gates -- 13 --> spez
-    gates -- 13 --> zielsystem
+    gates -- 14 --> zielsystem
     models -- 1 --> gates
     models -- 1 --> zielsystem
     ontologie -- 6 --> models
     ontologie -- 1 --> zielsystem
-    plv -- 6 --> bestand
+    plv -- 7 --> bestand
     plv -- 8 --> kern
     plv -- 1 --> models
     plv -- 5 --> zielsystem
-    qa -- 4 --> models
+    qa -- 6 --> models
     qa -- 5 --> zielsystem
     quellen -- 7 --> models
     quellen -- 4 --> ontologie
@@ -96,26 +96,29 @@ flowchart TD
     bu["bu<br/>48 Module"]
     klv["klv<br/>98 Module"]
     system_architektur["system/architektur<br/>4 Module"]
-    system_assurance["system/assurance<br/>15 Module"]
+    system_assurance["system/assurance<br/>18 Module"]
     system_entscheid["system/entscheid<br/>17 Module"]
     system_fall["system/fall<br/>1 Module"]
     system_zielsystem["system/zielsystem<br/>15 Module"]
     bu -- 3 --> system_assurance
     bu -- 19 --> system_entscheid
     bu -- 3 --> system_zielsystem
-    klv -- 9 --> system_assurance
+    klv -- 10 --> system_assurance
     klv -- 44 --> system_entscheid
     klv -- 11 --> system_fall
     klv -- 21 --> system_zielsystem
     system_architektur -- 1 --> klv
     system_architektur -- 1 --> system_zielsystem
-    system_assurance -- 4 --> system_entscheid
+    system_assurance -- 1 --> bu
+    system_assurance -- 1 --> klv
+    system_assurance -- 8 --> system_entscheid
     system_assurance -- 1 --> system_fall
+    system_assurance -- 1 --> system_zielsystem
     system_entscheid -- 3 --> bu
     system_entscheid -- 12 --> klv
-    system_entscheid -- 11 --> system_assurance
+    system_entscheid -- 12 --> system_assurance
     system_entscheid -- 2 --> system_fall
-    system_zielsystem -- 13 --> bu
+    system_zielsystem -- 14 --> bu
     system_zielsystem -- 11 --> klv
 ```
 

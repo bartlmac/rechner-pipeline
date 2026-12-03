@@ -194,8 +194,7 @@ def test_kern_keine_aenderung_ueber_den_verweis_auf_die_abnahme_der_linie(tmp_pa
     assert eintrag["weg"] == sa.KEINE_AENDERUNG
     assert eintrag["anzeige"] == (
         f"keine Aenderung seit Abnahme {snap['snapshot_sha256'][:16]} "
-        f"(Linie linie, entscheide/A-K2-{snap['snapshot_sha256']}.json); "
-        + ka.ANZEIGE_REGRESSION)
+        f"(Linie linie, entscheide/A-K2-{snap['snapshot_sha256']}.json)")
     assert not list((neu / "entscheide").glob("A-K2-*.json")), "kein neuer Entscheid"
 
 

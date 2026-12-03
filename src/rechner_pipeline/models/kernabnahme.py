@@ -1,4 +1,4 @@
-"""Der Vertrag der Kernabnahme A-K2 — Gegenstand, Belegorte, Ausnahme.
+"""Der Vertrag der Kernabnahme A-K2 — Gegenstand, Belegorte, Regression.
 
 Entscheid des Maintainers 2026-10-01 (ADR-018, Nachtrag 2026-10-01):
 ``A-K2.kernaenderung`` nimmt den KERNSTAND ab, auf dem ein Fall rechnet —
@@ -6,8 +6,9 @@ einschliesslich der Aenderungen, die ausserhalb eines Falls entstanden
 sind (wie A-M4 ihn verlangt, regelt ``models.standabnahme``). Zwei
 Pruefungen: (1) die qualitative Pruefung der Aenderungen am
 Rechenkern entlang seiner Module, mit den Commits des Zweigs; (2) das
-Ergebnis der Regression. Die Regression ist noch nicht gebaut; bis dahin
-steht sie als benannte AUSNAHME im Beleg, nie als Ergebnis.
+Ergebnis der Regression. Seit A-128 (03.12.2026) erzeugt
+``gates.kernregression_lauf`` den einzelvertraglichen Nachweis. Die fruehere
+benannte Ausnahme bleibt historisch lesbar; neue Abnahmen verlangen ihn.
 
 Hier steht, was mehrere Schichten lesen: der Produzent
 (``gates.kernstand_belegen``), das Gate (``gates.gate_entscheid``: A-K2
@@ -129,20 +130,21 @@ DECKUNG_UNTER_AUSNAHME = (
 #: Die Fundstelle der Ausnahme im Beleg selbst.
 AUSNAHME_GRUNDLAGE = "ADR-018, Nachtrag 2026-10-01"
 
-#: DIE Konstante (ADR-018, Nachtrag 2026-10-01): Solange sie ``True`` ist,
-#: nimmt A-K2 einen Regressionsbeleg mit Zustand ``nicht_gefahren`` an —
-#: genau diesen, mit genau diesem Grund, und nichts anderes
-#: Unvollstaendiges. Sie kippt, sobald der Regressionsproduzent gebaut ist
-#: (dev-docs/offene-punkte.md); zwei Waechter in
-#: ``tests/test_kernabnahme_ak2.py`` halten beides zusammen — die Konstante
-#: kippt nicht ohne Produzenten, und ein Produzent laesst die Ausnahme
-#: nicht stehen.
-#:
-#: Verworfen (Entscheid 2026-10-01): "ohne Regression keine Abnahme" (der
-#: Entscheid vom 16.09.) — dann gibt es das Gate weiter nicht, waehrend der
-#: Kern sich aendert; und "der Platzhalter als bestanden" — ein gezeichneter
-#: Beleg darf nichts behaupten, was niemand gefahren hat.
-REGRESSION_AUSNAHME_ERLAUBT = True
+#: Seit A-128 (03.12.2026) verlangt der echte Produzent eine Regression.
+#: Die Konstante bleibt als ausdrueckliche Vertragsgrenze und fuer die
+#: historischen Darstellungsproben erhalten. Zwei Waechter halten fest:
+#: kein Abschalten ohne Produzenten, kein Produzent mit erlaubter Ausnahme.
+#: Der damalige Entscheid 2026-10-01 erlaubte bis zum Werkzeug ausschliesslich
+#: die benannte Ausnahme; die gebundenen historischen Pakete behalten ihn.
+REGRESSION_AUSNAHME_ERLAUBT = False
+#: A-128: Rohpunkte, Plan und Quellen werden mit dem Laufledger nachgerechnet.
+REGRESSION_SCHEMA_VERSION = 2
+#: Zum Lesen und Darstellen der frueheren Ausnahme, keine neue Freigabe.
+AUSNAHME_SCHEMA_VERSION = 1
+REGRESSIONSHELFER = (
+    "werkzeuge/welt/kernregression_export.py",
+    "werkzeuge/welt/kernregression_auftraege.py",
+)
 
 #: Die Felder des Ausnahmebelegs, abschliessend. Ein Feld mehr (etwa ein
 #: ``vertraege_geprueft`` mit Nullen) saehe wie ein Ergebnis aus.
