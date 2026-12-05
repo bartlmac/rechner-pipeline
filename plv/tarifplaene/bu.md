@@ -82,6 +82,29 @@ p_{\text{netto}} \;=\; R \cdot \frac{L(\text{aktiv})}{P(\text{aktiv})},
 p_{\text{brutto}} \;=\; p_{\text{netto}} \cdot (1 + \text{zuschlag}).
 $$
 
+## 5.1 Tarifliche Beitragszerlegung
+
+Begriffe, Gleichungen und Kontrolle der Beitragszerlegung stehen in der
+[Grundsatzdokumentation](../mathematik/grundsatzdokumentation.md),
+Abschnitt 4.4. Für dieses Produkt gilt:
+
+**Kosten.** $C$ entspricht im aktiven Zustand der Brutto-Netto-
+Spanne, im Leistungszustand null.
+
+**Risikobeitrag.** Mit dem Verbleibezustand $s$ gilt
+
+$$R_{\mathrm{Ris}}=\sum_{s',d'}p_{(s,d)\to(s',d')}
+\left(V_1(s',d')-V_1(s,d_{\mathrm{fortgeführt}})\right).$$
+
+**Dauer und Rente.** Die exakte Dauer der laufenden BU-Phase bleibt
+erhalten. Nur der
+Tafelzugriff kappt auf die Ultimate-Stufe. Die Jahresrente ist
+vorschüssig.
+
+**Teilperioden.** Das Gewicht bleibt $w=0$
+bis zum Folgejahrestag und ist dort eins. Eine unterjährige BU-Reserve
+entsteht dadurch nicht.
+
 # 6 Reserven und Verlaufswerte
 
 Prospektiv je Vertragsjahr $a \in [0, n]$, im Leistungsbezug zusätzlich
@@ -159,6 +182,10 @@ Beispielpunkt: $x=35$, $n=30$, $R = 12\,000$, $i = 1{,}75\,\%$.
   BU-Eintritt am Ende von Jahr 0); oberhalb der Select-Periode wird auf
   deren Ultimate-Stufe gekappt. Ungleiche Select-Perioden von RI/TI sind
   fail-fast (sonst blieben Tafeldaten still unbenutzt).
+* Beitragszerlegung (5.1): Der Tafelzugriff umfasst alle
+  Alter bis Eintrittsalter zuzüglich Versicherungsdauer minus eins und alle
+  Select-Dauern bis zur vorhandenen Kappungsgrenze. Monatliche
+  BU-Auszahlungen sind nicht unterstützt.
 
 # 10 Abgrenzung: Bewertung und Fortschreibung
 

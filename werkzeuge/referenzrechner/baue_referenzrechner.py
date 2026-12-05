@@ -273,7 +273,7 @@ for u, kk, bb in [("uV0", "V0", "bV0"), ("uP", "P", "bP"), ("uC", "C", "bC"), ("
     F[u] = f"=IF(r_ist_KLV,[{kk}],[{bb}])"
 F["uHn"] = "=IF(r_ist_KLV,[Hn],0)"
 F["uJW"] = "=IF(r_ist_KLV,0,[bJW])"
-# Gewichte (4.4): KLV w = m/12 im Vertragsjahr; BU und Punktzahlungen: 0 bis Folgejahrestag, dort 1
+# Gewichte (Tarifplaene 5.1): KLV w = m/12 im Vertragsjahr; BU und Punktzahlungen: 0 bis Folgejahrestag, dort 1
 WK = "IF(r_ist_KLV,MIN(1,MAX(0,({m}-12*[a])/12)),IF({m}>=12*([a]+1),1,0))"
 WP = "IF({m}>=12*([a]+1),1,0)"
 F["dw"] = "=IF([a]<e_Dauer_n," + WK.format(m="e_TP_bis") + "-" + WK.format(m="e_TP_von") + ",0)"

@@ -3,8 +3,8 @@
 Der Referenzrechner bildet die tarifliche Beitragszerlegung für
 Kapitallebensversicherung und Berufsunfähigkeitsversicherung in einer
 makrofreien Tabellenkalkulation ab. Er leitet sich wie der Rechenkern aus
-Abschnitt 4.4 der Grundsatzdokumentation ab. Tarifpläne liefern die
-Produktausgestaltung; die Generationentabelle und Ausscheidewahrscheinlichkeiten
+Abschnitt 4.4 der Grundsatzdokumentation und aus Abschnitt 5.1 der
+Tarifpläne ab. Die Tarifpläne liefern die Produktausgestaltung; die Generationentabelle und Ausscheidewahrscheinlichkeiten
 sind als Daten enthalten. Kosten und Risiko entstehen aus den Tarifprofilen
 und Übergängen, nicht als Rest einer Reserveveränderung.
 
@@ -40,7 +40,9 @@ Bau kann wegen Dateimetadaten andere Dateibytes erzeugen.
 
 Die fachliche Herleitung verwendete die Grundsatzdokumentation mit
 Abschnitt 4.4, die Tarifpläne für KLV und BU, die Bestandstarifparameter
-und das Tafelwerk. Die Korrekturschicht wurde nicht hergeleitet.
+und das Tafelwerk. Was Abschnitt 4.4 damals je Produkt festlegte, steht
+heute in den Tarifplänen, Abschnitte 5.1 und 9. Die Korrekturschicht
+wurde nicht hergeleitet.
 Die Regeln für Herabsetzung, Teilkündigung und Vorgangsfolgen sind nicht
 Bestandteil dieser Umsetzung. Es wurde kein Programmcode des Rechenkerns
 zur Berechnung geladen.

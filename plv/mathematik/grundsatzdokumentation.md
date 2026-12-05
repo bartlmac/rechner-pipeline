@@ -196,84 +196,30 @@ $$S=P-C-R_{\mathrm{Ris}},\qquad
 Z=i\,(V_0+P-C-H_v).$$
 
 Kosten und Risiko werden unabhängig von der Reserveveränderung bestimmt.
-Bei der Kapitallebensversicherung folgt $C$ aus den Kostenprofilen der
-beitragspflichtigen und beitragsfreien Teile einschließlich Stückkosten
-und Zahlweisenaufschlag. Nach dem Beitragsende bleiben die tariflichen
-Folgekosten bestehen. Das erwartete Risiko ist
-
-$$R_{\mathrm{Ris}}=q_{x+j}\,
- (H_{\mathrm{Tod}}-V_{1,\mathrm{vor\ Auszahlung}}).$$
-
-Bei Berufsunfähigkeit entspricht $C$ im aktiven Zustand der Brutto-Netto-
-Spanne, im Leistungszustand null. Mit dem Verbleibezustand $s$ gilt
-
-$$R_{\mathrm{Ris}}=\sum_{s',d'}p_{(s,d)\to(s',d')}
-\left(V_1(s',d')-V_1(s,d_{\mathrm{fortgeführt}})\right).$$
-
-Die exakte Dauer der laufenden BU-Phase bleibt erhalten. Nur der
-Tafelzugriff kappt auf die Ultimate-Stufe. Die Jahresrente ist
-vorschüssig. Auf dem Verbleibepfad lautet die Kontrolle:
+Wie Kosten und Risikobeitrag aus den Kostenprofilen, Leistungen und
+Übergängen eines Produkts entstehen, legt sein Tarifplan fest. Auf dem
+Verbleibepfad lautet die Kontrolle:
 
 $$V_{1,\mathrm{nach\ Auszahlung}}-V_0=S+Z-H_v-H_n.$$
 
-Der Jahresanker weist beide Reservephasen am Ende aus. Am Ablauf der
-Kapitallebensversicherung ist die Reserve vor Auszahlung gleich der
-Endleistung; damit ist der Risikobeitrag null. Die Endleistung ist
-nachschüssig, die Reserve danach null. Ein Intervall mit gewöhnlicher
-Endphase enthält die Ablaufreserve vor Auszahlung und keine gezahlte
-Endleistung. Der anschließend eigene Ablaufabschnitt trägt die Zahlung.
-Die ausdrücklich gewählte Endphase nach Ablaufleistung enthält dagegen
-diese Zahlung und endet mit beendetem Vertrag. Beide Darstellungen sind
-Alternativen derselben Zahlung und dürfen nicht addiert werden.
+Der Jahresanker weist beide Reservephasen am Ende aus.
 
-Die einmaligen Abschlusskosten $C_{AK}=\alpha\,t\,BJB$ stehen getrennt
-von den Jahreskosten. Beim Zugang erklären sie den Übergang von null
-zur negativen Anfangsreserve. Für einen lokalen Vorfall mit Auszahlung
-$H$ wird der realisierte Änderungs- oder Risikoaufwand ausgewiesen:
+Kennt ein Produkt einmalige Abschlusskosten $C_{AK}$, stehen sie getrennt
+von den Jahreskosten; ihre Höhe legt der Tarifplan fest. Für einen lokalen
+Vorfall mit Auszahlung $H$ wird der realisierte Änderungs- oder
+Risikoaufwand ausgewiesen:
 
 $$J=V_{\mathrm{nach}}-V_{\mathrm{vor}}+H+C_{AK}.$$
 
 Dieser lokale Betrag ersetzt nicht den erwarteten Risikobeitrag.
-Erhöhungen, Beitragsfreistellungen, Herabsetzungen und Teilkündigungen
-verwenden die bestehenden Zustandsübergänge und deren Tarifregeln.
-Die Reserven und Abschlusskosten bleiben je Baustein nachvollziehbar;
-vertragsweite Rückkaufsabzüge und Auszahlungen werden als gemeinsame
-Position kenntlich gemacht.
 
 Die lokale Zerlegung prüft Modell-, Zustands-, Perioden- und Vorgangsfelder
 vor der Bewertung auf Typ, Endlichkeit und zulässigen Wertebereich. Das
-gilt auch für tote und beendete Zustände. Tafeldomänen, Tarifierbarkeit,
-Vorgangsjahre und Reduktionsanteile werden über die bestehenden
-Kernanschlüsse geprüft. Ungültige Eingaben führen zu einem benannten
-Zerlegungsfehler mit dem betroffenen Feld, nicht zu Ersatznullen.
-
-Zur Tarifierbarkeit gehören die abgeleiteten Beitrags- und Barwertgrößen,
-auch wenn ein Zustand keine Beiträge mehr zahlt. Die vorhandenen
-Beitragsfunktionen liefern Netto- und Bruttosätze, Jahres- und Zahlbeiträge;
-auch die Hochrechnung der Zahlbeiträge auf das jährliche Soll wird geprüft.
-Bei mehreren Bausteinen muss auch das vertragsweite Beitragssoll aus den
-fortgeführten Beitragskernen endlich sein. Herabsetzungen gehen mit ihren
-wirksamen Beitragsfaktoren ein; die ursprünglichen Einzeltarife bleiben
-gesondert geprüft. Ein zur Erhöhung vorgeschlagener Baustein wird einbezogen.
-Die vorhandenen Barwertfunktionen liefern die zugehörigen Renten- und
-Leistungsbarwerte. Diese Größen müssen endlich und ihrem Zweck entsprechend
-nicht negativ beziehungsweise als Rentennenner positiv sein. Ein negativer
-Beitragssatz bleibt auch dann unzulässig, wenn ein Überlauf oder die
-Multiplikation mit einer Nullsumme ihn als negative Null darstellt. Eine
-zulässige Nullsumme oder eine beitragsfreie Zeit bleiben davon unberührt.
-
-Die Tafelgrenze umfasst je Baustein Eintrittsalter zuzüglich
-Versicherungsdauer, Beitragsdauer und Zillmerdauer. Eine Erhöhung trägt
-ihr eigenes Eintrittsalter und ihre eigene Zillmerdauer. Davon getrennt
-werden die tatsächlich erreichten bedingten Bewertungsanker auf
-Tafelerschöpfung geprüft, einschließlich des rechten Jahrestags eines
-angebrochenen Jahres. Bei Berufsunfähigkeit umfasst der Tafelzugriff alle
-Alter bis Eintrittsalter zuzüglich Versicherungsdauer minus eins und alle
-Select-Dauern bis zur vorhandenen Kappungsgrenze. Nicht darstellbare
-Bewertungsergebnisse und arithmetische oder Domänenfehler führen zu einem
-Zerlegungsfehler mit Feld- oder Größenbezug. Die Feld- und Tarifprüfung
-belegt keine vollständige Konsistenz beliebig nachträglich veränderter
-Zustände und ersetzt keine Prüfung ihrer Entstehungsfolge.
+gilt auch für tote und beendete Zustände. Ungültige Eingaben führen zu
+einem benannten Zerlegungsfehler mit dem betroffenen Feld, nicht zu
+Ersatznullen. Nicht darstellbare Bewertungsergebnisse und arithmetische
+oder Domänenfehler führen zu einem Zerlegungsfehler mit Feld- oder
+Größenbezug.
 
 Bei nicht darstellbaren Extremtarifen ist die verbleibende
 Zustandsabhängigkeit der Tarifierbarkeit als Grenze zugelassen
@@ -288,33 +234,28 @@ eine universelle relative Genauigkeit und eine zusätzliche Präzisionsregel
 sind nicht zugesagt. Auch diese numerische Grenze ist am 03.12.2026
 zugelassen worden.
 
-Die Prüfung der vollständigen KLV-Vorgangsfolge liegt bei der vorhandenen
-Vorgangsfolge. Der Aufrufer muss sie vor lokalen KLV-Aufrufen verwenden;
-sie prüft Reihenfolge und doppelte Herabsetzungen am selben Jahrestag.
 Die lokale Zerlegung erhält einen gegebenen Zustand und führt keine
-vollständige Ereignishistorie. Insbesondere belegt ein aus einer
-Teilkündigung entstandener Zustand für sich allein nicht seinen
-historischen Wirkungstag. Verbindlich gilt die am 03.12.2026 gewählte
-Aufrufvorbedingung: Allein die vorhandene Vorgangsfolge prüft
-die Abfolge; der Aufrufer übergibt deren Zustände unverändert an die
-lokale Zerlegung.
+vollständige Ereignishistorie. Die Feld- und Tarifprüfung belegt keine
+vollständige Konsistenz beliebig nachträglich veränderter Zustände und
+ersetzt keine Prüfung ihrer Entstehungsfolge.
 
 Teilperioden werden durch Differenzen der erreichten Gewichte ihrer
-Jahresanker additiv zugeordnet. Bei Kapitallebensversicherung gilt
-$w=m/12$ innerhalb des Vertragsjahres. Bei Berufsunfähigkeit bleibt $w=0$
-bis zum Folgejahrestag und ist dort eins. Eine unterjährige BU-Reserve
-entsteht dadurch nicht. Die Ablaufzahlung bleibt eine Punktzahlung und
-wird nicht monatsanteilig ausgezahlt. Alle Größen bleiben ungerundet;
-negative Spar-, Risiko- und Zinsanteile sind zulässig.
+Jahresanker additiv zugeordnet. Das Gewicht innerhalb des Vertragsjahres
+legt der Tarifplan fest. Alle Größen bleiben ungerundet; negative Spar-,
+Risiko- und Zinsanteile sind zulässig.
 
 Kalenderzuordnung, Beitragsfälligkeitssoll, datierter Rentenplan,
 Zeitüberleitung, Beitragsüberträge und Nullbegrenzung gehören nicht zu
 dieser Zerlegung. Sie verwenden die gelieferten Jahresanker, ohne die
-Tarifformeln erneut zu bilden. Monatliche BU-Auszahlungen und Vorfälle
-außerhalb des Jahrestagsgitters sind nicht unterstützt. Eine Zerlegung
-mit Korrekturschicht verlangt einen eigens unterstützten Vertrag; ohne
-diesen wird sie verweigert. Unbekannte Zustände und Zeitregeln werden
-nicht durch Ersatzwerte ergänzt.
+Tarifformeln erneut zu bilden. Vorfälle außerhalb des Jahrestagsgitters
+sind nicht unterstützt. Eine Zerlegung mit Korrekturschicht verlangt einen
+eigens unterstützten Vertrag; ohne diesen wird sie verweigert. Unbekannte
+Zustände und Zeitregeln werden nicht durch Ersatzwerte ergänzt.
+
+Das Produktspezifische der Zerlegung steht im Tarifplan des Produkts und
+nur dort (Abschnitt 10): Kostenbildung, Risikobeitrag, Abschlusskosten,
+Ablauf, produkteigene Vorfälle und Gewichte der Teilperioden in seinem
+Abschnitt 5, Tafelgrenzen und Aufrufvorbedingungen in seinem Abschnitt 9.
 
 # 5 Rechnungsgrundlagen
 
@@ -970,7 +911,8 @@ eines Produkts legt fest, und nur er:
    Rechnungsgrundlagen.
 2. **Leistungsdefinition und Zahlungsprofile** (welche Zahlung in
    welchem Zustand, bei welchem Übergang).
-3. **Beitragsermittlung** und ihre Zuschläge.
+3. **Beitragsermittlung** und ihre Zuschläge, dazu die Ausgestaltung
+   der tariflichen Beitragszerlegung (4.4).
 4. **Reserve- und Wertbegriffe** des Produkts, einschließlich
    Rückkaufs- und Umwandlungswerten.
 5. **GeVo-Katalog**: welche Geschäftsvorfälle das Produkt kennt und mit
