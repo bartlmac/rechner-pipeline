@@ -11,7 +11,7 @@ pypdf==7.2.0
 cffi==2.1.1
 colorama==0.4.6
 colorclass==2.2.2
-cryptography==50.0.2
+cryptography==51.0.0
 easygui==0.98.3
 et_xmlfile==2.0.0
 msoffcrypto-tool==6.1.0
