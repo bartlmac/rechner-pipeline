@@ -2,7 +2,7 @@
 # Install runtime deps first: pip install -r requirements.txt
 -r requirements.txt
 pytest==9.2.0
-hypothesis==6.170.17
+hypothesis==6.170.27
 # ADR-019: parallele Suite (20:30 -> 7:25 bei gleichem Urteil).
 pytest-xdist==3.8.0
 # Transitive dev deps (pinned for reproducibility):
