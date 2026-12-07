@@ -35,7 +35,7 @@ und unter menschlicher Verantwortung:
 
 Die Anwendungsfälle unterscheiden sich vor allem darin, was führt: Bei der Migration von Beständen führt das
 Zielsystem. Bei der Überführung von Cashflow-Modellen gibt das bestehende Modell mit seinen Unterlagen und
-Ergebnissen den Maßstab vor. Bei Excel-Landschaften ist das Ziel anfangs unter Umständen gar nicht definiert; es muss
+Ergebnissen den Maßstab vor. Bei Excel-Rechenwerken ist das Ziel anfangs unter Umständen gar nicht definiert; es muss
 mit explorativen Methoden aus dem fachlichen Kontext abgeleitet und von Fachexperten festgelegt werden.
 
 ### Migration von Beständen
