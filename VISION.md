@@ -1,6 +1,6 @@
 # Vision
 
-Diese Datei beschreibt, wohin die Rechner-Pipeline will. Vorhaben und Issues hängen an der Oberkarte #NN.
+Diese Datei beschreibt, wohin die Rechner-Pipeline will. Vorhaben und Issues hängen an der Oberkarte #95.
 
 ## Übergreifende Vision: ein KI-System für aktuarnahe Aufgaben
 
