@@ -29,6 +29,7 @@ Stelle arbeitet, die sie regeln.
 | [Prüf-Gates: Vertrag und Versionen](gate-vertrag-und-versionen.md) | was jedes Prüf-Gate einhält, sein Kommando und die Geschichte seiner Version | gilt |
 | [Landkarte](landkarte.md) | Schichten, Knoten und Module als Diagramme, aus dem Code erzeugt | erzeugt |
 | [Migrations-Pipeline v0.1](migrations-pipeline-v01.md) | die Ontologie als Schnittstelle zwischen den Stufen; dazu der erste Fall TG2012 nach TG2015 | teilweise überholt; der Kopf des Dokuments nennt die überholten Abschnitte |
+| [T-Box für Cashflow-Modelle](tbox-cashflow-entwurf.md) | erster Begriffs- und Schemaentwurf aus der fachlichen Modellbeschreibung: Eingaben, Modellteile, Ergebnisse und Aggregation | Vorschlag zur fachlichen Besprechung; keine ausführbare Schemaänderung |
 
 ## Entscheidungen
 
