@@ -118,7 +118,25 @@ def baum(tmp_path):
     b = tmp_path / "baum"
     (b / "src" / "rechner_pipeline").mkdir(parents=True)
     (b / "src" / "rechner_pipeline" / "__init__.py").write_text("")
-    (b / ".gitignore").write_text("faelle/\n")    # wie im Repository: Faelle sind nicht Teil des Baums
+    (b / "src" / "rechner_pipeline" / "kern").mkdir()
+    (b / "src" / "rechner_pipeline" / "kern" / "__init__.py").write_text('__version__ = "1.0.0"\n')
+    (b / "tests" / "fixtures" / "kern_referenzwerte").mkdir(parents=True)
+    (b / "tests" / "fixtures" / "kern_referenzwerte" / "probe.json").write_text("{}\n")
+    (b / "plv" / "mathematik").mkdir(parents=True)
+    (b / "plv" / "mathematik" / "grundsatzdokumentation.md").write_text("Probe\n")
+    # Der historische Baum traegt seine eigenen unveraenderten Helfer.
+    # 5bd02a7 ist zugleich der lokal vorhandene Nachfahrstand von Fall 3.
+    (b / "werkzeuge" / "welt").mkdir(parents=True)
+    for name in ("welt_aufstellen.sh", "fall_nachfahren.sh", "fall_starten.sh",
+                 "fall_zeichnen.sh", "zugang.sh", "abgenommen.py", "gezeichnet.py",
+                 "mandat.vorlage.txt", "stellungnahme-tbox-020.json"):
+        datei = b / "werkzeuge" / "welt" / name
+        datei.write_bytes(subprocess.run(
+            ["git", "-C", str(REPO), "show", f"5bd02a7:werkzeuge/welt/{name}"],
+            check=True, capture_output=True).stdout)
+        if name.endswith(".sh"):
+            datei.chmod(0o755)
+    (b / ".gitignore").write_text("faelle/\n__pycache__/\n")
     (b / "migrationen" / "baldrian" / "lieferungen").mkdir(parents=True)
     shutil.copytree(REPO / "migrationen" / "baldrian" / "lieferungen" / "baldrian-2",
                     b / "migrationen" / "baldrian" / "lieferungen" / "baldrian-2")
@@ -412,7 +430,7 @@ SKRIPTE = tuple(sorted(s.name for s in WELT_SKRIPTE.glob("*.sh")))
 def test_die_skripte_des_verzeichnisses_sind_die_bekannten():
     # Positivkontrolle der beiden Tests darunter: Sie laufen ueber das, was im
     # Verzeichnis liegt — ein leeres Muster liesse sie ohne einen Fall gruen.
-    assert SKRIPTE == ("fall_nachfahren.sh", "fall_starten.sh", "fall_zeichnen.sh", "laufzeit_aufstellen.sh",
+    assert SKRIPTE == ("fall_nachfahren.sh", "fall_starten.sh", "fall_zeichnen.sh", "kernregression.sh", "laufzeit_aufstellen.sh",
                        "paket_bauen.sh", "welt_aufstellen.sh", "zugang.sh")
 
 
@@ -478,7 +496,7 @@ def stellvertreter(tmp_path, baum):
     _git(baum, "commit", "--quiet", "-m", "config")
     spur = tmp_path / "aufrufe.txt"
     skript = tmp_path / "interpreter.sh"
-    skript.write_text(f'#!/usr/bin/env bash\nprintf \'%s\\n\' "$*" >> "{spur}"\n')
+    skript.write_text(f'#!/usr/bin/env bash\nif [[ "${{1:-}}" = */paketstand.py ]]; then exec "{sys.executable}" "$@"; fi\nprintf \'%s\\n\' "$*" >> "{spur}"\n')
     skript.chmod(0o755)
     return skript, spur
 
@@ -543,7 +561,7 @@ def test_der_ring_je_phase_des_zugangs(tmp_path, welt_mit_fall, baum, stellvertr
 # --------------------------------------------------------------------------- #
 
 def _paket(wo: Path, rezept: str, *, erarbeitet: dict | None = None, erwartung: dict | None = None,
-           fallname: str = "probe", stand: str | None = None) -> Path:
+           fallname: str = "probe", stand: str | None = "auto") -> Path:
     """Ein Paket mit gueltigen Pruefsummen. Das Rezept der Tests nutzt nur
     Shell-Kommandos: Was die Systemkommandos tun, ist nicht Sache des Skripts."""
     p = wo / f"paket-{fallname}"
@@ -557,7 +575,12 @@ def _paket(wo: Path, rezept: str, *, erarbeitet: dict | None = None, erwartung: 
     (p / "ERWARTUNG").write_text("".join(
         f"{hashlib.sha256(inhalt.encode()).hexdigest()}  {rel}\n" for rel, inhalt in (erwartung or {}).items()))
     if stand is not None:
-        (p / "STAND").write_text(f"VOR={stand}\n")
+        from rechner_pipeline.gates.kernstand_belegen import kernstand_hash
+        baum = wo / "baum"
+        nach = subprocess.run(["git", "-C", str(baum), "rev-parse", "HEAD"],
+                              capture_output=True, text=True, check=True).stdout.strip()
+        (p / "STAND").write_text(f"VOR={nach if stand == 'auto' else stand}\nNACH={nach}\n"
+                                 f"KERNSTAND_SHA256={kernstand_hash(baum)}\n")
     _summen(p)
     return p
 
@@ -968,6 +991,10 @@ def gefuehrt(tmp_path, welt, baum):
 
 
 def _bauen(welt, ziel, tmp_path, baum, **listen) -> subprocess.CompletedProcess:
+    if not (welt / "linie" / "entscheide").exists():
+        commit = subprocess.run(["git", "-C", str(baum), "rev-parse", "HEAD"],
+                                capture_output=True, text=True, check=True).stdout.strip()
+        _annahme(welt / "linie", "A-K2", "a", "2026-10-01T10:00:00+00:00", commit)
     args = [str(welt), str(ziel), "--rezept", str(listen.get("rezept", tmp_path / "rezept.sh"))]
     for schalter in ("erarbeitet", "erwartung"):
         wert = listen.get(schalter, tmp_path / f"{schalter}.txt")
@@ -983,7 +1010,7 @@ def test_das_paket_traegt_erarbeitetes_nachlieferung_und_erwartung_aber_keine_ze
     lauf = _bauen(welt, ziel, tmp_path, baum)
     assert lauf.returncode == 0, lauf.text
     dateien = sorted(str(p.relative_to(ziel)) for p in ziel.rglob("*") if p.is_file())
-    assert dateien == ["ERWARTUNG", "SHA256SUMS", "erarbeitet/abgeleitet/abox/abox.json",
+    assert dateien == ["ERWARTUNG", "SHA256SUMS", "STAND", "erarbeitet/abgeleitet/abox/abox.json",
                        "erarbeitet/abgeleitet/abox/fragmente/a.json",
                        "erarbeitet/abgeleitet/transformation/abzug.spec.json", "fall.conf",
                        "nachlieferung/auskunft-1.md", "rezept.sh"]
@@ -1002,11 +1029,7 @@ def test_ein_gebautes_paket_laesst_sich_in_einer_anderen_welt_nachfahren(tmp_pat
     zweiter = tmp_path / "zweiter"
     zweiter.mkdir()
     baum2 = zweiter / "baum"
-    (baum2 / "src" / "rechner_pipeline").mkdir(parents=True)
-    (baum2 / "src" / "rechner_pipeline" / "__init__.py").write_text("")
-    _git(baum2, "init", "--quiet", "--initial-branch=main")
-    _git(baum2, "add", "-A")
-    _git(baum2, "commit", "--quiet", "-m", "stand")
+    subprocess.run(["git", "clone", "--quiet", str(baum), str(baum2)], check=True)
     welt2 = zweiter / "welt"
     assert _lauf("welt_aufstellen.sh", str(welt2), "schluessel", baum=baum2,
                  SCHLUESSEL=str(zweiter / "schluessel")).returncode == 0
@@ -1064,12 +1087,17 @@ def test_das_paket_nennt_den_stand_auf_dem_die_linie_des_falls_abgenommen_war(tm
     # nachgefahren; die Welt braucht den Stand DAVOR. Den kennt nur die Linie
     # des festgehaltenen Falls — das Paket nimmt ihn mit.
     linie = welt / "linie"
-    _annahme(linie, "A-K2", "a", "2026-10-01T10:00:00+00:00", "a" * 40)
-    _annahme(linie, "A-K2", "b", "2026-10-02T10:00:00+00:00", "b" * 40)
+    a = subprocess.run(["git", "-C", str(baum), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+    (baum / "marker.txt").write_text("Folgestand\n")
+    _git(baum, "add", "marker.txt")
+    _git(baum, "commit", "--quiet", "-m", "Folgestand")
+    b = subprocess.run(["git", "-C", str(baum), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+    _annahme(linie, "A-K2", "a", "2026-10-01T10:00:00+00:00", a)
+    _annahme(linie, "A-K2", "b", "2026-10-02T10:00:00+00:00", b)
     ziel = tmp_path / "paket-juengste"
     lauf = _bauen(welt, ziel, tmp_path, baum)
     assert lauf.returncode == 0, lauf.text
-    assert (ziel / "STAND").read_text() == "VOR=" + "b" * 40 + "\n"
+    assert (ziel / "STAND").read_text().startswith(f"VOR={b}\nNACH={b}\n")
     assert "STAND" in (ziel / "SHA256SUMS").read_text()
     # Nennt der Fallauftrag die Annahme, auf die er den Fall stellt, gilt DIE —
     # auch wenn die Linie seither weitergegangen ist.
@@ -1079,7 +1107,7 @@ def test_das_paket_nennt_den_stand_auf_dem_die_linie_des_falls_abgenommen_war(tm
     ziel = tmp_path / "paket-auftrag"
     lauf = _bauen(welt, ziel, tmp_path, baum)
     assert lauf.returncode == 0, lauf.text
-    assert (ziel / "STAND").read_text() == "VOR=" + "a" * 40 + "\n"
+    assert (ziel / "STAND").read_text().startswith(f"VOR={a}\nNACH={b}\n")
     # Ein Paket mit Stand faehrt das Skript zum Nachfahren wie jedes andere.
     andere = tmp_path / "andere"
     _lauf("welt_aufstellen.sh", str(andere), "schluessel", baum=baum, SCHLUESSEL=str(tmp_path / "schluessel-andere"))
@@ -1095,13 +1123,14 @@ def test_ein_stand_den_die_linie_nicht_traegt_wird_nicht_erfunden(tmp_path, welt
         _annahme(welt / "linie", "A-K2", "a", "2026-10-01T10:00:00+00:00",
                  "8c1bed3" if linie == "kurzer_commit" else "z" * 40)
     ziel = tmp_path / "paket"
+    if linie == "keine":
+        lauf = _lauf("paket_bauen.sh", str(welt), str(ziel), "--rezept", str(tmp_path / "rezept.sh"), baum=baum)
+        assert lauf.returncode == 2 and b"ohne Linie" in lauf.stdout
+        assert not ziel.exists()
+        return
     lauf = _bauen(welt, ziel, tmp_path, baum)
-    if linie == "keine":            # eine Welt ohne Linie: ein Paket ohne Stand
-        assert lauf.returncode == 0 and not (ziel / "STAND").exists(), lauf.text
-        assert "nicht genannt" in lauf.text
-    else:
-        assert lauf.returncode == 1 and not ziel.exists(), lauf.text
-        assert ("keinen abgenommenen Kernstand" if linie == "ohne_annahme" else "keinen Commit") in lauf.text
+    assert lauf.returncode == 1 and not ziel.exists(), lauf.text
+    assert ("keinen abgenommenen Kernstand" if linie == "ohne_annahme" else "keinen Commit") in lauf.text
 
 
 # --------------------------------------------------------------------------- #
@@ -1124,6 +1153,7 @@ def system(tmp_path, baum):
     spur = tmp_path / "aufrufe.txt"
     skript = tmp_path / "system.sh"
     skript.write_text(f"""#!/usr/bin/env bash
+if [[ "${{1:-}}" = */paketstand.py ]]; then exec "{sys.executable}" "$@"; fi
 printf '%s | %s\\n' "$PYTHONPATH" "$*" >> "{spur}"
 linie=""; stand=""; gate=""
 while [ $# -gt 0 ]; do
@@ -1172,14 +1202,16 @@ def test_die_welt_entsteht_auf_dem_stand_vor_dem_fall_und_der_fall_laeuft_auf_de
     assert len(aufrufe) > 8 and all(z.startswith(f"{vorbaum}/src | ") for z in aufrufe), aufrufe
     assert (welt / "daten" / "configs" / "bestand.toml").read_text() == "# Config vor dem Fall\n"
     # ... und der Fall laeuft auf dem Baum danach, nicht auf dem davor.
-    assert (baum / "faelle" / "probe" / "spur").read_text() == "# Config nach dem Fall\n"
+    nachbaum = welt / "baum-nach"
+    assert (nachbaum / "faelle" / "probe" / "spur").read_text() == "# Config nach dem Fall\n"
+    assert not (baum / "faelle").exists()
     assert not (vorbaum / "faelle").exists()
     # Derselbe Aufruf noch einmal: Die Welt steht, nur das Paket faehrt weiter.
     zweiter = _laufzeit(welt, paket, baum, tmp_path, skript)
     assert zweiter.returncode == 0, zweiter.text
     assert "steht schon" in zweiter.text and "NACHGEFAHREN" in zweiter.text
     assert spur.read_text().splitlines() == aufrufe          # nichts wurde neu aufgestellt
-    assert (baum / "faelle" / "probe" / "spur").read_text() == "# Config nach dem Fall\nzwei\n"
+    assert (nachbaum / "faelle" / "probe" / "spur").read_text() == "# Config nach dem Fall\nzwei\n"
 
 
 def test_je_welt_ein_eigenes_schluesselverzeichnis(tmp_path, baum, system):
@@ -1195,6 +1227,125 @@ def test_je_welt_ein_eigenes_schluesselverzeichnis(tmp_path, baum, system):
         ort = heim / ".plv-schluessel" / name
         assert sorted(p.name for p in ort.glob("*.key")) == sorted(f"{r}.key" for r in ROLLEN)
         assert _einstellung(tmp_path / name, "VORSTAND_KEY") == str(ort / "vorstand.key")
+
+
+def test_aufsteller_kommt_aus_nach_auch_wenn_vor_keine_weltwerkzeuge_traegt(tmp_path, baum, system):
+    skript, spur, _ = system
+    # Wie im echten VOR-Commit: das System und seine Config existieren,
+    # die Weltwerkzeuge wurden erst spaeter hinzugefuegt.
+    helfer = tmp_path / "nachfahrhelfer"
+    (baum / "werkzeuge").rename(helfer)
+    config = baum / "plv/configs/bestand_gesamt.toml"
+    config.write_text("# Config vor dem Fall\n")
+    _git(baum, "add", "-u", "werkzeuge", "plv/configs/bestand_gesamt.toml")
+    _git(baum, "commit", "--quiet", "-m", "Historischer Vorzustand ohne Weltwerkzeuge")
+    vor = subprocess.run(["git", "-C", str(baum), "rev-parse", "HEAD"],
+                         capture_output=True, text=True, check=True).stdout.strip()
+    shutil.copytree(helfer, baum / "werkzeuge")
+    config.write_text("# Config nach dem Fall\n")
+    _git(baum, "add", "werkzeuge", "plv/configs/bestand_gesamt.toml")
+    _git(baum, "commit", "--quiet", "-m", "Nachfahrstand mit seinen Weltwerkzeugen")
+    welt = tmp_path / "laufzeit"
+    paket = _paket(tmp_path, REZEPT_LAUFZEIT, stand=vor)
+    lauf = _laufzeit(welt, paket, baum, tmp_path, skript, "--bis", "mitte")
+    assert lauf.returncode == 0, lauf.text
+    vorbaum, nachbaum = welt / "baum-vor", welt / "baum-nach"
+    assert not (vorbaum / "werkzeuge").exists()
+    aufrufe = spur.read_text().splitlines()
+    assert len(aufrufe) > 8 and all(z.startswith(f"{vorbaum}/src | ") for z in aufrufe)
+    assert (welt / "daten/configs/bestand.toml").read_text() == "# Config vor dem Fall\n"
+    assert _einstellung(welt, "STELLUNGNAHME") == str(nachbaum / "werkzeuge/welt/stellungnahme-tbox-020.json")
+    assert (nachbaum / "faelle/probe/spur").read_text() == "# Config nach dem Fall\n"
+
+
+@pytest.mark.parametrize("aenderung", ["nach_fehlt", "kern_falsch", "doppelt", "fremder_nach"])
+def test_ungueltige_nachfahrbindung_haelt_vor_dem_fall(tmp_path, welt, baum, aenderung):
+    paket = _paket(tmp_path, 'schritt "Fall anlegen" mkdir -p faelle/probe\n')
+    p = paket / "STAND"
+    text = p.read_text()
+    if aenderung == "nach_fehlt":
+        text = "\n".join(z for z in text.splitlines() if not z.startswith("NACH=")) + "\n"
+    elif aenderung == "kern_falsch":
+        text = re.sub(r"KERNSTAND_SHA256=.*", "KERNSTAND_SHA256=" + "f" * 64, text)
+    elif aenderung == "doppelt":
+        text += text.splitlines()[1] + "\n"
+    else:
+        text = re.sub(r"NACH=.*", "NACH=" + "f" * 40, text)
+    p.write_text(text)
+    _summen(paket)
+    lauf = _nachfahren(welt, paket, baum)
+    assert lauf.returncode == 2, lauf.text
+    assert not (baum / "faelle").exists()
+    assert not (welt / "nachfahren.stand").exists()
+
+
+def test_fortsetzung_verweigert_einen_geaenderten_nachbaum(tmp_path, baum, system):
+    skript, spur, vor = system
+    welt = tmp_path / "laufzeit"
+    paket = _paket(tmp_path, REZEPT_LAUFZEIT, stand=vor)
+    assert _laufzeit(welt, paket, baum, tmp_path, skript, "--bis", "mitte").returncode == 0
+    vorher = (welt / "baum-nach" / "faelle" / "probe" / "spur").read_bytes()
+    (welt / "baum-nach" / "plv" / "configs" / "bestand_gesamt.toml").write_text("anderer Stand\n")
+    lauf = _laufzeit(welt, paket, baum, tmp_path, skript)
+    assert lauf.returncode == 2 and "nicht sauber" in lauf.text, lauf.text
+    assert (welt / "baum-nach" / "faelle" / "probe" / "spur").read_bytes() == vorher
+
+
+def test_historisches_nachfahren_nimmt_die_helfer_seines_eigenen_baums(tmp_path, welt, baum):
+    rezept = 'schritt "Helferort" bash -c \'printf %s "$1" > "$2"\' _ "$HIER" "$WELT/helferort"\n'
+    lauf = _nachfahren(welt, _paket(tmp_path, rezept), baum)
+    assert lauf.returncode == 0, lauf.text
+    assert (welt / "helferort").read_text() == str(baum / "werkzeuge" / "welt")
+
+
+def test_nachfahren_verwendet_gepruefte_paketbytes_trotz_quelltausch(tmp_path, welt, baum):
+    (welt / "fremd").write_text("GETAUSCHT")
+    quelle = tmp_path / "paket-probe" / "erarbeitet" / "a"
+    rezept = (f'schritt "Quelltausch" cp "$WELT/fremd" "{quelle}"\n'
+              'schritt "Fall anlegen" mkdir -p faelle/probe\n'
+              'einlegen a\n')
+    paket = _paket(tmp_path, rezept, erarbeitet={"a": "ORIGINAL"})
+    lauf = _nachfahren(welt, paket, baum)
+    assert lauf.returncode == 0, lauf.text
+    assert (baum / "faelle" / "probe" / "a").read_text() == "ORIGINAL"
+    assert quelle.read_text() == "GETAUSCHT"
+
+
+def test_fortsetzung_prueft_dateibytes_unabhaengig_von_git_indexflags(tmp_path, welt, baum):
+    rezept = 'haltepunkt mitte\nschritt "danach" mkdir -p faelle/probe\n'
+    paket = _paket(tmp_path, rezept)
+    assert _nachfahren(welt, paket, baum, "--bis", "mitte").returncode == 0
+    _git(baum, "update-index", "--skip-worktree", "src/rechner_pipeline/__init__.py")
+    (baum / "src" / "rechner_pipeline" / "__init__.py").write_text("# versteckte Aenderung\n")
+    assert not subprocess.run(["git", "-C", str(baum), "status", "--porcelain"],
+                              capture_output=True, check=True).stdout
+    lauf = _nachfahren(welt, paket, baum)
+    assert lauf.returncode == 2, lauf.text
+    assert not (baum / "faelle").exists()
+
+
+@pytest.mark.parametrize("fremd", [False, True])
+def test_nachfahrbindung_prueft_tatsaechlich_ladbaren_bytecode(tmp_path, welt, baum, fremd):
+    import importlib.util
+    import marshal
+    import py_compile
+
+    probe = baum / "src" / "probe.py"
+    probe.write_text('print("GUT")\n')
+    _git(baum, "add", "src/probe.py")
+    _git(baum, "commit", "--quiet", "-m", "Pruefmodul")
+    py_compile.compile(str(probe), doraise=True)
+    pyc = Path(importlib.util.cache_from_source(str(probe)))
+    if fremd:
+        pyc.write_bytes(pyc.read_bytes()[:16] + marshal.dumps(compile('print("BOE")\n', str(probe), "exec")))
+    paket = _paket(tmp_path, 'schritt "Probe" bash -c \'"$1" -m probe > "$2"\' _ "$PY" "$WELT/probe"\n')
+    lauf = _nachfahren(welt, paket, baum)
+    if fremd:
+        assert lauf.returncode == 2, lauf.text
+        assert not (welt / "probe").exists()
+    else:
+        assert lauf.returncode == 0, lauf.text
+        assert (welt / "probe").read_text().strip() == "GUT"
 
 
 @pytest.mark.parametrize("fall", ["ohne_stand", "fremder_commit", "kein_vorfahr", "verzeichnis_liegt",
@@ -1224,8 +1375,8 @@ def test_laufzeit_aufstellen_haelt_bevor_es_etwas_anlegt(tmp_path, baum, system,
     paket = _paket(tmp_path, REZEPT_LAUFZEIT, stand=stand)
     lauf = _laufzeit(welt, paket, baum, tmp_path, skript)
     assert lauf.returncode == 2, lauf.text
-    assert {"ohne_stand": "nennt den Stand nicht", "fremder_commit": "kennt dieser Codebaum nicht",
-            "kein_vorfahr": "kein Vorfahr", "verzeichnis_liegt": "keine aufgestellte Welt",
+    assert {"ohne_stand": "nennt den Stand nicht", "fremder_commit": "lokal nicht erreichbar",
+            "kein_vorfahr": "lokal nicht erreichbar", "verzeichnis_liegt": "keine aufgestellte Welt",
             "aufstellen_abgebrochen": "keine aufgestellte Welt"}[fall] in lauf.text
     assert not spur.exists() and not (baum / "faelle").exists()
     assert not (tmp_path / "schluessel-laufzeit").exists()
@@ -1287,7 +1438,7 @@ def test_der_detektor_sieht_jedes_kommando_und_faellt_was_falsch_ist():
     # sieht, faellt hier auf statt still aus der Pruefung.
     assert {name: len(ks) for name, ks in SKRIPT_KOMMANDOS.items()} == {
         "welt_aufstellen.sh": 10, "fall_starten.sh": 4, "fall_zeichnen.sh": 1, "fall_nachfahren.sh": 3,
-        "zugang.sh": 7, "paket_bauen.sh": 0, "laufzeit_aufstellen.sh": 0}
+        "zugang.sh": 7, "paket_bauen.sh": 0, "laufzeit_aufstellen.sh": 0, "kernregression.sh": 0}
     module = {k.modul for ks in SKRIPT_KOMMANDOS.values() for k in ks}
     assert {"rechner_pipeline.betrieb.tageslauf", "rechner_pipeline.gates.gate_entscheid",
             "rechner_pipeline.gates.fall_belegen", "rechner_pipeline.fall",
@@ -1304,3 +1455,36 @@ def test_der_detektor_sieht_jedes_kommando_und_faellt_was_falsch_ist():
     befunde = [pruefe(k) for k in _systemkommandos(falsch, "kontrolle")]
     assert len(befunde) == 3 and all(befunde), befunde
     assert "--gibt-es-nicht" in befunde[0] and "gibtsnicht" in befunde[1] and "alles" in befunde[2]
+
+
+@pytest.mark.parametrize("tausch", [False, True])
+def test_weltaufbau_verwendet_eine_gemeinsame_paketmomentaufnahme(tmp_path, baum, system, tausch):
+    skript, spur, vor = system
+    welt = tmp_path / "laufzeit"
+    paket = _paket(tmp_path, REZEPT_LAUFZEIT, stand=vor)
+    nach = subprocess.run(["git", "-C", str(baum), "rev-parse", "HEAD"],
+                          capture_output=True, text=True, check=True).stdout.strip()
+    neuer_stand = (paket / "STAND").read_text().replace(f"VOR={vor}", f"VOR={nach}")
+    wrapper = tmp_path / "paketwechsel.py"
+    # Die echte Erstpruefung laeuft zu Ende. Ausschliesslich der urspruengliche
+    # Eingang wird am Rueckkehrpunkt kohärent ausgetauscht, kein privater Baum.
+    wrapper.write_text(
+        f"#!{sys.executable}\n"
+        "import hashlib, pathlib, subprocess, sys\n"
+        f"lauf = subprocess.run([{str(skript)!r}, *sys.argv[1:]])\n"
+        f"if {tausch!r} and lauf.returncode == 0 and sys.argv[1].endswith('/paketstand.py') and '--laufbaum' not in sys.argv and '--einfrieren' not in sys.argv:\n"
+        f"    paket = pathlib.Path({str(paket)!r})\n"
+        f"    (paket / 'STAND').write_text({neuer_stand!r})\n"
+        "    dateien = sorted(p for p in paket.rglob('*') if p.is_file() and p.name != 'SHA256SUMS')\n"
+        "    (paket / 'SHA256SUMS').write_text(''.join(f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(paket).as_posix()}\\n' for p in dateien))\n"
+        "sys.exit(lauf.returncode)\n"
+    )
+    wrapper.chmod(0o755)
+    lauf = _laufzeit(welt, paket, baum, tmp_path, wrapper, "--bis", "mitte")
+    if tausch:
+        assert lauf.returncode == 2, lauf.text
+        assert not spur.exists(), "kein Weltkommando darf ein gemischtes Paket verwenden"
+        assert not (welt / "baum-vor").exists()
+    else:
+        assert lauf.returncode == 0, lauf.text
+        assert (welt / "baum-nach" / "faelle" / "probe" / "spur").exists()

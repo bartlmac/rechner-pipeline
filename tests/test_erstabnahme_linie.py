@@ -51,7 +51,9 @@ from tests.zeichnung_fixture import (
     ordnung_schreiben,
 )
 
-REPO = Path(__file__).resolve().parents[1]
+from tests.kernregression_testhelfer import pruefbaum
+
+REPO = pruefbaum(Path(__file__).resolve().parents[1])
 AGENTEN = REPO / ".claude" / "agents"
 
 
@@ -66,6 +68,9 @@ def _zeichne_in_linie(linie: Path, gate: str, **kw):
         assert kernstand_belegen.main([
             "--linie", str(linie), "--repo-root", str(REPO), "--von", "HEAD",
             "--begruendung", "Erstabnahme des Kernstands"]).exit_code == 0
+        from tests.kernregression_testhelfer import bereite_regression
+
+        bereite_regression(linie, REPO)
         fuer = "A-K2"
     elif gate == "A-O1":
         vermerk = linie / "abgeleitet" / "tbox" / "vermerk.md"
@@ -410,6 +415,8 @@ def test_gezeichnet_wird_nur_unter_der_spitze_der_linie(tmp_path):
     args[args.index("--zeichnungsordnung") + 1] = str(andere)
     assert kernstand_belegen.main(["--linie", str(linie), "--repo-root", str(REPO),
                                    "--von", "HEAD", "--begruendung", "x"]).exit_code == 0
+    from tests.kernregression_testhelfer import bereite_regression
+    bereite_regression(linie, REPO)
     ergebnis = gate_entscheid.main([
         "--linie", str(linie), "--gate", "A-K2", "--entscheid", "angenommen",
         "--entscheider", "r", "--begruendung", "b", "--repo-root", str(REPO), *args])
@@ -569,6 +576,8 @@ def test_die_vorstand_rolle_zeichnet_keine_fachliche_abnahme(tmp_path):
     linie = linie_anlegen(tmp_path)
     assert kernstand_belegen.main(["--linie", str(linie), "--repo-root", str(REPO),
                                    "--von", "HEAD", "--begruendung", "x"]).exit_code == 0
+    from tests.kernregression_testhelfer import bereite_regression
+    bereite_regression(linie, REPO)
     args = annahme_args(linie, fuer="A-K2")
     i = len(args) - 1 - args[::-1].index("--freigabe-schluessel")
     args[i + 1] = str(tmp_path / VORSTAND_SCHLUESSEL_DATEI)

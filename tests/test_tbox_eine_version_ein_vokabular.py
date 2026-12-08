@@ -31,7 +31,9 @@ from tests.test_erstabnahme_linie import _fall_mit_linie, _zeichne_in_linie
 from tests.test_standabnahme import _fall, _zeichne_tboxstand
 from tests.zeichnung_fixture import ARCHITEKTUR, annahme_args, linie_anlegen, linie_args
 
-REPO = Path(__file__).resolve().parents[1]
+from tests.kernregression_testhelfer import pruefbaum
+
+REPO = pruefbaum(Path(__file__).resolve().parents[1])
 SRC = REPO / "src" / "rechner_pipeline"
 
 

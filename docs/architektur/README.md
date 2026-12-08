@@ -27,6 +27,7 @@ Stelle arbeitet, die sie regeln.
 |---|---|---|
 | [Prinzipien P1 bis P10](prinzipien.md) | die Grundsätze der Migrations-Pipeline: Herkunft je Aussage, Widerspruch als Objekt, Trennung von Vorschlag und Prüfung | gilt |
 | [Prüf-Gates: Vertrag und Versionen](gate-vertrag-und-versionen.md) | was jedes Prüf-Gate einhält, sein Kommando und die Geschichte seiner Version | gilt |
+| [Beitragszerlegung: Eingangsprüfung](beitragszerlegung-eingangspruefung.md) | was die lokale Beitragszerlegung des Rechenkerns an ihren Eingaben prüft, bevor sie bewertet; der Grundsatz steht in der Grundsatzdokumentation 4.4 | gilt |
 | [Landkarte](landkarte.md) | Schichten, Knoten und Module als Diagramme, aus dem Code erzeugt | erzeugt |
 | [Migrations-Pipeline v0.1](migrations-pipeline-v01.md) | die Ontologie als Schnittstelle zwischen den Stufen; dazu der erste Fall TG2012 nach TG2015 | teilweise überholt; der Kopf des Dokuments nennt die überholten Abschnitte |
 

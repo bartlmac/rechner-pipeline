@@ -42,6 +42,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # Auch die schnellen Bindungspruefungen brauchen beide historischen Commits.
       - uses: actions/setup-python@v7
         with:
           python-version: "3.11"

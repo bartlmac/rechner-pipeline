@@ -70,7 +70,9 @@ from tests.zeichnung_fixture import (
     linie_anlegen,
 )
 
-REPO = Path(__file__).resolve().parents[1]
+from tests.kernregression_testhelfer import pruefbaum
+
+REPO = pruefbaum(Path(__file__).resolve().parents[1])
 SRC = Path(rechner_pipeline.__file__).resolve().parents[1]
 
 SICHT = {"A-K2": ka.SICHT_RELATIV, "A-O1": stand_belegen.TBOX_SICHT_RELATIV,
@@ -124,9 +126,13 @@ def _ort(datei: Path):
 def _vorlegen(linie: Path, gate: str, begruendung: str):
     """Den Gegenstand im Linienbereich vorlegen (Produzent, kein Gate)."""
     if gate == "A-K2":
-        return kernstand_belegen.main([
+        ergebnis = kernstand_belegen.main([
             "--linie", str(linie), "--repo-root", str(REPO), "--von", "HEAD",
             "--begruendung", begruendung])
+        if ergebnis.exit_code == 0:
+            from tests.kernregression_testhelfer import bereite_regression
+            bereite_regression(linie, REPO)
+        return ergebnis
     if gate == "A-T1":
         return tarifwerk_belegen.main([
             "--linie", str(linie), "--repo-root", str(REPO), "--von", "HEAD",
@@ -189,6 +195,15 @@ def test_beleg_neu_sicht_alt_zeichnet_das_gate_nicht(tmp_path, monkeypatch, gate
         _versuche(lambda: _vorlegen(linie, gate, "zweite Vorlage"))
     assert sicht.read_bytes() == alt
     assert "zweite Vorlage" in (linie / BELEG[gate]).read_text(encoding="utf-8")
+    if gate == "A-K2":
+        # Der neue Regressionsvertrag sperrt bereits die Bindung an die
+        # geaenderte Vorlage. Danach die Sichtregel gesondert pruefen:
+        # echter abgeschlossener Regressionslauf, aber alte Sicht daneben.
+        fehler = _zeichnen(linie, gate)
+        assert fehler.exit_code == Exit.FILE_CONTRACT
+        assert "regression.json" in fehler.errors[0]["message"]
+        assert _vorlegen(linie, gate, "zweite Vorlage").exit_code == 0
+        sicht.write_bytes(alt)
     meldung = _verweigert_wegen_sicht(_zeichnen(linie, gate))
     assert SICHT[gate] in meldung
     assert _snapshots(linie, gate) == []

@@ -50,7 +50,9 @@ from tests.e2e_fixture import zellen_config
 #: aus dem Beleg geschlossen).
 LESEZAEHLER: dict = {}
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
+from tests.kernregression_testhelfer import pruefbaum
+
+REPO_ROOT = pruefbaum(Path(__file__).resolve().parents[1])
 FIXTURE = REPO_ROOT / "tests" / "fixtures" / "baldrian2_e2e"
 
 GENERATION = "klv/tg2015"

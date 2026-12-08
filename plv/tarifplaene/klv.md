@@ -89,6 +89,44 @@ P_{x,t} = \frac{A_{x:n} + t\,\alpha\,B_{x,t}}{\ddot a_{x:t}}
 \;\;\text{(Netto, Pxt)}.
 $$
 
+## 5.1 Tarifliche Beitragszerlegung
+
+Begriffe, Gleichungen und Kontrolle der Beitragszerlegung stehen in der
+[Grundsatzdokumentation](../mathematik/grundsatzdokumentation.md),
+Abschnitt 4.4. Für dieses Produkt gilt:
+
+**Kosten.** $C$ folgt aus den Kostenprofilen der
+beitragspflichtigen und beitragsfreien Teile einschließlich Stückkosten
+und Zahlweisenaufschlag. Nach dem Beitragsende bleiben die tariflichen
+Folgekosten bestehen.
+
+**Risikobeitrag.** Das erwartete Risiko ist
+
+$$R_{\mathrm{Ris}}=q_{x+j}\,
+ (H_{\mathrm{Tod}}-V_{1,\mathrm{vor\ Auszahlung}}).$$
+
+**Ablauf.** Am Ablauf ist die Reserve vor Auszahlung gleich der
+Endleistung; damit ist der Risikobeitrag null. Die Endleistung ist
+nachschüssig, die Reserve danach null. Ein Intervall mit gewöhnlicher
+Endphase enthält die Ablaufreserve vor Auszahlung und keine gezahlte
+Endleistung. Der anschließend eigene Ablaufabschnitt trägt die Zahlung.
+Die ausdrücklich gewählte Endphase nach Ablaufleistung enthält dagegen
+diese Zahlung und endet mit beendetem Vertrag. Beide Darstellungen sind
+Alternativen derselben Zahlung und dürfen nicht addiert werden.
+
+**Abschlusskosten und Vorfälle.** Die einmaligen Abschlusskosten betragen
+$C_{AK}=\alpha\,t\,BJB$. Beim Zugang erklären sie den Übergang von null
+zur negativen Anfangsreserve.
+Erhöhungen, Beitragsfreistellungen, Herabsetzungen und Teilkündigungen
+verwenden die bestehenden Zustandsübergänge und deren Tarifregeln.
+Die Reserven und Abschlusskosten bleiben je Baustein nachvollziehbar;
+vertragsweite Rückkaufsabzüge und Auszahlungen werden als gemeinsame
+Position kenntlich gemacht.
+
+**Teilperioden.** Es gilt $w=m/12$ innerhalb des Vertragsjahres. Die
+Ablaufzahlung bleibt eine Punktzahlung und
+wird nicht monatsanteilig ausgezahlt.
+
 # 6 Reserven und Verlaufswerte
 
 Prospektiv je Vertragsjahr $a \in [0, 50]$, mit $y = x + a$ und
@@ -957,6 +995,23 @@ Tarifgeneration ist eine Parametrierung, keine Formeländerung:
 * Die Ereignis-Engine zieht keinen Storno beitragsfreier Verträge
   (Erfahrungsannahme); die Rückkaufswertregel des beitragsfreien Vertrags
   ist die von 7.2 (B3), ausgewiesen nach Abschnitt 6.
+* Beitragszerlegung (5.1), Tafelgrenze: Die Tafelgrenze umfasst je
+  Baustein Eintrittsalter zuzüglich
+  Versicherungsdauer, Beitragsdauer und Zillmerdauer. Eine Erhöhung trägt
+  ihr eigenes Eintrittsalter und ihre eigene Zillmerdauer. Davon getrennt
+  werden die tatsächlich erreichten bedingten Bewertungsanker auf
+  Tafelerschöpfung geprüft, einschließlich des rechten Jahrestags eines
+  angebrochenen Jahres.
+* Beitragszerlegung (5.1), Vorgangsfolge: Die Prüfung der vollständigen
+  KLV-Vorgangsfolge liegt bei der vorhandenen
+  Vorgangsfolge (7.3). Der Aufrufer muss sie vor lokalen KLV-Aufrufen
+  verwenden; sie prüft Reihenfolge und doppelte Herabsetzungen am selben
+  Jahrestag. Insbesondere belegt ein aus einer
+  Teilkündigung entstandener Zustand für sich allein nicht seinen
+  historischen Wirkungstag. Verbindlich gilt die am 03.12.2026 gewählte
+  Aufrufvorbedingung: Allein die vorhandene Vorgangsfolge prüft
+  die Abfolge; der Aufrufer übergibt deren Zustände unverändert an die
+  lokale Zerlegung.
 
 # 10 Abgrenzung: Bewertung und Fortschreibung
 

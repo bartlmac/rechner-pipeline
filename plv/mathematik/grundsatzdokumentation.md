@@ -175,6 +175,88 @@ Diskontiert wird mit einem über die Vertragslaufzeit konstanten
 Rechnungszins des Modellpunkts. Der Zins ist Parameter der Rechnung,
 keine Modulkonstante: Jede Generation bringt ihren eigenen mit.
 
+## 4.4 Tarifliche Beitragszerlegung und lokale Vorfälle
+
+Die Beitragszerlegung verwendet den bewerteten Vertragszustand und dieselben
+Zahlungsprofile wie die Rückwärtsrekursion. Sie führt keine zweite
+Vertragshistorie. Eine Periode wird durch volle Vertragsmonate und ihre
+Randphasen bezeichnet. Der gewöhnliche Anfang liegt nach den Vorgängen,
+aber vor der neuen Beitrags- oder Rentenrate. Das gewöhnliche Ende liegt
+vor den Folgevorfällen und vor der Folgerate. Jeder tatsächliche Vorfall
+bildet einen eigenen Abschnitt ohne Zeitdauer mit Zustand davor und danach.
+Statuswechsel wirken vor der neuen Rate am selben Jahrestag.
+
+Für einen Jahresanker bezeichnen $P$ den tariflichen Jahresbeitrag,
+$C$ die laufenden Tarifkosten, $R_{\mathrm{Ris}}$ den erwarteten
+Risikobeitrag und $S$ den Sparanteil. Dieser Risikobeitrag ist vom Residuum
+$R$ des Migrationszugangs in Abschnitt 9 zu unterscheiden. Mit
+vorschüssiger Leistung $H_v$ und nachschüssiger Leistung $H_n$ gilt:
+
+$$S=P-C-R_{\mathrm{Ris}},\qquad
+Z=i\,(V_0+P-C-H_v).$$
+
+Kosten und Risiko werden unabhängig von der Reserveveränderung bestimmt.
+Wie Kosten und Risikobeitrag aus den Kostenprofilen, Leistungen und
+Übergängen eines Produkts entstehen, legt sein Tarifplan fest. Auf dem
+Verbleibepfad lautet die Kontrolle:
+
+$$V_{1,\mathrm{nach\ Auszahlung}}-V_0=S+Z-H_v-H_n.$$
+
+Der Jahresanker weist beide Reservephasen am Ende aus.
+
+Kennt ein Produkt einmalige Abschlusskosten $C_{AK}$, stehen sie getrennt
+von den Jahreskosten; ihre Höhe legt der Tarifplan fest. Für einen lokalen
+Vorfall mit Auszahlung $H$ wird der realisierte Änderungs- oder
+Risikoaufwand ausgewiesen:
+
+$$J=V_{\mathrm{nach}}-V_{\mathrm{vor}}+H+C_{AK}.$$
+
+Dieser lokale Betrag ersetzt nicht den erwarteten Risikobeitrag.
+
+Die lokale Zerlegung prüft Modell-, Zustands-, Perioden- und Vorgangsfelder
+vor der Bewertung auf Typ, Endlichkeit und zulässigen Wertebereich. Das
+gilt auch für tote und beendete Zustände. Ungültige Eingaben führen zu
+einem benannten Zerlegungsfehler mit dem betroffenen Feld, nicht zu
+Ersatznullen. Nicht darstellbare Bewertungsergebnisse und arithmetische
+oder Domänenfehler führen zu einem Zerlegungsfehler mit Feld- oder
+Größenbezug.
+
+Bei nicht darstellbaren Extremtarifen ist die verbleibende
+Zustandsabhängigkeit der Tarifierbarkeit als Grenze zugelassen
+(festgelegt am 03.12.2026). Eine vollständige zustandsunabhängige
+Tarifierbarkeit wird nicht zugesagt: Ein Tarif kann in einem Zustand
+angenommen und bei einer später benötigten, nicht darstellbaren
+bedingten Größe benannt verweigert werden.
+
+Die Genauigkeitszusage gilt für darstellbare, realistische Größen.
+Bei extremen endlichen Größen können Auslöschung und Unterlauf auftreten;
+eine universelle relative Genauigkeit und eine zusätzliche Präzisionsregel
+sind nicht zugesagt. Auch diese numerische Grenze ist am 03.12.2026
+zugelassen worden.
+
+Die lokale Zerlegung erhält einen gegebenen Zustand und führt keine
+vollständige Ereignishistorie. Die Feld- und Tarifprüfung belegt keine
+vollständige Konsistenz beliebig nachträglich veränderter Zustände und
+ersetzt keine Prüfung ihrer Entstehungsfolge.
+
+Teilperioden werden durch Differenzen der erreichten Gewichte ihrer
+Jahresanker additiv zugeordnet. Das Gewicht innerhalb des Vertragsjahres
+legt der Tarifplan fest. Alle Größen bleiben ungerundet; negative Spar-,
+Risiko- und Zinsanteile sind zulässig.
+
+Kalenderzuordnung, Beitragsfälligkeitssoll, datierter Rentenplan,
+Zeitüberleitung, Beitragsüberträge und Nullbegrenzung gehören nicht zu
+dieser Zerlegung. Sie verwenden die gelieferten Jahresanker, ohne die
+Tarifformeln erneut zu bilden. Vorfälle außerhalb des Jahrestagsgitters
+sind nicht unterstützt. Eine Zerlegung mit Korrekturschicht verlangt einen
+eigens unterstützten Vertrag; ohne diesen wird sie verweigert. Unbekannte
+Zustände und Zeitregeln werden nicht durch Ersatzwerte ergänzt.
+
+Das Produktspezifische der Zerlegung steht im Tarifplan des Produkts und
+nur dort (Abschnitt 10): Kostenbildung, Risikobeitrag, Abschlusskosten,
+Ablauf, produkteigene Vorfälle und Gewichte der Teilperioden in seinem
+Abschnitt 5, Tafelgrenzen und Aufrufvorbedingungen in seinem Abschnitt 9.
+
 # 5 Rechnungsgrundlagen
 
 ## 5.1 Tafelschicht und Domäne
@@ -270,8 +352,8 @@ Fassung ist `alt_absetzung_ist_teilkuendigung` in `models/bestand.py`.
 
 Welche Vorgänge der Quelle in welche des Zielsystems übergehen, legt der
 Tarifplan des Produkts fest, das den Bestand aufnimmt (KLV: Abschnitt 7.2,
-für den übernommenen Tarif TG2015). *Entscheid vom
-2026-10-01.* Verworfen wurden: das Vokabular der Quelle in die Führung
+für den übernommenen Tarif TG2015; *festgelegt am
+2026-10-01*). Verworfen wurden: das Vokabular der Quelle in die Führung
 mitzunehmen (derselbe Code hätte im Ledger zwei Bedeutungen, je nachdem,
 woher der Vertrag kam), und die Lieferung beim Eingang umzuschreiben; der
 Eingang ist unantastbar (ADR-002), die Übersetzung gehört in die abgeleitete
@@ -289,8 +371,8 @@ Abschluss, Ledger-Herleitung, Bewegungskonto, Führungsprobe,
 Migrationssuite, aktuarieller Test) rechnet dieselbe Folge; die
 nachrechenbare Fassung ist `kern/vorgangsfolge.py`. Welche Folgen ein
 Produkt zulässt und wie jeder Vorgang den Zustand ändert, legt der
-Tarifplan fest (KLV: Abschnitt 7.3). *Entscheid vom
-2026-10-01.*
+Tarifplan fest (KLV: Abschnitt 7.3; *festgelegt am
+2026-10-01*).
 
 # 8 Schichten der Bewertung
 
@@ -546,7 +628,7 @@ nachrechenbare Fassung dieser Zuordnung ist `HEILUNG` in
 |---|---|---|
 | Beitragsfreistellung (`PEX`) | konsumiert | wertstetig als Zuschlag auf die beitragsfreie Summe (`VS_bfr`) |
 | Beitragsherabsetzung (`RED`), prospektiv oder mit Abzug, nur vor dem Beitragsende | konsumiert | in die beitragsfreie Summe des umgewandelten Teils; Ledger-Zeile `dDK_absorption`, keine Auszahlung. Mit Abzug trifft der Stornoabzug $(1-f)\cdot$StoAb nur den Grundvertrag, nicht die Schicht (Konvention wie beim Rückkauf). *Präzisierung 2026-09-26.* |
-| Teilkündigung (`TKU`), eigener Geschäftsvorfall jeder Generation, vor und nach dem Beitragsende und nach der Beitragsfreistellung | konsumiert | **vollständig in die Auszahlung** des gekündigten Anteils: `RKW_teilkuendigung` $= (1-f)\cdot$ Rückkaufswert der betroffenen Bausteine $+$ Schichtwert. Der Stornoabzug trifft nur den Rückkaufswert, nicht die Schicht (Konvention wie beim Rückkauf). *Präzisierung 2026-09-22.* Herabsetzung und Teilkündigung sind zwei Vorgänge mit eigenen Codes; eine Teilkündigung ist nie als `RED` gebucht (Tarifplan KLV 7.2, ADR-023; *Entscheid vom 2026-10-01*). |
+| Teilkündigung (`TKU`), eigener Geschäftsvorfall jeder Generation, vor und nach dem Beitragsende und nach der Beitragsfreistellung | konsumiert | **vollständig in die Auszahlung** des gekündigten Anteils: `RKW_teilkuendigung` $= (1-f)\cdot$ Rückkaufswert der betroffenen Bausteine $+$ Schichtwert. Der Stornoabzug trifft nur den Rückkaufswert, nicht die Schicht (Konvention wie beim Rückkauf). *Präzisierung 2026-09-22.* Herabsetzung und Teilkündigung sind zwei Vorgänge mit eigenen Codes; eine Teilkündigung ist nie als `RED` gebucht (Tarifplan KLV 7.2, ADR-023; *festgelegt am 2026-10-01*). |
 | Rückkauf (`STO`) | ausgezahlt | im Rückkaufswert (`RKW`); wertkontinuierlich |
 | zweiter und jeder weitere Vorgang einer Folge (7.2) | — | Die Schicht ist mit dem ersten rechnenden Vorgang nach der Verankerung konsumiert; ein späterer Vorgang findet keine Schicht mehr und rechnet allein auf dem Zustand, den der erste hinterlassen hat. Ein Vorgang **vor** der Verankerung (Vorgeschichte) konsumiert nichts. *Präzisierung 2026-10-01.* |
 | Dynamische Erhöhung (`ERH`) | bleibt | nicht rechnend — die Schicht wartet auf den nächsten rechnenden Vorfall |
@@ -829,7 +911,8 @@ eines Produkts legt fest, und nur er:
    Rechnungsgrundlagen.
 2. **Leistungsdefinition und Zahlungsprofile** (welche Zahlung in
    welchem Zustand, bei welchem Übergang).
-3. **Beitragsermittlung** und ihre Zuschläge.
+3. **Beitragsermittlung** und ihre Zuschläge, dazu die Ausgestaltung
+   der tariflichen Beitragszerlegung (4.4).
 4. **Reserve- und Wertbegriffe** des Produkts, einschließlich
    Rückkaufs- und Umwandlungswerten.
 5. **GeVo-Katalog**: welche Geschäftsvorfälle das Produkt kennt und mit

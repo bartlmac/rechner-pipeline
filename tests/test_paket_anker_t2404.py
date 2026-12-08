@@ -28,7 +28,9 @@ from pathlib import Path
 
 import pytest
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
+from tests.kernregression_testhelfer import pruefbaum
+
+REPO_ROOT = pruefbaum(Path(__file__).resolve().parents[1])
 sys.path.insert(0, str(REPO_ROOT / "werkzeuge"))
 
 import falldaten as fd  # noqa: E402

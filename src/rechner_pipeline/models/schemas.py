@@ -129,13 +129,17 @@ GATE_VERSION_DEFAULT = "1.0.0"
 #: geltenden Fallauftrag rot). Schema 9 bleibt lesbar. Seit den Pruefrunden
 #: I und J (ohne neues Schema, ADR-026): eine GEZEICHNETE Ablehnung traegt
 #: ``freigabe`` und ``zeichnung`` und im Fall (ausser an A-M6) ``fallauftrag``.
-P9_SNAPSHOT_SCHEMA_VERSION = 10
+#: Version 11 (2026-12-03): neue A-K2-Annahmen verlangen den echten
+#: einzelvertraglichen Regressionsnachweis; die fruehere Ausnahme genuegt
+#: nicht mehr. Die Felder bleiben erhalten, die Akzeptanzmenge aendert sich
+#: (Gate 6.0.0). Historische Schema-10-Zeichnungen bleiben lesbar.
+P9_SNAPSHOT_SCHEMA_VERSION = 11
 _ROLLEN_MUSTER = re.compile(r"^(mensch|agent)/[a-z][a-z0-9-]*$")
-P9_SNAPSHOT_SCHEMA_VERSIONEN = (6, 7, 8, 9, 10)
-P9_GATE_VERSION = "5.0.0"
+P9_SNAPSHOT_SCHEMA_VERSIONEN = (6, 7, 8, 9, 10, 11)
+P9_GATE_VERSION = "6.0.0"
 #: Gate-Version je lesbarem Schnappschuss-Schema.
 P9_GATE_VERSION_JE_SCHEMA = {6: "0.6.0", 7: "2.0.0", 8: "3.0.0", 9: "4.0.0",
-                             10: P9_GATE_VERSION}
+                             10: "5.0.0", 11: P9_GATE_VERSION}
 #: Die Gates des Lebenslaufs (ADR-026) und das Feld, das ihren Inhalt traegt.
 P9_LEBENSLAUF_FELDER: Dict[str, str] = {AUFTRAG_GATE: "auftrag", ABBRUCH_GATE: "abbruch"}
 #: Gates, deren Snapshot ab Schema 8 das Feld ``ausnahmen`` traegt.

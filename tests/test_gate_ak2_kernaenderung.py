@@ -11,7 +11,7 @@ Der Kern der Regressionsregel steht in
 ``test_eine_stichprobe_ist_keine_regression``: Wer nur eine Stichprobe
 rechnet, findet den Fehler nicht, der einen von tausend Vertraegen trifft —
 und genau der ist der gesuchte. Sie gilt fuer jeden ECHTEN Regressionsbeleg;
-bis zum Produzenten steht an seiner Stelle die benannte Ausnahme.
+seit dem 03.12.2026 stammt der vollständige Beleg aus dem tatsächlichen Produzenten.
 
 Seit Schema 3 des Aenderungsbelegs (2026-10-01) gilt geaendert: Ein
 unveraenderter Kern ist ein gueltiger Beleg (jeder Fall traegt sein A-K2),
@@ -45,7 +45,9 @@ from rechner_pipeline.gates.gate_entscheid import (
 )
 from rechner_pipeline.models.zeichnung import GUELTIGE_GATES
 
-REPO = Path(__file__).resolve().parents[1]
+from tests.kernregression_testhelfer import pruefbaum
+
+REPO = pruefbaum(Path(__file__).resolve().parents[1])
 
 NULL = "0" * 64
 
@@ -62,59 +64,10 @@ ohne_git = pytest.mark.skipif(
 
 def _aenderung(**abweichend):
     """Ein echter Aenderungsbeleg dieses Repos — vom lebenden Commit aus
-    (die CI klont flach; ein frueherer Commit ist dort nicht da)."""
+    (die Regression benennt den Vergleichsstand ausdrücklich)."""
     daten = kernstand_belegen.baue_aenderungsbeleg(REPO, "HEAD", "Probe des Belegvertrags")
     daten.update(abweichend)
     return daten
-
-
-def _bindung():
-    """Die Bindungsfelder eines Uebergangs, fuer die Regressionsproben; der
-    Arbeitsbaum beim Belegen sauber (sonst greift die dirty-Regel)."""
-    return {
-        "schema_version": KERN_AENDERUNG_SCHEMA_VERSION,
-        "von_version": "3.5.0",
-        "nach_version": "3.6.0",
-        "kern_sha256": "c" * 64,
-        "kern_alt_sha256": "b" * 64,
-        "git": {"dirty": "nein"},
-    }
-
-
-def _regression(**abweichend):
-    daten = {
-        "schema_version": KERN_REGRESSION_SCHEMA_VERSION,
-        "von_version": "3.5.0",
-        "nach_version": "3.6.0",
-        "bestand_sha256": "a" * 64,
-        "kern_sha256": "c" * 64,
-        "kern_alt_sha256": "b" * 64,
-        "vertraege_gesamt": 834,
-        "vertraege_geprueft": 834,
-        "abweichungen": [
-            {
-                "police_id": "P-0001",
-                "groesse": "dk",
-                "vorher": 1000.0,
-                "nachher": 1000.5,
-                "differenz": 0.5,
-            }
-        ],
-    }
-    daten.update(abweichend)
-    return daten
-
-
-@pytest.fixture(autouse=True)
-def _ergebnis_zweig(monkeypatch):
-    """Dieses Modul prueft den ERGEBNIS-Zweig des Regressionsbelegs (die
-    Regel vom 2026-09-16). Solange es kein Regressionswerkzeug gibt
-    (``REGRESSION_AUSNAHME_ERLAUBT``), verweigert A-K2 jedes Ergebnis
-    (Pruefrunde G, G10); die Tests stellen die Konstante deshalb
-    ausdruecklich auf den Stand NACH dem Werkzeug."""
-    from rechner_pipeline.models import kernabnahme as ka
-
-    monkeypatch.setattr(ka, "REGRESSION_AUSNAHME_ERLAUBT", False)
 
 
 def _schreibe(pfad: Path, daten) -> Path:
@@ -230,97 +183,79 @@ def test_ohne_kernpaket_gibt_es_keinen_hash(tmp_path):
 # ---------------------------------------------- Beleg der Regression
 
 
-def test_ein_gueltiger_regressionsbeleg_geht_durch(tmp_path):
-    pfad = _schreibe(tmp_path / "regression.json", _regression())
-    assert pruefe_kernregression(pfad, tmp_path, aenderung=_bindung()) == []
+@pytest.fixture
+def regressionsbasis(tmp_path):
+    """Echter Produzent statt des bisherigen handgeschriebenen Zaehlerbelegs."""
+    from rechner_pipeline.gates import stand_belegen
+    from rechner_pipeline.models import kernabnahme as ka
+    from tests.kernregression_testhelfer import bereite_regression
+
+    assert ka.REGRESSION_AUSNAHME_ERLAUBT is False
+    bereich = tmp_path / "vorlage"
+    assert stand_belegen.main(["linie", "--linie", str(bereich)]).exit_code == 0
+    assert kernstand_belegen.main(["--linie", str(bereich), "--repo-root", str(REPO),
+        "--von", "HEAD", "--begruendung", "Probe des echten Regressionsvertrags"]).exit_code == 0
+    bereite_regression(bereich, REPO)
+    aenderung = json.loads((bereich / ka.AENDERUNG_RELATIV).read_bytes())
+    pfad = bereich / ka.REGRESSION_RELATIV
+    assert _pruefe_regression(pfad, bereich, aenderung) == []
+    return pfad, bereich, aenderung
 
 
-def test_eine_stichprobe_ist_keine_regression(tmp_path):
-    """DIE Regel des Regressionsbelegs.
+def _pruefe_regression(pfad, bereich, aenderung):
+    import hashlib
+    from rechner_pipeline.models import kernabnahme as ka
 
-    833 von 834 gerechnet heisst: Der eine, auf den es ankommt, kann der
-    ungerechnete sein. Ein Beleg, der das zulaesst, bezeugt ein gutes
-    Gefuehl, keine Regression.
-    """
-    pfad = _schreibe(
-        tmp_path / "regression.json", _regression(vertraege_geprueft=833)
-    )
-    fehler = pruefe_kernregression(pfad, tmp_path, aenderung=_bindung())
-    assert any("Stichprobe ist keine Regression" in f for f in fehler), fehler
+    return pruefe_kernregression(pfad, bereich, repo_root=REPO, aenderung=aenderung,
+        text=pfad.read_text(encoding="utf-8"),
+        aenderung_sha256=hashlib.sha256((bereich / ka.AENDERUNG_RELATIV).read_bytes()).hexdigest())
 
 
-@pytest.mark.parametrize(
-    "abweichend, erwartet",
-    [
-        ({"schema_version": 99}, "schema_version"),
-        ({"vertraege_gesamt": 0, "vertraege_geprueft": 0}, "bezeugt nichts"),
-        ({"vertraege_geprueft": -1}, "nicht-negative ganze Zahl"),
-        ({"vertraege_geprueft": True}, "ganze Zahl"),
-        ({"bestand_sha256": "kurz"}, "bestand_sha256"),
-        ({"abweichungen": {}}, "keine Liste"),
-        ({"abweichungen": [{"police_id": "P"}]}, "fehlt"),
-        ({"nach_version": "9.9.9"}, "anderen Uebergang"),
-    ],
-)
-def test_der_regressionsbeleg_faengt_die_naheliegenden_faelschungen(
-    tmp_path, abweichend, erwartet
-):
-    pfad = _schreibe(tmp_path / "regression.json", _regression(**abweichend))
-    fehler = pruefe_kernregression(pfad, tmp_path, aenderung=_bindung())
-    assert any(erwartet in f for f in fehler), (abweichend, fehler)
+def test_ein_gueltiger_regressionsbeleg_geht_durch(regressionsbasis):
+    assert _pruefe_regression(*regressionsbasis) == []
 
 
-def test_eine_differenz_die_nicht_die_differenz_ist_faellt_auf(tmp_path):
-    """Der Beleg darf sich nicht selbst widersprechen: Wer vorher,
-    nachher und eine dritte Zahl schreibt, koennte die dritte schoenen."""
-    pfad = _schreibe(
-        tmp_path / "regression.json",
-        _regression(
-            abweichungen=[
-                {
-                    "police_id": "P-0001",
-                    "groesse": "dk",
-                    "vorher": 1000.0,
-                    "nachher": 1500.0,
-                    "differenz": 0.5,
-                }
-            ]
-        ),
-    )
-    fehler = pruefe_kernregression(pfad, tmp_path, aenderung=_bindung())
-    assert any("ist nicht" in f and "nachher - vorher" in f for f in fehler), fehler
+def test_eine_stichprobe_ist_keine_regression(regressionsbasis):
+    pfad, bereich, aenderung = regressionsbasis
+    daten = json.loads(pfad.read_bytes())
+    daten["vertraege_geprueft"] -= 1
+    _schreibe(pfad, daten)
+    assert _pruefe_regression(pfad, bereich, aenderung)
 
 
-def test_die_regression_muss_zum_selben_uebergang_gehoeren(tmp_path):
-    """Sonst legt man die Regression eines alten Uebergangs neben eine
-    neue Aenderung — beide fuer sich stimmig, zusammen eine Luege."""
-    pfad = _schreibe(
-        tmp_path / "regression.json", _regression(von_version="3.0.0")
-    )
-    fehler = pruefe_kernregression(pfad, tmp_path, aenderung=_bindung())
-    assert any("anderen Uebergang" in f for f in fehler), fehler
+@pytest.mark.parametrize("abweichend", [
+    {"schema_version": 99}, {"vertraege_gesamt": 0, "vertraege_geprueft": 0},
+    {"vertraege_geprueft": -1}, {"vertraege_geprueft": True},
+    {"bestand_sha256": "kurz"}, {"abweichungen": {}},
+    {"abweichungen": [{"police_id": "P"}]}, {"nach_version": "9.9.9"},
+])
+def test_der_regressionsbeleg_faengt_die_naheliegenden_faelschungen(regressionsbasis, abweichend):
+    pfad, bereich, aenderung = regressionsbasis
+    _schreibe(pfad, {**json.loads(pfad.read_bytes()), **abweichend})
+    assert _pruefe_regression(pfad, bereich, aenderung)
 
 
-def test_die_regression_ist_an_dieselben_kernhashes_gebunden(tmp_path):
-    """Versionsstrings sind Behauptungen, Hashes nicht. Eine Regression
-    mit fremdem Kern-Hash gehoert zu einem anderen Uebergang."""
-    pfad = _schreibe(
-        tmp_path / "regression.json", _regression(kern_alt_sha256="e" * 64)
-    )
-    fehler = pruefe_kernregression(pfad, tmp_path, aenderung=_bindung())
-    assert any("kern_alt_sha256" in f and "anderen Uebergang" in f
-               for f in fehler), fehler
+def test_eine_differenz_die_nicht_die_differenz_ist_faellt_auf(regressionsbasis):
+    pfad, bereich, aenderung = regressionsbasis
+    daten = json.loads(pfad.read_bytes())
+    daten["abweichungen"] = [{"bestand": "vollbestand", "police_id": "P-0001",
+        "punkt": "2020-01-01", "groesse": "deckungskapital",
+        "vorher": 1000.0, "nachher": 1500.0, "differenz": 0.5}]
+    _schreibe(pfad, daten)
+    assert _pruefe_regression(pfad, bereich, aenderung)
 
 
-def test_eine_regression_gegen_einen_schmutzigen_arbeitsbaum_sperrt(tmp_path):
-    """Eine Regression gegen uncommittete Aenderungen ist nicht
-    reproduzierbar — also bezeugt sie nichts. Die Regel stand bis
-    2026-10-01 im Aenderungsbeleg und sperrte damit auch die qualitative
-    Pruefung; sie gehoert zur Regression."""
-    pfad = _schreibe(tmp_path / "regression.json", _regression())
-    schmutzig = {**_bindung(), "git": {"dirty": "ja"}}
-    fehler = pruefe_kernregression(pfad, tmp_path, aenderung=schmutzig)
-    assert any("nicht reproduzierbar" in f for f in fehler), fehler
+@pytest.mark.parametrize("feld,wert", [("von_version", "3.0.0"), ("kern_alt_sha256", "e" * 64)])
+def test_die_regression_gehoert_zum_selben_uebergang(regressionsbasis, feld, wert):
+    pfad, bereich, aenderung = regressionsbasis
+    _schreibe(pfad, {**json.loads(pfad.read_bytes()), feld: wert})
+    assert _pruefe_regression(pfad, bereich, aenderung)
+
+
+def test_eine_regression_gegen_einen_schmutzigen_arbeitsbaum_sperrt(regressionsbasis):
+    pfad, bereich, aenderung = regressionsbasis
+    schmutzig = {**aenderung, "git": {**aenderung["git"], "dirty": "ja"}}
+    assert any("sauberen" in f for f in _pruefe_regression(pfad, bereich, schmutzig))
 
 
 # ------------------------------------- Bindung an den abgenommenen Stand

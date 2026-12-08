@@ -27,6 +27,9 @@ Protokoll in der Welt. Sie rechnen und prüfen nichts selbst.
 | `laufzeit_aufstellen.sh` | Welt und festgehaltenen Fall in einem Aufruf: die Welt auf dem Stand vor dem Fall, der Fall auf dem Stand danach |
 | `abgenommen.py` | der Commit, auf dem eine Linie ein Gate angenommen hat (gelesen von den Skripten) |
 | `gezeichnet.py` | ob ein Mensch ein Gate schon selbst gezeichnet hat (gelesen vom Nachfahren) |
+| `kernregression.sh` | zwei ganze Pakete auf derselben eingefrorenen Datenbasis vergleichen, A-K2-Vorlage ohne Zeichnung |
+| `kernregression_plan.py`, `kernregression_export.py`, `kernregression_auftraege.py`, `kernregression_start.py` | feste Datenkopie, validierte historische QA-Aufträge, getrennte Bewertungen und Regressionsproduzent |
+| `paketstand.py` | vollständige Paket- und Commitbindung prüfen, die tatsächlichen Laufbaumdateien vergleichen und eine private Paketkopie anlegen |
 | [`fall-baldrian-klv-tg2015.conf`](../../migrationen/baldrian/fall-baldrian-klv-tg2015.conf) | der Fall der Vorführung: Lieferung, Stichtag, Auftrag; liegt bei der Baldrian unter `migrationen/baldrian/` |
 | `einstellungen.beispiel.conf` | Vorlage der Einstellungen für eine Welt mit vorhandenen Schlüsseln |
 | `mandat.vorlage.txt` | Vorlage des Mandats der simulierten Rollen |
@@ -184,7 +187,7 @@ Das **Paket** ist ein Verzeichnis:
 | `erarbeitet/` | was im Fall erarbeitet wurde und kein Kommando neu erzeugt, unter demselben Pfad wie im Fall |
 | `nachlieferung/` | was die Quelle im Lauf des Falls nachgeliefert hat |
 | `ERWARTUNG` | `<sha256>  <pfad im fall>` je Ergebnis, das byteweise gleich sein muss |
-| `STAND` | `VOR=<commit>`: der Stand des Codebaums, auf dem die Linie des festgehaltenen Falls abgenommen war |
+| `STAND` | `VOR=<commit>` für den Weltaufbau, `NACH=<commit>` für die Nachfahrt und `KERNSTAND_SHA256=<sha256>`; Commits sind vollständige Hashes |
 | `SHA256SUMS` | Prüfsummen aller Dateien des Pakets |
 
 Im Paket liegen keine Schlüssel und keine Zeichnungen. Das Skript fährt
@@ -274,12 +277,22 @@ zuletzt angenommen hat.
 werkzeuge/welt/laufzeit_aufstellen.sh <welt> <paket> [--bis <haltepunkt>]
 ```
 
-Stellt die Welt auf dem Stand auf, den das Paket nennt (`STAND`), und fährt
-danach das Paket auf dem Stand dieses Baums nach. Der Stand vor dem Fall
-liegt dabei als eigener Baum in der Welt (`<welt>/baum-vor`, ein Klon dieses
-Baums auf dem Commit); der Codebaum selbst wird nicht bewegt. Der Commit muss
-ein Vorfahr des Baums sein; ein Paket aus einer anderen Geschichte des
-Repositorys hält das Skript an, bevor es etwas anlegt.
+Stellt die Welt auf dem Vorzustand des Pakets auf und fährt danach auf
+seinem eigenen Nachfahrcommit (`STAND`). Beide liegen als getrennte lokale
+Codebäume in der Welt; der Entwicklungsbaum wird nicht bewegt. Die Routine
+prüft die Erreichbarkeit und Zusammengehörigkeit beider Stände, bevor sie
+etwas anlegt. Eine Regression prüft die Fallergebnisse auf dem aktuellen
+Kern, ohne alte Abnahmeurteile auf ihn zu übertragen (ADR-027, Nachtrag
+03.12.2026). Ergebnisänderungen brauchen eine menschliche Entscheidung.
+
+Die beiden lokalen Klone heißen `<welt>/baum-vor` und `<welt>/baum-nach`.
+Die historischen Helfer werden jeweils aus ihrem eigenen Baum ausgeführt.
+Die private, geprüfte Paketkopie liegt unter `<welt>/nachfahrpaket`; Änderungen
+am ursprünglichen Paket ändern die verwendeten Bytes nicht. Eine Fortsetzung
+prüft die ursprüngliche Bindung und die tatsächlichen versionierten Dateien,
+unabhängig von Markierungen im Git-Index. Ladbarer Python-Bytecode wird mit
+der vorhandenen Prüfung gegen seinen Quelltext gehalten. Fehlende Geschichte muss vorher
+lokal bereitgestellt werden; die Routine holt nichts aus dem Netz.
 
 Die Schlüssel der Welt liegen dabei unter `~/.plv-schluessel/<name der
 welt>` (anders nur mit `SCHLUESSEL=...`): je Welt ein eigenes Verzeichnis.
@@ -311,9 +324,10 @@ Pakets. Die Listen nennen Pfade relativ zum Fall, eine je Zeile.
 Den Stand vor dem Fall liest das Skript aus der Linie der Welt (`<welt>/linie`
 oder `--linie`): der Commit, auf dem die Linie den Kern angenommen hat, auf
 den der Fallauftrag den Fall gestellt hat. Er wird gelesen, nie angegeben;
-eine Linie ohne solche Annahme ergibt kein Paket, eine Welt ohne Linie ein
-Paket ohne `STAND` (das sich nachfahren, aber nicht in einem Aufruf
-aufstellen lässt).
+eine Linie ohne solche Annahme und eine Welt ohne Linie ergeben kein Paket.
+Den Nachfahrcommit liest der Paketbauer aus der jüngsten Kernannahme des
+Falls, bei unverändertem Kern aus der Linie. Dessen Kernstand muss dem
+exportierten sauberen Baum entsprechen; der Commit muss lokal vorliegen.
 
 Was erarbeitet ist und welche Ergebnisse byteweise gleich sein müssen,
 entscheidet, wer das Rezept schreibt. Das Skript hält Rezept und Paket
@@ -346,3 +360,44 @@ Entscheider oder Pfade des Rechners trägt, ist es nie.
 - Mandat und Stellungnahme sind Vorlagen der Vorführung. Wer eine Welt für
   einen anderen Zweck aufstellt, schreibt beide selbst und nennt sie in den
   Einstellungen.
+
+## Kernregression und Paketbindung (ADR-027)
+
+Die historische Nachfahrt verwendet weiterhin ausschließlich VOR und NACH
+aus dem Paket. Danach vergleicht `kernregression.sh` den ganzen NACH-Baum
+mit einem ganzen vorgeschlagenen Paket auf denselben Eingabebytes. Beide
+Bäume müssen sauber sein und bleiben während des Laufs unverändert.
+Der Aufruf und die Alternative mit geliefertem Bestandsabbild stehen im
+Skill [integriere-migrationsinkrement](../../.agents/skills/integriere-migrationsinkrement/SKILL.md).
+Die Auswahl der maßgeblichen Datenbasis trifft der Mensch.
+
+Die Datenkopie enthält vollständige P-B1-Bundles und optional den ausdrücklich
+benannten Fall ohne `entscheide/` oder Schlüssel. Der historische ALT-Aufruf
+validiert die bisherigen Schichtbelege unverändert und nimmt seine
+vollständigen QA-Aufträge als Daten auf. Anschließend rechnen beide Pakete
+diese Aufträge mit ihren vorhandenen QA-Engines. Der Führungswert wird aus
+demselben Bestand mit jedem Paket neu berechnet. Das ist eine Kernregression,
+keine neue Ausführung der Fallabnahme unter dem vorgeschlagenen Stand.
+
+Der Plan bindet jede Datei, die Originalberichte und jeden Vergleichspunkt.
+Die Exporte binden außerdem ganze Paket- und Kernstände, Interpreter,
+installierte Paketversionen und die festen Rechenhelfer. Der Belegproduzent
+rekonstruiert das Inventar aus den Eingabebytes und vergleicht sämtliche
+Werte samt Feldstrukturen. Verträge werden als Bestands-/Policen-Paare gezählt;
+dieselbe Police kann in verschiedenen Beständen vorkommen. Zahlenabweichungen
+und Unterschiede an anderen Werten bleiben einzeln sichtbar. Eine Abweichung
+hält den äußeren Lauf an. Eine fachliche Zulässigkeitsgrenze setzt das
+Werkzeug nicht; auch ein Nullergebnis zeichnet keine Kernabnahme.
+
+Die Paketsuite kann eine ausdrücklich benannte, bereits vollständig
+nachgefahrene Wegwerf-Welt unter `/tmp` wiederverwenden
+(`PLV_TEST_NACHFAHRWELT`). Sie prüft dabei jedes Originalergebnis, beide
+historischen Bäume und sämtliche Paketbytes erneut. Die Kernregression wird
+für jeden so angeforderten heutigen Stand neu gefahren. Alternativ fordert
+`PLV_TEST_VOLLNACHFAHRT=1` die ganze historische Nachfahrt an, mit eigenen
+Schlüsseln ausschließlich im äußeren temporären Behälter. Ohne beide Variablen
+bleibt der schwere Test sichtbar mit Grund übersprungen; die Standard-Suite
+prüft die schnellen Bindungen. Der manuelle CI-Lauf heißt
+`Paketnachfahrt auf Anforderung`. Die Kernabnahme A-K2 verlangt weiterhin den
+Regressionsbeleg des Werkzeugs. Für die schnellen Bindungen muss bereits die
+lokale Git-Geschichte beide gebundenen Commits enthalten; CI lädt sie vollständig.

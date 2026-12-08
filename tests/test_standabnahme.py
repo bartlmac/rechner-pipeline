@@ -40,7 +40,9 @@ from rechner_pipeline.models.zeichnung import GUELTIGE_GATES
 from rechner_pipeline.ontologie import tbox
 from tests.zeichnung_fixture import linie_args, ARCHITEKTUR, annahme_args, zeichne_kernstand
 
-REPO = Path(__file__).resolve().parents[1]
+from tests.kernregression_testhelfer import pruefbaum
+
+REPO = pruefbaum(Path(__file__).resolve().parents[1])
 LINIE_MIT_UEBERGANG = (tuple(tbox.TBOX_VERSIONEN) if len(tbox.TBOX_VERSIONEN) > 1
                        else ("0.0.9", tbox.TBOX_VERSION))
 #: Die Basislinie (Weg c) — kuenstlich: ein Element.
@@ -194,8 +196,7 @@ def test_kern_keine_aenderung_ueber_den_verweis_auf_die_abnahme_der_linie(tmp_pa
     assert eintrag["weg"] == sa.KEINE_AENDERUNG
     assert eintrag["anzeige"] == (
         f"keine Aenderung seit Abnahme {snap['snapshot_sha256'][:16]} "
-        f"(Linie linie, entscheide/A-K2-{snap['snapshot_sha256']}.json); "
-        + ka.ANZEIGE_REGRESSION)
+        f"(Linie linie, entscheide/A-K2-{snap['snapshot_sha256']}.json)")
     assert not list((neu / "entscheide").glob("A-K2-*.json")), "kein neuer Entscheid"
 
 

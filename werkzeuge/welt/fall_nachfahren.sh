@@ -83,7 +83,20 @@ for f in fall.conf rezept.sh SHA256SUMS; do [ -f "$PAKET/$f" ] || halt "$PAKET/$
 ( cd "$PAKET" && sha256sum --quiet -c SHA256SUMS >/dev/null 2>&1 ) || halt "das Paket $PAKET stimmt nicht mit seinen Pruefsummen ueberein (sha256sum -c SHA256SUMS)"
 ohne="$(cd "$PAKET" && find . -type f ! -name SHA256SUMS | sed 's#^\./##' | LC_ALL=C sort | LC_ALL=C comm -23 - <(sed 's/^[0-9a-f]\{64\} [ *]//' SHA256SUMS | LC_ALL=C sort))"
 [ -z "$ohne" ] || halt "im Paket liegen Dateien ohne Pruefsumme: $(echo "$ohne" | tr '\n' ' ')"
-PAKET_SHA="$(sha256sum "$PAKET/SHA256SUMS" | cut -c1-64)"
+bindung="$(PYTHONPATH="$HIER/../../src" "$PY" "$HIER/paketstand.py" "$PAKET" --baum "$BAUM" --laufbaum "$BAUM")" || exit 2
+read -r VOR NACH KERNSTAND_SHA256 PAKET_SHA <<< "$bindung"
+gebundene_welt="$(. "$EINST"; printf %s "${WELT:-}")"
+[ "$gebundene_welt" = "$WELT" ] || halt "$EINST gehoert zur Welt $gebundene_welt"
+PAKET="$(PYTHONPATH="$HIER/../../src" "$PY" "$HIER/paketstand.py" "$PAKET" --baum "$BAUM" --laufbaum "$BAUM" --einfrieren "$WELT" --paket-sha256 "$PAKET_SHA")" || exit 2
+[ "$(sha256sum "$PAKET/SHA256SUMS" | cut -c1-64)" = "$PAKET_SHA" ] || halt "Paket wurde nach der Pruefung getauscht"
+if [ -f "$WELT/nachfahrbindung" ]; then
+  [ "$(cat "$WELT/nachfahrbindung")" = "$PAKET_SHA $VOR $NACH $KERNSTAND_SHA256" ] || halt "Paket passt nicht zur Nachfahrbindung der Welt"
+fi
+if [ "$HIER" != "$BAUM/werkzeuge/welt" ]; then
+  weiter=(); [ -z "$HALT_BEI" ] || weiter+=(--bis "$HALT_BEI")
+  [ "$WECHSELN" -eq 0 ] || weiter+=(--wechseln)
+  exec bash "$BAUM/werkzeuge/welt/fall_nachfahren.sh" "$WELT" "$PAKET" "${weiter[@]}"
+fi
 
 # Das Rezept: nur Helfer. Freier Shell-Code liefe bei einer Fortsetzung noch einmal.
 fremd="$(sed -e ':a' -e '/\\$/N; s/\\\n/ /; ta' "$PAKET/rezept.sh" | grep -v -E '^[[:space:]]*(#|$)' \

@@ -37,7 +37,7 @@ from rechner_pipeline.kern.zustandsmodell import ZustandsBarwerte
 #: Jenseits von n sind die Zeilen ueber die Blattregeln definiert
 #: (Reserven/RKW 0, flexible Phase) — der Kern rechnet sie auf Anfrage
 #: bis zur Tafel-Erschoepfung (fail-fast), ein blattfester 0..50-Deckel
-#: existiert seit 3.0.0 nicht mehr (Beschluss Maintainer 2026-08-16).
+#: existiert seit 3.0.0 nicht mehr (2026-08-16).
 
 #: Golden-Master-View-Spalten (Blatt-Keys) — einzige Definitionsstelle.
 VERLAUFSWERTE_SPALTEN = (
@@ -326,7 +326,7 @@ class KLV:
     def beitragsfreie_summe(self, a0: int) -> float:
         """VS_bfr bei Beitragsfreistellung am Ende von Vertragsjahr ``a0``.
 
-        Nie negativ (Runde F, F2): Innerhalb der Zillmerdauer kann V^MRV bei
+        Nie negativ: Innerhalb der Zillmerdauer kann V^MRV bei
         zulaessigen Parametern negativ sein, die Summe ist dann null — dieselbe
         Regel wie beim umgewandelten Teil der Herabsetzung
         (``untergrenze_basissumme``). Die Spalte ``VS_bfr`` der Verlaufszeile

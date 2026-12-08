@@ -759,8 +759,8 @@ def _pruefe_regressionsausnahme(
             f"{sorted(set(daten) - _kernabnahme.AUSNAHME_FELDER)}; ein Feld mehr "
             "saehe wie ein Ergebnis aus"
         )
-    if daten.get("schema_version") != KERN_REGRESSION_SCHEMA_VERSION:
-        fehler.append(f"schema_version muss {KERN_REGRESSION_SCHEMA_VERSION} sein")
+    if daten.get("schema_version") != _kernabnahme.AUSNAHME_SCHEMA_VERSION:
+        fehler.append(f"schema_version muss {_kernabnahme.AUSNAHME_SCHEMA_VERSION} sein")
     for feld, soll in (("zustand", _kernabnahme.ZUSTAND_NICHT_GEFAHREN),
                        ("grund", _kernabnahme.GRUND_NICHT_GEFAHREN),
                        ("grundlage", _kernabnahme.AUSNAHME_GRUNDLAGE)):
@@ -785,26 +785,17 @@ def pruefe_kernregression(
     *,
     text: str | None = None,
     aenderung: Dict[str, object] | None = None,
+    repo_root: Path | None = None,
+    aenderung_sha256: str | None = None,
 ) -> List[str]:
     """Den Regressionsbeleg des Kernstands pruefen.
 
-    Zwei Formen, und nur diese:
-
-    * die benannte AUSNAHME (ADR-018, Nachtrag 2026-10-01): Zustand
-      ``nicht_gefahren``, Grund "Werkzeug noch nicht erstellt", gebunden an
-      den Uebergang des Aenderungsbelegs — angenommen, solange
-      ``models.kernabnahme.REGRESSION_AUSNAHME_ERLAUBT`` gilt, und solange
-      sie gilt, ist sie die EINZIGE angenommene Form (Pruefrunde G, G10:
-      ohne Werkzeug ist ein Ergebnis eine Behauptung);
-    * das ERGEBNIS nach der Regel vom 2026-09-16 (erst, wenn die Konstante
-      mit dem Werkzeug kippt): jeder Vertrag mit altem
-      und neuem Kern durchgerechnet, Differenz JE VERTRAG.
-      ``vertraege_geprueft`` muss ``vertraege_gesamt`` sein — eine
-      Stichprobe ist hier wertlos, der Fehler, der einen von tausend
-      Vertraegen trifft, ist der gesuchte; Aggregate sind aus demselben
-      Grund nicht zugelassen. Und der Arbeitsbaum muss beim Belegen sauber
-      gewesen sein: Eine Regression gegen uncommittete Aenderungen ist
-      nicht reproduzierbar.
+    Neue Abnahmen verlangen die aus Rohdaten nachgerechnete Vollmenge,
+    vollstaendige alte/neue Bewertungsexporte, saubere Paketstaende und
+    den erfolgreichen letzten Laufledger. Zaehlangaben allein genuegen
+    nicht. Der gemeinsame Leser gilt fuer A-K2 und fuer A-M4. Die fruehere
+    benannte Ausnahme wird bei der heutigen Konstante verweigert; ihre
+    historische Darstellung bleibt erhalten.
     """
     if not pfad.is_file():
         return ["Datei fehlt"]
@@ -832,80 +823,18 @@ def pruefe_kernregression(
             "benannte Ausnahme 'nicht gefahren', nie 'bestanden' (ADR-018, Nachtrag "
             "2026-10-01, Punkt 4). Ausweg: den Beleg neu vorlegen (python -m "
             "rechner_pipeline.gates.kernstand_belegen ...), er schreibt die Ausnahme"]
-    fehler: List[str] = []
-    if daten.get("schema_version") != KERN_REGRESSION_SCHEMA_VERSION:
-        fehler.append(f"schema_version muss {KERN_REGRESSION_SCHEMA_VERSION} sein")
-    if aenderung is not None:
-        for feld in _kernabnahme.BINDUNGSFELDER:
-            if daten.get(feld) != aenderung.get(feld):
-                fehler.append(
-                    f"{feld} {daten.get(feld)!r} weicht vom Aenderungsbeleg "
-                    f"({aenderung.get(feld)!r}) ab — die Regression gehoert "
-                    "zu einem anderen Uebergang"
-                )
-        git_beleg = aenderung.get("git") if isinstance(aenderung.get("git"), dict) else {}
-        if git_beleg.get("dirty") != "nein":
-            fehler.append(
-                "git.dirty des Aenderungsbelegs ist nicht 'nein' — eine "
-                "Regression gegen uncommittete Aenderungen ist nicht "
-                "reproduzierbar"
-            )
-    gesamt, geprueft = daten.get("vertraege_gesamt"), daten.get("vertraege_geprueft")
-    for name, wert in (("vertraege_gesamt", gesamt), ("vertraege_geprueft", geprueft)):
-        if not isinstance(wert, int) or isinstance(wert, bool) or wert < 0:
-            fehler.append(f"{name} muss eine nicht-negative ganze Zahl sein")
-    if isinstance(gesamt, int) and not isinstance(gesamt, bool) and gesamt <= 0:
-        fehler.append(
-            "vertraege_gesamt ist 0 — eine Regression ohne Bestand bezeugt nichts"
-        )
-    if (
-        isinstance(gesamt, int)
-        and isinstance(geprueft, int)
-        and not isinstance(gesamt, bool)
-        and not isinstance(geprueft, bool)
-        and geprueft != gesamt
-    ):
-        fehler.append(
-            f"vertraege_geprueft ({geprueft}) ist nicht vertraege_gesamt "
-            f"({gesamt}) — eine Stichprobe ist keine Regression"
-        )
-    if not (
-        isinstance(daten.get("bestand_sha256"), str)
-        and _SHA256.match(daten["bestand_sha256"])
-    ):
-        fehler.append(
-            "bestand_sha256 fehlt oder ist kein SHA-256 — ohne ihn ist nicht "
-            "bestimmt, WELCHER Bestand durchgerechnet wurde"
-        )
-    abweichungen = daten.get("abweichungen")
-    if not isinstance(abweichungen, list):
-        fehler.append("abweichungen fehlt oder ist keine Liste")
-    else:
-        for i, eintrag in enumerate(abweichungen):
-            if not isinstance(eintrag, dict):
-                fehler.append(f"abweichungen[{i}] ist kein Objekt")
-                continue
-            fehlend = [
-                f for f in ("police_id", "groesse", "vorher", "nachher", "differenz")
-                if f not in eintrag
-            ]
-            if fehlend:
-                fehler.append(f"abweichungen[{i}]: {', '.join(fehlend)} fehlt")
-                continue
-            vorher, nachher, diff = (
-                eintrag["vorher"], eintrag["nachher"], eintrag["differenz"],
-            )
-            if not all(
-                isinstance(w, (int, float)) and not isinstance(w, bool)
-                for w in (vorher, nachher, diff)
-            ):
-                fehler.append(f"abweichungen[{i}]: vorher/nachher/differenz sind Zahlen")
-            elif abs((nachher - vorher) - diff) > 1e-9:
-                fehler.append(
-                    f"abweichungen[{i}]: differenz {diff!r} ist nicht "
-                    f"nachher - vorher ({nachher - vorher!r})"
-                )
-    return fehler
+    if repo_root is None or aenderung is None:
+        return ["Regression ohne lebenden Repo-Stand oder Aenderungsbeleg nicht nachrechenbar"]
+    from rechner_pipeline.gates.kernregression_lauf import pruefe_ergebnis
+
+    # Beide Abnahmepfade uebergeben die Hashes ihrer bereits gelesenen Bytes.
+    # Direkte Pruefaufrufe ohne diese Bindung sind keine Abnahmegrundlage.
+    if text is None or aenderung_sha256 is None:
+        return ["Regression ohne Bindung der gelesenen Belegbytes nicht nachrechenbar"]
+    return pruefe_ergebnis(
+        daten, fall, aenderung, repo_root,
+        regression_sha256=hashlib.sha256(text.encode("utf-8")).hexdigest(),
+        aenderung_sha256=aenderung_sha256)
 
 
 def _kernstand_kommando(fall: Path, repo_root: object) -> str:
@@ -941,6 +870,8 @@ def kernstand_belege_pruefen(
         regr_pfad, fall,
         text=regr_gelesen.text() if regr_gelesen else None,
         aenderung=json.loads(kern_gelesen.text()),
+        repo_root=repo_root,
+        aenderung_sha256=kern_gelesen.sha256,
     )
     if regr_fehler or regr_gelesen is None:
         return ([f"{_kernabnahme.REGRESSION_RELATIV}: {f}" for f in regr_fehler]

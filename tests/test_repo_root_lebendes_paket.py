@@ -44,7 +44,9 @@ from rechner_pipeline.gates import (
 from rechner_pipeline.gates import _provenienz
 from rechner_pipeline.gates._common import GateArgumentError
 
-REPO = Path(__file__).resolve().parents[1]
+from tests.kernregression_testhelfer import pruefbaum
+
+REPO = pruefbaum(Path(__file__).resolve().parents[1])
 SRC = REPO / "src" / "rechner_pipeline"
 
 
@@ -185,6 +187,7 @@ KOMMANDOS_MIT_REPO_ROOT = Counter({
     ("gates/gate_entscheid.py", True): 1,
     ("gates/generation_golden.py", True): 1,
     ("gates/kernstand_belegen.py", True): 1,
+    ("gates/kernregression_lauf.py", True): 1,
     ("gates/migrationssuite_lauf.py", True): 1,
     ("gates/stand_belegen.py", True): 2,
     ("gates/tarifwerk_belegen.py", True): 1,
