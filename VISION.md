@@ -1,12 +1,13 @@
 # Vision
 
-Diese Datei beschreibt, wohin die Rechner-Pipeline will. Vorhaben und Issues hängen an der Oberkarte #95.
+Diese Datei beschreibt, wohin die Rechner-Pipeline will. Die Vorhaben und Issues zu dieser Vision stehen auf dem Board
+unter der Karte #95.
 
 ## Übergreifende Vision: ein KI-System für aktuarnahe Aufgaben
 
 Versicherer betreiben ihre Rechenwerke über Jahrzehnte: Bestandsführungen, Projektionsmodelle, Tarifrechner in
-Tabellenkalkulationen. Wer sie ablöst, überführt oder erweitert, hängt heute am Erfahrungsschatz einzelner Fachleute und
-baut viel von Hand.
+Tabellenkalkulationen. Wer sie ablöst, überführt oder erweitert, benötigt heute den Erfahrungsschatz einzelner Fachleute
+und baut viel von Hand.
 
 Die Rechner-Pipeline ist ein KI-System, das solche Rechenwerke aufbaut, überführt, pflegt und erweitert, nachvollziehbar
 und unter menschlicher Verantwortung:
@@ -16,14 +17,14 @@ und unter menschlicher Verantwortung:
 - **Deterministisch rechnen, Herkunft führen.** Agenten machen Vorschläge, deterministischer Code prüft und rechnet.
   Jede Aussage trägt ihre Quelle, und gleiche Eingaben ergeben gleiche Ergebnisse.
 - **Der Mensch entscheidet an benannten Stellen.** Wo Quellen sich widersprechen oder ein Zielsystem erweitert werden
-  muss, entscheidet ein Mensch. Seine Abnahme ist an den abgenommenen Stand gebunden und bleibt nachfahrbar.
+  muss, entscheidet ein Mensch. Seine Abnahme ist an den abgenommenen Stand gebunden und bleibt reproduzierbar.
 
 **Gemeinsame Bausteine.** Alle Anwendungsfälle nutzen dieselben Bausteine:
 
-- **T-Box und A-Box.** Die T-Box gibt der Spezifikation ihre Form: welche Merkmale es gibt und welche Werte sie
-  annehmen dürfen. Sie ist versioniert und wird abgenommen. Das KI-System analysiert die Unterlagen und befüllt daraus
-  die A-Box: Agenten lesen jede Quelle für sich und schlagen Aussagen vor, Code führt sie zusammen und prüft sie gegen
-  die T-Box. Jede Aussage nennt ihre Herkunft: Datei, Prüfsumme, Fundstelle.
+- **T-Box und A-Box.** Die T-Box gibt der Spezifikation ihre Form: welche Merkmale es gibt und welche Werte sie annehmen
+  dürfen. Sie ist versioniert und wird abgenommen. Das KI-System analysiert die Unterlagen und befüllt daraus die A-Box:
+  Agenten lesen jede Quelle für sich und schlagen Aussagen vor, Code führt sie zusammen und prüft sie gegen die T-Box.
+  Zu jeder Aussage wird ihre Herkunft angegeben: Datei, Prüfsumme, Fundstelle.
 - **Gates.** Prüf-Gates prüfen deterministisch und halten bei einem Fehler an. An menschlichen Gates nimmt ein Mensch
   ab und zeichnet mit seinem Schlüssel.
 - **Rollen und Skills.** Agentenrollen legen vor, jede mit einem menschlichen Gegenstück, das zeichnet. Skills tragen
@@ -54,10 +55,11 @@ mit dem Zustand, den seine Geschichte hinterlassen hat.
   Zielsystem.
 - **Bestandsabzug.** Ein Skill schlägt die Abbildung des gelieferten Bestandsabzugs auf das Vokabular des Zielsystems
   vor; deterministischer Code wendet sie an und prüft sie.
-- **Zielsystem.** Das Zielsystem ist abgenommen, bevor ein Fall beginnt; ein Fall zeichnet nur, was er selbst ändert.
-  Kennt das Zielsystem die Leistungen eines Tarifs schon, wird es parametriert, sonst erweitert, und die Erweiterung
-  wird abgenommen. Mehrere Migrationen teilen ein Zielsystem, ohne einander zu berühren. Das KI-System spricht es über
-  einen festen Vertrag an, so dass ein anderes Haus sein eigenes Zielsystem mitbringen kann.
+- **Zielsystem.** Das Zielsystem ist abgenommen, bevor ein neuer Migrationsfall beginnt; in einem Migrationsfall kann
+  nur das gezeichnet werden, was innerhalb dieses Falles geändert wird. Kennt das Zielsystem die Leistungen eines Tarifs
+  schon, wird es parametriert, sonst erweitert, und die Erweiterung wird abgenommen. Mehrere Migrationen teilen ein
+  Zielsystem, ohne einander zu berühren. Das KI-System spricht es über eine fest vereinbarte Schnittstelle an, so dass
+  ein anderes Versicherungsunternehmen sein eigenes Zielsystem mitbringen kann.
 - **Referenz.** Maßstab sind die gelieferten Erwartungswerte: Jeder Vertrag einer Stichprobe wird an seinen eigenen
   Rechenpunkten geprüft, der ganze Bestand an zwei Stichtagen.
 - **Betrieb.** Nach der Übernahme wird der Bestand Tag für Tag im Zielsystem geführt.
@@ -73,8 +75,8 @@ die Ablösung eines Standardsystems. Nicht Gegenstand ist der Bau eines Modells 
 Modell und eine Beschreibung seiner Annahmen. Fehlt das, ist es eine Vorstufe, die Fachleute vorbereiten müssen und die
 sich nicht allein mit KI-Werkzeugen erledigen lässt; sie gehört nicht zum Gegenstand.
 
-**Die Frage.** Wie baut ein KI-System ein solches Modell von null auf 100 Prozent auf, in welchen groben Schritten, und
-wie pflegt und erweitert es das Modell danach im produktiven Betrieb?
+**Die Frage.** Wie überführt ein KI-System ein solches Modell vollständig in das neue System, in welchen groben
+Schritten, und wie pflegt und erweitert es das Modell danach im produktiven Betrieb?
 
 **Zielbild.**
 
