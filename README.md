@@ -140,6 +140,7 @@ Seite und die Einrichtung einzelner Rechner.
 
 | Frage | Dokument |
 |---|---|
+| Wohin will das Projekt, und welche Anwendungsfälle gibt es? | [VISION.md](VISION.md) |
 | Wie richte ich mich ein, und welche Regeln gelten? | [ONBOARDING.md](ONBOARDING.md), [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Wo fange ich in der Dokumentation an? | [docs/](docs/README.md) |
 | Was bedeuten Fall, Gate, Welt, Linie, A-Box …? | [Glossar](docs/architektur/glossar.md) |
