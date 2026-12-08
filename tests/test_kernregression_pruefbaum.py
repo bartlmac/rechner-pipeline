@@ -28,9 +28,28 @@ def _git(repo, *args):
 
 
 def _kopie(tmp_path):
+    # Quelle der Kopie ist der Stand der aktuellen Arbeitsbytes, nicht HEAD:
+    # Die Producer rechnen mit dem ausgefuehrten Paket, und --repo-root muss
+    # dasselbe Paket tragen (gates/_provenienz.lebendes_repo). Ein Klon von
+    # HEAD scheiterte daran, sobald src/ offene Aenderungen hat.
+    quelle = helfer.pruefbaum(QUELLE)
     ziel = tmp_path / 'arbeit'
-    _git(tmp_path, 'clone', '--shared', '--no-hardlinks', str(QUELLE), str(ziel))
+    _git(tmp_path, 'clone', '--shared', '--no-hardlinks', str(quelle), str(ziel))
     return ziel
+
+
+def test_testbasis_enthaelt_auch_offene_python_aenderungen(tmp_path, monkeypatch):
+    quelle = _kopie(tmp_path)
+    relativ = 'src/rechner_pipeline/gates/_common.py'
+    datei = quelle / relativ
+    erwartet = datei.read_bytes() + b'\n# Offene Python-Testzeile.\n'
+    datei.write_bytes(erwartet)
+    monkeypatch.setitem(globals(), 'QUELLE', quelle)
+    ziel = tmp_path / 'weitere-kopie'
+    ziel.mkdir()
+    kopie = _kopie(ziel)
+    assert (kopie / relativ).read_bytes() == erwartet
+    assert git_stand(kopie)['dirty'] == 'nein'
 
 
 def _pruefbaum(repo):

@@ -28,7 +28,8 @@ def _helfer(name):
     return modul
 
 
-def test_exporthelfer_verweigert_ausgefuehrten_bytecode_anderer_quellen(tmp_path):
+@pytest.mark.parametrize("cache_extern", [False, True])
+def test_exporthelfer_verweigert_ausgefuehrten_bytecode_anderer_quellen(tmp_path, monkeypatch, cache_extern):
     """Unveraenderte .py-Hashes belegen keine passende importierte .pyc."""
     import hashlib
     import marshal
@@ -36,6 +37,11 @@ def test_exporthelfer_verweigert_ausgefuehrten_bytecode_anderer_quellen(tmp_path
     import shutil
     import struct
     import subprocess
+
+    if cache_extern:
+        prefix = str(tmp_path / "cache")
+        monkeypatch.setattr(sys, "pycache_prefix", prefix)
+        monkeypatch.setenv("PYTHONPYCACHEPREFIX", prefix)
 
     for name in ("kernregression_export.py", "kernregression_auftraege.py"):
         shutil.copyfile(REPO_ROOT / "werkzeuge/welt" / name, tmp_path / name)
@@ -52,7 +58,7 @@ def test_exporthelfer_verweigert_ausgefuehrten_bytecode_anderer_quellen(tmp_path
     kontrolle = lauf()
     assert kontrolle.returncode == 0, kontrolle.stderr
     cache = Path(importlib.util.cache_from_source(str(quelle)))
-    cache.parent.mkdir()
+    cache.parent.mkdir(parents=True)
     st = quelle.stat()
     code = compile(roh + b"\ndef kodieren(wert):\n    return 0.0\n", str(quelle), "exec")
     cache.write_bytes(importlib.util.MAGIC_NUMBER + struct.pack("<III", 0, int(st.st_mtime), st.st_size)

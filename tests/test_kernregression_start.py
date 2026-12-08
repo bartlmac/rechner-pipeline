@@ -2,6 +2,7 @@
 
 Knoten: system/assurance
 """
+import ast
 import json
 import os
 import subprocess
@@ -13,7 +14,18 @@ from tests.test_kernregression_export import REPO_ROOT
 from tests.test_kernregression_export import _helfer
 
 
-@pytest.mark.parametrize("fehler", ["ausgabe_liegt", "config_fehlt", "pflicht", "unbekannt", "falscher_neubaum"])
+@pytest.mark.parametrize("relativ", [
+    "src/rechner_pipeline/gates/kernregression_lauf.py",
+    "werkzeuge/welt/kernregression_start.py",
+])
+def test_fehlstart_nutzt_keine_private_argparse_schnittstelle(relativ):
+    # Statische Ratsche: die Tupelform ist kein versionsstabiler Vertrag.
+    baum = ast.parse((REPO_ROOT / relativ).read_text())
+    assert not [k for k in ast.walk(baum)
+                if isinstance(k, ast.Attribute) and k.attr == "_get_option_tuples"]
+
+
+@pytest.mark.parametrize("fehler", ["ausgabe_liegt", "config_fehlt", "pflicht", "unbekannt", "falscher_neubaum", "gleich", "abgekuerzt_gleich"])
 def test_aeusserer_fehlstart_sperrt_den_letzten_gruenen_ledger(tmp_path, fehler):
     linie = tmp_path / "vorlage"
     diag = linie / "abgeleitet/diagnostics"
@@ -37,6 +49,11 @@ def test_aeusserer_fehlstart_sperrt_den_letzten_gruenen_ledger(tmp_path, fehler)
         args += ["--erfunden"]
     elif fehler == "falscher_neubaum":
         args[args.index("--neu-baum") + 1] = str(tmp_path / "fremd")
+    elif fehler in {"gleich", "abgekuerzt_gleich"}:
+        i = args.index("--linie")
+        option = "--linie" if fehler == "gleich" else "--lin"
+        args[i:i+2] = [f"{option}={linie}"]
+        args += ["--erfunden"]
     r = subprocess.run([sys.executable, str(REPO_ROOT / "werkzeuge/welt/kernregression_start.py"), *args],
                        env={**os.environ, "PYTHONPATH": str(REPO_ROOT / "src"),
                             "PYTHONDONTWRITEBYTECODE": "1"},

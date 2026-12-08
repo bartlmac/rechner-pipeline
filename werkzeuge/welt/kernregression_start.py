@@ -16,22 +16,24 @@ import sys
 from paketstand import git, lies_stand, pruefe_baum, pruefe_paket
 
 
-def parser():
+def parser(*, optionen=None):
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--alt-baum", required=True, type=Path)
-    p.add_argument("--neu-baum", required=True, type=Path)
+    aktionen = [p.add_argument("--alt-baum", required=True, type=Path),
+                p.add_argument("--neu-baum", required=True, type=Path)]
     z = p.add_mutually_exclusive_group(required=True)
-    z.add_argument("--linie", type=Path)
-    z.add_argument("--fall", type=Path)
+    aktionen.extend([z.add_argument("--linie", type=Path),
+                     z.add_argument("--fall", type=Path)])
     e = p.add_mutually_exclusive_group(required=True)
-    e.add_argument("--welt", type=Path)
-    e.add_argument("--bestand", type=Path)
-    p.add_argument("--config", type=Path)
-    p.add_argument("--fallquelle", type=Path)
-    p.add_argument("--stichtag", action="append", required=True)
-    p.add_argument("--konvention", required=True)
-    p.add_argument("--begruendung", required=True)
-    p.add_argument("--out", required=True, type=Path)
+    aktionen.extend([e.add_argument("--welt", type=Path),
+                     e.add_argument("--bestand", type=Path),
+                     p.add_argument("--config", type=Path),
+                     p.add_argument("--fallquelle", type=Path),
+                     p.add_argument("--stichtag", action="append", required=True),
+                     p.add_argument("--konvention", required=True),
+                     p.add_argument("--begruendung", required=True),
+                     p.add_argument("--out", required=True, type=Path)])
+    if optionen is not None:
+        optionen.extend(["--help", *(name for a in aktionen for name in a.option_strings)])
     return p
 
 
@@ -137,19 +139,14 @@ def sperre_fehlstart(argv):
     """Auch vor fahre ein eindeutig benanntes gueltiges Ziel sperren.
 
     Die Hilfe startet keinen Lauf. Bei fehlendem oder mehrdeutigem Ziel
-    gibt es keinen benennbaren Laufledger. Eindeutige Abkuerzungen bestimmt
-    derselbe Argumentparser, der den oeffentlichen Aufruf annimmt.
+    gibt es keinen benennbaren Laufledger. Die oeffentlichen Actions des
+    Argumentparsers liefern die Namen fuer eindeutige Abkuerzungen.
     """
-    from rechner_pipeline.gates._common import _argv_option
+    from rechner_pipeline.gates._common import _argv_option, normalisiere_langoptionen
 
-    p = parser()
-    normalisiert = []
-    for token in argv:
-        treffer = p._get_option_tuples(token) if token.startswith("--") and token != "--" else []
-        if len(treffer) == 1:
-            _aktion, name, wert = treffer[0]
-            token = name + ("=" + wert if wert is not None else "")
-        normalisiert.append(token)
+    optionen = []
+    parser(optionen=optionen)
+    normalisiert = normalisiere_langoptionen(argv, optionen)
     ziele = [(art, _argv_option(normalisiert, art)) for art in ("fall", "linie")]
     ziele = [(art, Path(wert).absolute()) for art, wert in ziele if wert]
     if len(ziele) != 1:

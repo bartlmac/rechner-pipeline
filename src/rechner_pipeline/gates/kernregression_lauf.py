@@ -19,6 +19,7 @@ from pathlib import Path
 from rechner_pipeline.gates._common import (
     Eingangsbindung, Exit, ToolboxResult, GateArgumentError, GateArgumentParser,
     GateCliContract, _argv_option, add_request_json_arg, parse_gate_args,
+    normalisiere_langoptionen,
     begin_gate_ledger_attempt, build_result, finalize_gate_ledger,
     run_command,
 )
@@ -254,11 +255,11 @@ def eingangsinventar(plan: dict, bindung: Eingangsbindung) -> list[dict]:
 def main(argv=None) -> ToolboxResult:
     p = _BereichsParser(gate_contract=CLI_CONTRACT, description=__doc__)
     z = p.add_mutually_exclusive_group()
-    z.add_argument("--fall", default=None)
-    z.add_argument("--linie", default=None)
-    p.add_argument("--repo-root", type=lebendes_repo, default=None)
+    aktionen = [z.add_argument("--fall", default=None),
+                z.add_argument("--linie", default=None),
+                p.add_argument("--repo-root", type=lebendes_repo, default=None)]
     for name in ("plan", "alt", "neu", "diagnostics-dir"):
-        p.add_argument("--" + name, default=None)
+        aktionen.append(p.add_argument("--" + name, default=None))
     add_request_json_arg(p)
     try:
         args = parse_gate_args(p, argv)
@@ -266,15 +267,9 @@ def main(argv=None) -> ToolboxResult:
         # Der Standardhandler kennt die Fall-Routingregel. Der Linienalias
         # muss auch bei einem fruehen Parserfehler denselben Lauf sperren.
         roh = list(argv if argv is not None else sys.argv[1:])
-        # argparse selbst bestimmt eindeutige akzeptierte Abkuerzungen.
         # Ein type-Fehler kann auftreten, bevor der Zielschalter gelesen wird.
-        normalisiert = []
-        for token in roh:
-            treffer = p._get_option_tuples(token) if token.startswith("--") and token != "--" else []
-            if len(treffer) == 1:
-                _aktion, name, wert = treffer[0]
-                token = name + ("=" + wert if wert is not None else "")
-            normalisiert.append(token)
+        optionen = [name for aktion in aktionen for name in aktion.option_strings]
+        normalisiert = normalisiere_langoptionen(roh, [*optionen, "--help", "--request-json"])
         ns = exc.namespace or argparse.Namespace()
         bereich = (getattr(ns, "fall", None) or getattr(ns, "linie", None)
                    or _argv_option(normalisiert, "fall") or _argv_option(normalisiert, "linie"))

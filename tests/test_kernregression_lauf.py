@@ -30,7 +30,7 @@ def test_inventar_wird_aus_dem_vollstaendigen_bundle_erneut_rekonstruiert(plan):
 
 
 @pytest.mark.parametrize("zielart", ["fall", "linie"])
-@pytest.mark.parametrize("fehler", ["pflicht", "unbekannt", "gegenseitig", "request", "abgekuerzt", "frueher_typfehler"])
+@pytest.mark.parametrize("fehler", ["pflicht", "unbekannt", "gegenseitig", "request", "abgekuerzt", "frueher_typfehler", "gleich", "abgekuerzt_gleich"])
 def test_jeder_fehlversuch_ersetzt_den_alten_gruenen_ledger(tmp_path, zielart, fehler):
     bereich = tmp_path / zielart
     diagnose = bereich / "abgeleitet/diagnostics"
@@ -46,6 +46,9 @@ def test_jeder_fehlversuch_ersetzt_den_alten_gruenen_ledger(tmp_path, zielart, f
     elif fehler == "frueher_typfehler":
         args = ["--repo-root", str(tmp_path / "fremd"),
                 "--fa" if zielart == "fall" else "--lin", str(bereich)]
+    elif fehler in {"gleich", "abgekuerzt_gleich"}:
+        option = zielart if fehler == "gleich" else {"fall": "fa", "linie": "lin"}[zielart]
+        args = ["--repo-root", str(tmp_path / "fremd"), f"--{option}={bereich}"]
     elif fehler == "gegenseitig":
         args += ["--" + ("linie" if zielart == "fall" else "fall"), str(bereich)]
     elif fehler == "request":
