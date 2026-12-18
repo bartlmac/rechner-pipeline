@@ -9,6 +9,7 @@ Fall bringt einen übernommenen Bestand in ihre Ablage.
 | Rechenkern, Bestandsführung und Tagesbetrieb | `src/rechner_pipeline/kern`, `src/rechner_pipeline/bestand`, `src/rechner_pipeline/betrieb` |
 | Grundsatzdokumentation (abgenommen, Teil des Kernstands) | [mathematik/](mathematik/README.md) |
 | Tarifpläne (abgenommen, Teil des Tarifwerks) | [tarifplaene/](tarifplaene/README.md) |
+| Referenzrechner zur tariflichen Beitragszerlegung (Dokumentation des Zielsystems wie die Tarifpläne, nicht Teil von Kernstand oder Tarifwerk) | [mathematik/referenzrechner/](mathematik/referenzrechner/README.md) |
 | Parametrierung der Tarifgenerationen (abgenommen, Teil des Tarifwerks) | [configs/](configs/README.md) |
 | Image, Compose und Dienst der Laufzeit | [betrieb/](betrieb/README.md) |
 | Quellen des Auftritts, der Vorzeigeseite | [seite/](seite/) |
