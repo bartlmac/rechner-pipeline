@@ -1,8 +1,6 @@
 """Zustandsmodell (Semi-Markov) — das allgemeine Rechenrückgrat des Monolithen.
 
-Beschluss 2026-08-12 (Maintainer, operative Entscheidung, gedeckt vom
-Team-Beschluss „monolithischer, möglichst flexibler Kern"): Das
-Zustandsmodell ist das Ziel-Rückgrat der Personenversicherungsmathematik in
+Das Zustandsmodell ist das Ziel-Rückgrat der Personenversicherungsmathematik in
 diesem Kern — KLV ist sein 2-Zustands-Spezialfall (aktiv/tot), BU/Pflege
 werden Konfigurationen (Zustände x Übergänge x Tafeln), keine neuen Engines.
 
@@ -97,7 +95,7 @@ class Zustandsmodell:
             )
         if summe > 1.0:
             # Float-Epsilon-Fenster (1, 1+1e-12]: renormieren statt still
-            # Gesamtmasse > 1 zu akzeptieren (Review-Fix; im 2-Zustands-Fall
+            # Gesamtmasse > 1 zu akzeptieren (im 2-Zustands-Fall
             # mit summe = qx <= 1 nie erreicht).
             for nach in p:
                 p[nach] /= summe
@@ -112,7 +110,7 @@ class Zustandsmodell:
         return min(dauer + 1, self.max_dauer)
 
     def _pruefe_start(self, startzustand: str, start_dauer: int) -> None:
-        """Fail-fast für Start-Parameter (Review-Fix: vorher lieferte ein
+        """Fail-fast für Start-Parameter (vorher lieferte ein
         ungültiges ``start_dauer`` still den Barwert 0.0 — für künftige
         Select-Konfigurationen wie BU ein stiller Reserven-Nuller)."""
         if startzustand not in self.zustaende:

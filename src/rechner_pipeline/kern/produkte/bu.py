@@ -23,8 +23,7 @@ Fachliches Modell (bewusst einfach gehaltenes Beispielprodukt):
 Tafel-Provenienz: Rechnungsgrundlagen sind seit 2026-08-13 die **DAV 1997 I**
 (``DAV1997_I`` Invalidisierung, ``DAV1997_TAA`` Aktivensterblichkeit,
 ``DAV1997_RI`` Reaktivierung und ``DAV1997_TI`` Invalidensterblichkeit als
-Select-Tafeln mit Select-Periode 5, je Geschlecht) — vom Maintainer bereitgestellt
-und unverändert übernommen. Die früheren ``SYNTH_BU_*``-Platzhalter bleiben
+Select-Tafeln mit Select-Periode 5, je Geschlecht), unverändert übernommen. Die früheren ``SYNTH_BU_*``-Platzhalter bleiben
 als geschlechtsunabhängiges Select-Beispiel im Tafelwerk, werden aber von
 keinem Produkt mehr vorbelegt.
 
@@ -101,7 +100,7 @@ class BU:
         self._ti = select_tafel(mp.tafel_ti, mp.sex)
         # Ungleiche Select-Perioden waeren still verworfene Tafeldaten
         # (Ultimate-Bereich der laengeren Tafel bliebe unerreichbar) —
-        # fail-fast statt stiller min()-Kappung (Review-Fix). Ein
+        # fail-fast statt stiller min()-Kappung. Ein
         # DAV-Import mit ungleichen Perioden braucht eine bewusste
         # Produkt-Erweiterung.
         ri_dauer = select_max_dauer(mp.tafel_ri, mp.sex)
@@ -225,7 +224,7 @@ class BU:
     def reserve_bu(self, a: int, dauer: int = 0) -> float:
         """Deckungsrückstellung im Vertragsjahr ``a``, Zustand ``bu``.
 
-        ``dauer`` = volle Jahre in BU. Fachliche Grenze (Review-Fix):
+        ``dauer`` = volle Jahre in BU. Fachliche Grenze:
         frühester BU-Eintritt ist das Jahresende von Jahr 0, also gilt
         ``dauer <= a - 1`` (``a = 0`` nur als hypothetischer Eintrittswert
         mit ``dauer = 0``); unmögliche Kombinationen sind fail-fast statt

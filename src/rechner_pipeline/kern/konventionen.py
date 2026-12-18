@@ -45,8 +45,7 @@ def excel_round(value: float, ndigits: int = ROUND_DIGITS) -> float:
 
 
 def untergrenze_basissumme(betrag: float) -> float:
-    """Keine Summe der Basisschicht wird negativ (Entscheid des Maintainers
-    2026-09-30; Runde F, F2) — DIE eine Stelle dieser Regel.
+    """Keine Summe der Basisschicht wird negativ — DIE eine Stelle dieser Regel.
 
     Die beitragsfreie Summe entsteht aus dem Rueckkaufs-Track,
     ``S_bfr = V^MRV / V^bfr``, und V^MRV ist innerhalb der Zillmerdauer bei
@@ -69,8 +68,7 @@ def untergrenze_basissumme(betrag: float) -> float:
     sondern unveraendert durchgereicht: ``max(0.0, nan)`` ergibt in Python
     still 0.0, und damit wuerde ein Rechenfehler als gueltige Summe null
     erscheinen — die Fuehrungsprobe meldete dann "0,00 statt 1.169,61"
-    statt des NaN, das sie sehen muss (Runde F, Nachbesserung: eine
-    Untergrenze ist eine Grenze, kein Reparaturwert).
+    statt des NaN, das sie sehen muss (eine Untergrenze ist eine Grenze, kein Reparaturwert).
     """
     if not math.isfinite(betrag):
         return betrag

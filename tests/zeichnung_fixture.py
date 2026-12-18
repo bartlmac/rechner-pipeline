@@ -64,7 +64,9 @@ VORSTAND_SCHLUESSEL_DATEI = "p9-vorstand.key"
 _PROGRAMMLEITUNG_SCHLUESSEL = b"test-only-p9-programmleitung-am5" * 2
 PROGRAMMLEITUNG_SCHLUESSEL_DATEI = "p9-programmleitung.key"
 #: Das Repo, auf dessen Systemstand die Helfer zeichnen.
-_REPO = Path(__file__).resolve().parents[1]
+from tests.kernregression_testhelfer import pruefbaum
+
+_REPO = pruefbaum(Path(__file__).resolve().parents[1])
 
 
 def _fall_gates() -> List[str]:
@@ -373,6 +375,12 @@ def zeichne_kernstand(fall: Path, repo_root: Path, *, von: str = "HEAD", **kw):
         "--fall", str(fall), "--repo-root", str(repo_root), "--von", von,
         "--begruendung", "Kernstand des Falls (Suite)"])
     assert beleg.exit_code == 0, beleg.errors
+    from rechner_pipeline.models import kernabnahme as ka
+
+    if not ka.REGRESSION_AUSNAHME_ERLAUBT:
+        from tests.kernregression_testhelfer import bereite_regression
+
+        bereite_regression(fall, repo_root)
     ergebnis = gate_entscheid.main([
         "--fall", str(fall), "--gate", "A-K2", "--entscheid", "angenommen",
         "--entscheider", "rechenkern-verantwortung",

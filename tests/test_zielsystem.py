@@ -27,7 +27,7 @@ from tests.test_t27_pruefstrecke_runde_c import gefahrener_fall, welt  # noqa: F
 # --------------------------------------------------------------------------- #
 
 def test_die_vertragsversion_ist_dreistellig():
-    assert version.zerlege(version.VERTRAG_VERSION) == (0, 6, 0)
+    assert version.zerlege(version.VERTRAG_VERSION) == (0, 7, 0)
 
 
 @pytest.mark.parametrize("kaputt", ["1.2", "1.2.3.4", "a.b.c", "", "1.2.x", " 1.2.3"])
@@ -108,8 +108,8 @@ def test_die_plv_ist_konform():
 def test_bestandspruefung_wird_als_eigene_faehigkeit_angeboten():
     from rechner_pipeline.zielsystem.bestandspruefung import Bestandspruefung
 
-    assert version.VERTRAG_VERSION == "0.6.0"
-    assert PLV().vertragsversion == "0.6.0"
+    assert version.VERTRAG_VERSION == "0.7.0"
+    assert PLV().vertragsversion == "0.7.0"
     assert vertrag.PROTOKOLL_JE_FAEHIGKEIT["bestandspruefung"] is Bestandspruefung
     assert isinstance(PLV().faehigkeit("bestandspruefung"), Bestandspruefung)
 
@@ -287,6 +287,9 @@ def test_fremde_bestandsdaten_umsetzung_wird_am_vertrag_gemessen():
         def tabelle_aus_bytes(self, *args, **kwargs):
             return PLVBestandsdaten().tabelle_aus_bytes(*args, **kwargs)
 
+        def stichtagssicht(self, *args, **kwargs):
+            return PLVBestandsdaten().stichtagssicht(*args, **kwargs)
+
         def schreibe_tabelle(self, *args, **kwargs):
             return PLVBestandsdaten().schreibe_tabelle(*args, **kwargs)
 
@@ -349,7 +352,7 @@ def test_vertragsversion_muss_eine_version_sein(v):
     assert any("ist keine Vertragsversion" in b for b in befunde), befunde
 
 
-@pytest.mark.parametrize("v", ["0.1.0", "0.2.0", "0.3.0", "0.4.0", "0.5.0", "1.4.0", "0.0.1"])
+@pytest.mark.parametrize("v", ["0.1.0", "0.2.0", "0.3.0", "0.4.0", "0.5.0", "0.6.0", "1.4.0", "0.0.1"])
 def test_vertragsversion_muss_vertraeglich_sein(v):
     """0.1.0 und 0.2.0 sind dabei: Die PLV der Stufen 0 und 1 waere mit dem
     Vertrag der Stufe 2 nicht mehr konform, sie musste ausdruecklich
@@ -359,7 +362,7 @@ def test_vertragsversion_muss_vertraeglich_sein(v):
 
 
 def test_die_dritte_zahl_der_version_ist_frei():
-    assert konformitaet.pruefe(_abart(vertragsversion="0.6.9")) == []
+    assert konformitaet.pruefe(_abart(vertragsversion="0.7.9")) == []
 
 
 def test_faehigkeiten_muss_ein_frozenset_sein():
@@ -447,7 +450,7 @@ def test_die_plv_nennt_ihre_vertragsversion_selbst():
     import rechner_pipeline.plv.zielsystem as modul
 
     quelle = Path(modul.__file__).read_text(encoding="utf-8")
-    assert 'vertragsversion = "0.6.0"' in quelle
+    assert 'vertragsversion = "0.7.0"' in quelle
     assert "VERTRAG_VERSION" not in quelle
 
 
@@ -599,6 +602,7 @@ def test_bestandsdaten_schreibt_manifest_fuer_beide_laufarten(tmp_path):
 
 @pytest.mark.parametrize("methode,ersatz", [
     ("tabelle_aus_bytes", lambda self, *a, **k: None),
+    ("stichtagssicht", lambda self, *a, **k: None),
     ("schreibe_tabelle", lambda self, tabelle, pfad, **k: pfad),
     ("rollen_dateien", lambda self: {"verankerung": "fremd.parquet"}),
     ("laufmanifest_lesen", lambda self, pfad: bestandsdaten.Laufmanifest({}, "0" * 64)),

@@ -40,7 +40,9 @@ from tests.zeichnung_fixture import (
     linie_anlegen,
 )
 
-REPO = Path(__file__).resolve().parents[1]
+from tests.kernregression_testhelfer import pruefbaum
+
+REPO = pruefbaum(Path(__file__).resolve().parents[1])
 EINGETRAGEN = "2026-10-01T09:00:00+00:00"
 
 

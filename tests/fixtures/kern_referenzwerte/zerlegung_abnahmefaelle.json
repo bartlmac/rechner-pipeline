@@ -1,0 +1,5266 @@
+{
+  "herkunft": "Kernmessung zur Beitragszerlegung, 03.12.2026; Grundsatzdokumentation Abschnitt 4.4.",
+  "intervalle": [
+    {
+      "id": "62000004",
+      "jahr": 14,
+      "soll": {
+        "C": 162.0675,
+        "Hv": 0.0,
+        "P": 0.0,
+        "R": 0.0,
+        "V0": 127586.1461240786,
+        "V1": 129654.0,
+        "Z": 2229.921375921376
+      },
+      "stand": {
+        "bausteine": [
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 0,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0008,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 15,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 112000.0,
+              "t": 12,
+              "tafel": "DAV2008_T",
+              "x": 48,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 112000.0,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 3,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 12,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 5600.0,
+              "t": 9,
+              "tafel": "DAV2008_T",
+              "x": 51,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 5600.0,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 5,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 10,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 5880.0,
+              "t": 7,
+              "tafel": "DAV2008_T",
+              "x": 53,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 5880.0,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 11,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 4,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 6174.0,
+              "t": 1,
+              "tafel": "DAV2008_T",
+              "x": 59,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 6174.0,
+            "zuschlag": 0.0
+          }
+        ],
+        "grund_mp": {
+          "alpha": 0.025,
+          "beta1": 0.025,
+          "gamma1": 0.0008,
+          "gamma2": 0.00125,
+          "gamma3": 0.0025,
+          "min_alter_flex": 60,
+          "min_rlz_flex": 5,
+          "n": 15,
+          "policy_fee": 30.0,
+          "ratzu_zw12": 0.05,
+          "ratzu_zw2": 0.02,
+          "ratzu_zw4": 0.03,
+          "sex": "F",
+          "stoab_max": 150.0,
+          "stoab_min": 50.0,
+          "stoab_satz": 0.01,
+          "sum_insured": 112000.0,
+          "t": 12,
+          "tafel": "DAV2008_T",
+          "x": 48,
+          "zillmer_dauer": 5,
+          "zins": 0.0175,
+          "zw": 12
+        },
+        "pex_jahr": null,
+        "produkt": "klv",
+        "stoab_je_baustein": false,
+        "tku_umfang": "alle_bausteine"
+      }
+    },
+    {
+      "id": "62000024",
+      "jahr": 14,
+      "soll": {
+        "C": 354.5027968382187,
+        "Hv": 0.0,
+        "P": 2192.439155735059,
+        "R": 174.52058365062237,
+        "V0": 20073.739528252892,
+        "V1": 22120.609631524236,
+        "Z": 383.45432802512033
+      },
+      "stand": {
+        "bausteine": [
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 0,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0008,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 25,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 28000.0,
+              "t": 20,
+              "tafel": "DAV2008_T",
+              "x": 48,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 28000.0,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 4,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 21,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 1400.0,
+              "t": 16,
+              "tafel": "DAV2008_T",
+              "x": 52,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 1400.0,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 7,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 18,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 1470.0,
+              "t": 13,
+              "tafel": "DAV2008_T",
+              "x": 55,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 1470.0,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 8,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 17,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 1543.5,
+              "t": 12,
+              "tafel": "DAV2008_T",
+              "x": 56,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 1543.5,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 9,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 16,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 1620.675,
+              "t": 11,
+              "tafel": "DAV2008_T",
+              "x": 57,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 1620.675,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 11,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 14,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 1701.7087500000002,
+              "t": 9,
+              "tafel": "DAV2008_T",
+              "x": 59,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 1701.7087500000002,
+            "zuschlag": 0.0
+          }
+        ],
+        "grund_mp": {
+          "alpha": 0.025,
+          "beta1": 0.025,
+          "gamma1": 0.0008,
+          "gamma2": 0.00125,
+          "gamma3": 0.0025,
+          "min_alter_flex": 60,
+          "min_rlz_flex": 5,
+          "n": 25,
+          "policy_fee": 30.0,
+          "ratzu_zw12": 0.05,
+          "ratzu_zw2": 0.02,
+          "ratzu_zw4": 0.03,
+          "sex": "M",
+          "stoab_max": 150.0,
+          "stoab_min": 50.0,
+          "stoab_satz": 0.01,
+          "sum_insured": 40000.0,
+          "t": 20,
+          "tafel": "DAV2008_T",
+          "x": 48,
+          "zillmer_dauer": 5,
+          "zins": 0.0175,
+          "zw": 12
+        },
+        "pex_jahr": null,
+        "produkt": "klv",
+        "stoab_je_baustein": false,
+        "tku_umfang": "alle_bausteine"
+      }
+    },
+    {
+      "id": "62000027",
+      "jahr": 14,
+      "soll": {
+        "C": 613.3843032705939,
+        "Hv": 0.0,
+        "P": 7160.0787703402175,
+        "R": 590.2305830868473,
+        "V0": 80544.93581316383,
+        "V1": 88025.50322705068,
+        "Z": 1524.1035299040855
+      },
+      "stand": {
+        "bausteine": [
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 0,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0008,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 20,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 106000.0,
+              "t": 20,
+              "tafel": "DAV2008_T",
+              "x": 54,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 4
+            },
+            "s_bfr": null,
+            "vs": 106000.0,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 2,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 18,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 5300.0,
+              "t": 18,
+              "tafel": "DAV2008_T",
+              "x": 56,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 4
+            },
+            "s_bfr": null,
+            "vs": 5300.0,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 6,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 14,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 5565.0,
+              "t": 14,
+              "tafel": "DAV2008_T",
+              "x": 60,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 4
+            },
+            "s_bfr": null,
+            "vs": 5565.0,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 7,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 13,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 5843.25,
+              "t": 13,
+              "tafel": "DAV2008_T",
+              "x": 61,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 4
+            },
+            "s_bfr": null,
+            "vs": 5843.25,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 8,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 12,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 6135.4125,
+              "t": 12,
+              "tafel": "DAV2008_T",
+              "x": 62,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 4
+            },
+            "s_bfr": null,
+            "vs": 6135.4125,
+            "zuschlag": 0.0
+          }
+        ],
+        "grund_mp": {
+          "alpha": 0.025,
+          "beta1": 0.025,
+          "gamma1": 0.0008,
+          "gamma2": 0.00125,
+          "gamma3": 0.0025,
+          "min_alter_flex": 60,
+          "min_rlz_flex": 5,
+          "n": 20,
+          "policy_fee": 30.0,
+          "ratzu_zw12": 0.05,
+          "ratzu_zw2": 0.02,
+          "ratzu_zw4": 0.03,
+          "sex": "F",
+          "stoab_max": 150.0,
+          "stoab_min": 50.0,
+          "stoab_satz": 0.01,
+          "sum_insured": 106000.0,
+          "t": 20,
+          "tafel": "DAV2008_T",
+          "x": 54,
+          "zillmer_dauer": 5,
+          "zins": 0.0175,
+          "zw": 4
+        },
+        "pex_jahr": null,
+        "produkt": "klv",
+        "stoab_je_baustein": false,
+        "tku_umfang": "alle_bausteine"
+      }
+    },
+    {
+      "id": "62000027",
+      "jahr": 15,
+      "soll": {
+        "C": 718.0794960285887,
+        "Hv": 0.0,
+        "P": 8572.961471080844,
+        "R": 629.230070637072,
+        "V0": 87857.78687987341,
+        "V1": 96758.41048924981,
+        "Z": 1674.9717049611995
+      },
+      "stand": {
+        "bausteine": [
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 0,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0008,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 20,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 106000.0,
+              "t": 20,
+              "tafel": "DAV2008_T",
+              "x": 54,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 4
+            },
+            "s_bfr": null,
+            "vs": 106000.0,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 2,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 18,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 5300.0,
+              "t": 18,
+              "tafel": "DAV2008_T",
+              "x": 56,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 4
+            },
+            "s_bfr": null,
+            "vs": 5300.0,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 6,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 14,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 5565.0,
+              "t": 14,
+              "tafel": "DAV2008_T",
+              "x": 60,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 4
+            },
+            "s_bfr": null,
+            "vs": 5565.0,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 7,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 13,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 5843.25,
+              "t": 13,
+              "tafel": "DAV2008_T",
+              "x": 61,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 4
+            },
+            "s_bfr": null,
+            "vs": 5843.25,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 8,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 12,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 6135.4125,
+              "t": 12,
+              "tafel": "DAV2008_T",
+              "x": 62,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 4
+            },
+            "s_bfr": null,
+            "vs": 6135.4125,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 15,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 5,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 6442.1831250000005,
+              "t": 5,
+              "tafel": "DAV2008_T",
+              "x": 69,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 4
+            },
+            "s_bfr": null,
+            "vs": 6442.1831250000005,
+            "zuschlag": 0.0
+          }
+        ],
+        "grund_mp": {
+          "alpha": 0.025,
+          "beta1": 0.025,
+          "gamma1": 0.0008,
+          "gamma2": 0.00125,
+          "gamma3": 0.0025,
+          "min_alter_flex": 60,
+          "min_rlz_flex": 5,
+          "n": 20,
+          "policy_fee": 30.0,
+          "ratzu_zw12": 0.05,
+          "ratzu_zw2": 0.02,
+          "ratzu_zw4": 0.03,
+          "sex": "F",
+          "stoab_max": 150.0,
+          "stoab_min": 50.0,
+          "stoab_satz": 0.01,
+          "sum_insured": 106000.0,
+          "t": 20,
+          "tafel": "DAV2008_T",
+          "x": 54,
+          "zillmer_dauer": 5,
+          "zins": 0.0175,
+          "zw": 4
+        },
+        "pex_jahr": null,
+        "produkt": "klv",
+        "stoab_je_baustein": false,
+        "tku_umfang": "alle_bausteine"
+      }
+    },
+    {
+      "id": "62000073",
+      "jahr": 14,
+      "soll": {
+        "C": 418.59252979233196,
+        "Hv": 0.0,
+        "P": 3119.3012711454685,
+        "R": 46.613182014577305,
+        "V0": 34873.15445277958,
+        "V1": 38184.79261801545,
+        "Z": 657.5426058973226
+      },
+      "stand": {
+        "bausteine": [
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ],
+              [
+                4,
+                0.6,
+                0.07942628021415922
+              ]
+            ],
+            "erh_jahr": 0,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0008,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 25,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 73000.0,
+              "t": 20,
+              "tafel": "DAV2008_T",
+              "x": 34,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 49598.11845563362,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 5,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 20,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 2479.9059227816815,
+              "t": 15,
+              "tafel": "DAV2008_T",
+              "x": 39,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 2479.9059227816815,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 8,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 17,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 2603.9012189207656,
+              "t": 12,
+              "tafel": "DAV2008_T",
+              "x": 42,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 2603.9012189207656,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 11,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 14,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 2734.096279866804,
+              "t": 9,
+              "tafel": "DAV2008_T",
+              "x": 45,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 2734.096279866804,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 13,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 12,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 2870.8010938601437,
+              "t": 7,
+              "tafel": "DAV2008_T",
+              "x": 47,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 2870.8010938601437,
+            "zuschlag": 0.0
+          }
+        ],
+        "grund_mp": {
+          "alpha": 0.025,
+          "beta1": 0.025,
+          "gamma1": 0.0008,
+          "gamma2": 0.00125,
+          "gamma3": 0.0025,
+          "min_alter_flex": 60,
+          "min_rlz_flex": 5,
+          "n": 25,
+          "policy_fee": 30.0,
+          "ratzu_zw12": 0.05,
+          "ratzu_zw2": 0.02,
+          "ratzu_zw4": 0.03,
+          "sex": "F",
+          "stoab_max": 150.0,
+          "stoab_min": 50.0,
+          "stoab_satz": 0.01,
+          "sum_insured": 73000.0,
+          "t": 20,
+          "tafel": "DAV2008_T",
+          "x": 34,
+          "zillmer_dauer": 5,
+          "zins": 0.0175,
+          "zw": 12
+        },
+        "pex_jahr": null,
+        "produkt": "klv",
+        "stoab_je_baustein": false,
+        "tku_umfang": "alle_bausteine"
+      }
+    },
+    {
+      "id": "62000084",
+      "jahr": 13,
+      "soll": {
+        "C": 324.3401930872106,
+        "Hv": 0.0,
+        "P": 2094.3986508806975,
+        "R": 7.486882657423424,
+        "V0": 24273.119766147258,
+        "V1": 26491.44696020228,
+        "Z": 455.75561891896297
+      },
+      "stand": {
+        "bausteine": [
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ],
+              [
+                1,
+                0.6,
+                0.027234530726235842
+              ],
+              [
+                5,
+                0.36,
+                0.1070889937921522
+              ]
+            ],
+            "erh_jahr": 0,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0008,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 15,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 51000.0,
+              "t": 15,
+              "tafel": "DAV2008_T",
+              "x": 40,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 23821.53868339976,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ],
+              [
+                1,
+                0.6,
+                0.03712349246093427
+              ]
+            ],
+            "erh_jahr": 4,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 11,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 1599.4480533519015,
+              "t": 11,
+              "tafel": "DAV2008_T",
+              "x": 44,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 1019.0459297614062,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 5,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 10,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 1242.0292306580586,
+              "t": 10,
+              "tafel": "DAV2008_T",
+              "x": 45,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 1242.0292306580586,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 6,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 9,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 1304.1306921909616,
+              "t": 9,
+              "tafel": "DAV2008_T",
+              "x": 46,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 1304.1306921909616,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 11,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 4,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 1369.3372268005096,
+              "t": 4,
+              "tafel": "DAV2008_T",
+              "x": 51,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 1369.3372268005096,
+            "zuschlag": 0.0
+          }
+        ],
+        "grund_mp": {
+          "alpha": 0.025,
+          "beta1": 0.025,
+          "gamma1": 0.0008,
+          "gamma2": 0.00125,
+          "gamma3": 0.0025,
+          "min_alter_flex": 60,
+          "min_rlz_flex": 5,
+          "n": 15,
+          "policy_fee": 30.0,
+          "ratzu_zw12": 0.05,
+          "ratzu_zw2": 0.02,
+          "ratzu_zw4": 0.03,
+          "sex": "F",
+          "stoab_max": 150.0,
+          "stoab_min": 50.0,
+          "stoab_satz": 0.01,
+          "sum_insured": 51000.0,
+          "t": 15,
+          "tafel": "DAV2008_T",
+          "x": 40,
+          "zillmer_dauer": 5,
+          "zins": 0.0175,
+          "zw": 12
+        },
+        "pex_jahr": null,
+        "produkt": "klv",
+        "stoab_je_baustein": false,
+        "tku_umfang": "alle_bausteine"
+      }
+    },
+    {
+      "id": "62000084",
+      "jahr": 14,
+      "soll": {
+        "C": 67.25291286845288,
+        "Hv": 0.0,
+        "P": 0.0,
+        "R": 0.0,
+        "V0": 26505.744458206194,
+        "V1": 26901.16514738115,
+        "Z": 462.67360204341054
+      },
+      "stand": {
+        "bausteine": [
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ],
+              [
+                1,
+                0.6,
+                0.027234530726235842
+              ],
+              [
+                5,
+                0.36,
+                0.1070889937921522
+              ]
+            ],
+            "erh_jahr": 0,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0008,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 15,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 51000.0,
+              "t": 15,
+              "tafel": "DAV2008_T",
+              "x": 40,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": 22649.56770720086,
+            "vs": 23821.53868339976,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ],
+              [
+                1,
+                0.6,
+                0.03712349246093427
+              ]
+            ],
+            "erh_jahr": 4,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 11,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 1599.4480533519015,
+              "t": 11,
+              "tafel": "DAV2008_T",
+              "x": 44,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": 933.705149868641,
+            "vs": 1019.0459297614062,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 5,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 10,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 1242.0292306580586,
+              "t": 10,
+              "tafel": "DAV2008_T",
+              "x": 45,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": 1119.8897266653105,
+            "vs": 1242.0292306580586,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 6,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 9,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 1304.1306921909616,
+              "t": 9,
+              "tafel": "DAV2008_T",
+              "x": 46,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": 1160.8920184436545,
+            "vs": 1304.1306921909616,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 11,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 4,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 1369.3372268005096,
+              "t": 4,
+              "tafel": "DAV2008_T",
+              "x": 51,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": 1037.1105452026875,
+            "vs": 1369.3372268005096,
+            "zuschlag": 0.0
+          }
+        ],
+        "grund_mp": {
+          "alpha": 0.025,
+          "beta1": 0.025,
+          "gamma1": 0.0008,
+          "gamma2": 0.00125,
+          "gamma3": 0.0025,
+          "min_alter_flex": 60,
+          "min_rlz_flex": 5,
+          "n": 15,
+          "policy_fee": 30.0,
+          "ratzu_zw12": 0.05,
+          "ratzu_zw2": 0.02,
+          "ratzu_zw4": 0.03,
+          "sex": "F",
+          "stoab_max": 150.0,
+          "stoab_min": 50.0,
+          "stoab_satz": 0.01,
+          "sum_insured": 51000.0,
+          "t": 15,
+          "tafel": "DAV2008_T",
+          "x": 40,
+          "zillmer_dauer": 5,
+          "zins": 0.0175,
+          "zw": 12
+        },
+        "pex_jahr": 14,
+        "produkt": "klv",
+        "stoab_je_baustein": false,
+        "tku_umfang": "alle_bausteine"
+      }
+    },
+    {
+      "id": "62000138",
+      "jahr": 13,
+      "soll": {
+        "C": 1266.8783688542112,
+        "Hv": 0.0,
+        "P": 13604.19716395894,
+        "R": 185.814380117431,
+        "V0": 111012.16099839837,
+        "V1": 125322.28130977196,
+        "Z": 2158.6158963863045
+      },
+      "stand": {
+        "bausteine": [
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 0,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0008,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 20,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 113000.0,
+              "t": 15,
+              "tafel": "DAV2008_T",
+              "x": 43,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 113000.0,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 1,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 19,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 5650.0,
+              "t": 14,
+              "tafel": "DAV2008_T",
+              "x": 44,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 5650.0,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 2,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 18,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 5932.5,
+              "t": 13,
+              "tafel": "DAV2008_T",
+              "x": 45,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 5932.5,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 3,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 17,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 6229.125,
+              "t": 12,
+              "tafel": "DAV2008_T",
+              "x": 46,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 6229.125,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 5,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 15,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 6540.58125,
+              "t": 10,
+              "tafel": "DAV2008_T",
+              "x": 48,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 6540.58125,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 7,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 13,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 6867.6103125,
+              "t": 8,
+              "tafel": "DAV2008_T",
+              "x": 50,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 6867.6103125,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 13,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 7,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 7210.990828125,
+              "t": 2,
+              "tafel": "DAV2008_T",
+              "x": 56,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 7210.990828125,
+            "zuschlag": 0.0
+          }
+        ],
+        "grund_mp": {
+          "alpha": 0.025,
+          "beta1": 0.025,
+          "gamma1": 0.0008,
+          "gamma2": 0.00125,
+          "gamma3": 0.0025,
+          "min_alter_flex": 60,
+          "min_rlz_flex": 5,
+          "n": 20,
+          "policy_fee": 30.0,
+          "ratzu_zw12": 0.05,
+          "ratzu_zw2": 0.02,
+          "ratzu_zw4": 0.03,
+          "sex": "M",
+          "stoab_max": 150.0,
+          "stoab_min": 50.0,
+          "stoab_satz": 0.01,
+          "sum_insured": 113000.0,
+          "t": 15,
+          "tafel": "DAV2008_T",
+          "x": 43,
+          "zillmer_dauer": 5,
+          "zins": 0.0175,
+          "zw": 12
+        },
+        "pex_jahr": null,
+        "produkt": "klv",
+        "stoab_je_baustein": false,
+        "tku_umfang": "alle_bausteine"
+      }
+    },
+    {
+      "id": "62000138",
+      "jahr": 14,
+      "soll": {
+        "C": 985.0936251297487,
+        "Hv": 0.0,
+        "P": 8250.718298375365,
+        "R": 83.66646518231282,
+        "V0": 125377.89828853364,
+        "V1": 134881.1181484281,
+        "Z": 2321.2616518311374
+      },
+      "stand": {
+        "bausteine": [
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ],
+              [
+                14,
+                0.6,
+                0.3715467691729103
+              ]
+            ],
+            "erh_jahr": 0,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0008,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 20,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 113000.0,
+              "t": 15,
+              "tafel": "DAV2008_T",
+              "x": 43,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 109784.78491653886,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ],
+              [
+                13,
+                0.6,
+                0.3695697521274288
+              ]
+            ],
+            "erh_jahr": 1,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 19,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 5650.0,
+              "t": 14,
+              "tafel": "DAV2008_T",
+              "x": 44,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 5478.069099519973,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ],
+              [
+                12,
+                0.6,
+                0.3672807110030801
+              ]
+            ],
+            "erh_jahr": 2,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 18,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 5932.5,
+              "t": 13,
+              "tafel": "DAV2008_T",
+              "x": 45,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 5738.392818025773,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ],
+              [
+                11,
+                0.6,
+                0.36461596563796383
+              ]
+            ],
+            "erh_jahr": 3,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 17,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 6229.125,
+              "t": 12,
+              "tafel": "DAV2008_T",
+              "x": 46,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 6008.713426954581,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ],
+              [
+                9,
+                0.6,
+                0.35771097598779383
+              ]
+            ],
+            "erh_jahr": 5,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 15,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 6540.58125,
+              "t": 10,
+              "tafel": "DAV2008_T",
+              "x": 48,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 6263.986452464965,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ],
+              [
+                7,
+                0.6,
+                0.347391950492184
+              ]
+            ],
+            "erh_jahr": 7,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 13,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 6867.6103125,
+              "t": 8,
+              "tafel": "DAV2008_T",
+              "x": 50,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 6506.318729179612,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ],
+              [
+                1,
+                0.6,
+                0.20222824525263638
+              ]
+            ],
+            "erh_jahr": 13,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 7,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 7210.990828125,
+              "t": 2,
+              "tafel": "DAV2008_T",
+              "x": 56,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 5784.860518579574,
+            "zuschlag": 0.0
+          }
+        ],
+        "grund_mp": {
+          "alpha": 0.025,
+          "beta1": 0.025,
+          "gamma1": 0.0008,
+          "gamma2": 0.00125,
+          "gamma3": 0.0025,
+          "min_alter_flex": 60,
+          "min_rlz_flex": 5,
+          "n": 20,
+          "policy_fee": 30.0,
+          "ratzu_zw12": 0.05,
+          "ratzu_zw2": 0.02,
+          "ratzu_zw4": 0.03,
+          "sex": "M",
+          "stoab_max": 150.0,
+          "stoab_min": 50.0,
+          "stoab_satz": 0.01,
+          "sum_insured": 113000.0,
+          "t": 15,
+          "tafel": "DAV2008_T",
+          "x": 43,
+          "zillmer_dauer": 5,
+          "zins": 0.0175,
+          "zw": 12
+        },
+        "pex_jahr": null,
+        "produkt": "klv",
+        "stoab_je_baustein": false,
+        "tku_umfang": "alle_bausteine"
+      }
+    },
+    {
+      "id": "62000178",
+      "jahr": 12,
+      "soll": {
+        "C": 397.6766624323346,
+        "Hv": 0.0,
+        "P": 2409.7732740526817,
+        "R": 333.24880604270635,
+        "V0": 15167.12283518826,
+        "V1": 17146.60698108505,
+        "Z": 300.6363403191507
+      },
+      "stand": {
+        "bausteine": [
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 0,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0008,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 25,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 26000.0,
+              "t": 20,
+              "tafel": "DAV2008_T",
+              "x": 53,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 26000.0,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 1,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 24,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 1300.0,
+              "t": 19,
+              "tafel": "DAV2008_T",
+              "x": 54,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 1300.0,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 6,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 19,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 1365.0,
+              "t": 14,
+              "tafel": "DAV2008_T",
+              "x": 59,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 1365.0,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 7,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 18,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 1433.25,
+              "t": 13,
+              "tafel": "DAV2008_T",
+              "x": 60,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 1433.25,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 10,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 15,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 1504.9125000000001,
+              "t": 10,
+              "tafel": "DAV2008_T",
+              "x": 63,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 1504.9125000000001,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 11,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 14,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 1580.158125,
+              "t": 9,
+              "tafel": "DAV2008_T",
+              "x": 64,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 1580.158125,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 12,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 13,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 1659.16603125,
+              "t": 8,
+              "tafel": "DAV2008_T",
+              "x": 65,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 1659.16603125,
+            "zuschlag": 0.0
+          }
+        ],
+        "grund_mp": {
+          "alpha": 0.025,
+          "beta1": 0.025,
+          "gamma1": 0.0008,
+          "gamma2": 0.00125,
+          "gamma3": 0.0025,
+          "min_alter_flex": 60,
+          "min_rlz_flex": 5,
+          "n": 25,
+          "policy_fee": 30.0,
+          "ratzu_zw12": 0.05,
+          "ratzu_zw2": 0.02,
+          "ratzu_zw4": 0.03,
+          "sex": "M",
+          "stoab_max": 150.0,
+          "stoab_min": 50.0,
+          "stoab_satz": 0.01,
+          "sum_insured": 26000.0,
+          "t": 20,
+          "tafel": "DAV2008_T",
+          "x": 53,
+          "zillmer_dauer": 5,
+          "zins": 0.0175,
+          "zw": 12
+        },
+        "pex_jahr": null,
+        "produkt": "klv",
+        "stoab_je_baustein": false,
+        "tku_umfang": "alle_bausteine"
+      }
+    },
+    {
+      "id": "62000178",
+      "jahr": 13,
+      "soll": {
+        "C": 344.5236637026343,
+        "Hv": 0.0,
+        "P": 1752.9912918368777,
+        "R": 238.36014679484887,
+        "V0": 12002.624886759533,
+        "V1": 13407.426487109573,
+        "Z": 234.6941190106411
+      },
+      "stand": {
+        "bausteine": [
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 0,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0008,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 25,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 18200.0,
+              "t": 20,
+              "tafel": "DAV2008_T",
+              "x": 53,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 18200.0,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 1,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 24,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 909.9999999999999,
+              "t": 19,
+              "tafel": "DAV2008_T",
+              "x": 54,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 909.9999999999999,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 6,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 19,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 955.4999999999999,
+              "t": 14,
+              "tafel": "DAV2008_T",
+              "x": 59,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 955.4999999999999,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 7,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 18,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 1003.275,
+              "t": 13,
+              "tafel": "DAV2008_T",
+              "x": 60,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 1003.275,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 10,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 15,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 1053.43875,
+              "t": 10,
+              "tafel": "DAV2008_T",
+              "x": 63,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 1053.43875,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 11,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 14,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 1106.1106874999998,
+              "t": 9,
+              "tafel": "DAV2008_T",
+              "x": 64,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 1106.1106874999998,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 12,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 13,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 1161.416221875,
+              "t": 8,
+              "tafel": "DAV2008_T",
+              "x": 65,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 1161.416221875,
+            "zuschlag": 0.0
+          }
+        ],
+        "grund_mp": {
+          "alpha": 0.025,
+          "beta1": 0.025,
+          "gamma1": 0.0008,
+          "gamma2": 0.00125,
+          "gamma3": 0.0025,
+          "min_alter_flex": 60,
+          "min_rlz_flex": 5,
+          "n": 25,
+          "policy_fee": 30.0,
+          "ratzu_zw12": 0.05,
+          "ratzu_zw2": 0.02,
+          "ratzu_zw4": 0.03,
+          "sex": "M",
+          "stoab_max": 150.0,
+          "stoab_min": 50.0,
+          "stoab_satz": 0.01,
+          "sum_insured": 26000.0,
+          "t": 20,
+          "tafel": "DAV2008_T",
+          "x": 53,
+          "zillmer_dauer": 5,
+          "zins": 0.0175,
+          "zw": 12
+        },
+        "pex_jahr": null,
+        "produkt": "klv",
+        "stoab_je_baustein": false,
+        "tku_umfang": "alle_bausteine"
+      }
+    },
+    {
+      "id": "112000350",
+      "jahr": 14,
+      "soll": {
+        "C": 114.90443630655864,
+        "Hv": 0.0,
+        "P": 2412.9931624377323,
+        "R": 1082.0785695810098,
+        "V0": -3493.1847030846516,
+        "V1": -2298.0887261311736,
+        "Z": -20.914179596685866
+      },
+      "stand": {
+        "bu_beginn_monat": null,
+        "mp": {
+          "bu_rente": 14900.0,
+          "n": 16,
+          "sex": "F",
+          "tafel_aktiv": "DAV1997_TAA",
+          "tafel_i": "DAV1997_I",
+          "tafel_ri": "DAV1997_RI",
+          "tafel_ti": "DAV1997_TI",
+          "x": 51,
+          "zins": 0.0175,
+          "zuschlag": 0.05
+        },
+        "produkt": "bu",
+        "zustand": "aktiv"
+      }
+    },
+    {
+      "id": "112000351",
+      "jahr": 14,
+      "soll": {
+        "C": 0.0,
+        "Hv": 11400.0,
+        "P": 0.0,
+        "R": -1456.4478902667242,
+        "V0": 115700.83154349738,
+        "V1": 107582.54398577531,
+        "Z": 1825.2645520112044
+      },
+      "stand": {
+        "bu_beginn_monat": 84,
+        "mp": {
+          "bu_rente": 11400.0,
+          "n": 26,
+          "sex": "F",
+          "tafel_aktiv": "DAV1997_TAA",
+          "tafel_i": "DAV1997_I",
+          "tafel_ri": "DAV1997_RI",
+          "tafel_ti": "DAV1997_TI",
+          "x": 41,
+          "zins": 0.0175,
+          "zuschlag": 0.05
+        },
+        "produkt": "bu",
+        "zustand": "bu"
+      }
+    },
+    {
+      "id": "112000351",
+      "jahr": 15,
+      "soll": {
+        "C": 0.0,
+        "Hv": 11400.0,
+        "P": 0.0,
+        "R": -1359.7406723804197,
+        "V0": 107582.54398577531,
+        "V1": 99225.4791779068,
+        "Z": 1683.1945197510681
+      },
+      "stand": {
+        "bu_beginn_monat": 84,
+        "mp": {
+          "bu_rente": 11400.0,
+          "n": 26,
+          "sex": "F",
+          "tafel_aktiv": "DAV1997_TAA",
+          "tafel_i": "DAV1997_I",
+          "tafel_ri": "DAV1997_RI",
+          "tafel_ti": "DAV1997_TI",
+          "x": 41,
+          "zins": 0.0175,
+          "zuschlag": 0.05
+        },
+        "produkt": "bu",
+        "zustand": "bu"
+      }
+    },
+    {
+      "id": "112000352",
+      "jahr": 14,
+      "soll": {
+        "C": 22.79410318856361,
+        "Hv": 0.0,
+        "P": 478.6761669598358,
+        "R": 0.0,
+        "V0": -455.8820637712722,
+        "V1": 0.0,
+        "Z": 0.0
+      },
+      "stand": {
+        "bu_beginn_monat": null,
+        "mp": {
+          "bu_rente": 19300.0,
+          "n": 15,
+          "sex": "F",
+          "tafel_aktiv": "DAV1997_TAA",
+          "tafel_i": "DAV1997_I",
+          "tafel_ri": "DAV1997_RI",
+          "tafel_ti": "DAV1997_TI",
+          "x": 37,
+          "zins": 0.0175,
+          "zuschlag": 0.05
+        },
+        "produkt": "bu",
+        "zustand": "aktiv"
+      }
+    },
+    {
+      "id": "112000355",
+      "jahr": 14,
+      "soll": {
+        "C": 21.916490157835653,
+        "Hv": 0.0,
+        "P": 460.24629331454787,
+        "R": 544.7635553061165,
+        "V0": -414.59885684284313,
+        "V1": -520.6173174317546,
+        "Z": 0.415291560492709
+      },
+      "stand": {
+        "bu_beginn_monat": null,
+        "mp": {
+          "bu_rente": 12600.0,
+          "n": 20,
+          "sex": "M",
+          "tafel_aktiv": "DAV1997_TAA",
+          "tafel_i": "DAV1997_I",
+          "tafel_ri": "DAV1997_RI",
+          "tafel_ti": "DAV1997_TI",
+          "x": 37,
+          "zins": 0.0175,
+          "zuschlag": 0.05
+        },
+        "produkt": "bu",
+        "zustand": "aktiv"
+      }
+    },
+    {
+      "id": "112000355",
+      "jahr": 15,
+      "soll": {
+        "C": 0.0,
+        "Hv": 12600.0,
+        "P": 0.0,
+        "R": -2177.9245643818113,
+        "V0": 56408.52839658298,
+        "V1": 46753.102207904994,
+        "Z": 766.6492469402023
+      },
+      "stand": {
+        "bu_beginn_monat": 180,
+        "mp": {
+          "bu_rente": 12600.0,
+          "n": 20,
+          "sex": "M",
+          "tafel_aktiv": "DAV1997_TAA",
+          "tafel_i": "DAV1997_I",
+          "tafel_ri": "DAV1997_RI",
+          "tafel_ti": "DAV1997_TI",
+          "x": 37,
+          "zins": 0.0175,
+          "zuschlag": 0.05
+        },
+        "produkt": "bu",
+        "zustand": "bu"
+      }
+    },
+    {
+      "id": "122000012",
+      "jahr": 9,
+      "soll": {
+        "C": 0.0,
+        "Hv": 11900.0,
+        "P": 0.0,
+        "R": -2825.931276256698,
+        "V0": 115585.04934570983,
+        "V1": 107444.14606607791,
+        "Z": 933.1654441113884
+      },
+      "stand": {
+        "bu_beginn_monat": 60,
+        "mp": {
+          "bu_rente": 11900.0,
+          "n": 20,
+          "sex": "F",
+          "tafel_aktiv": "DAV1997_TAA",
+          "tafel_i": "DAV1997_I",
+          "tafel_ri": "DAV1997_RI",
+          "tafel_ti": "DAV1997_TI",
+          "x": 37,
+          "zins": 0.009,
+          "zuschlag": 0.05
+        },
+        "produkt": "bu",
+        "zustand": "bu"
+      }
+    },
+    {
+      "id": "122000012",
+      "jahr": 10,
+      "soll": {
+        "C": 25.28512230576456,
+        "Hv": 0.0,
+        "P": 530.9875684210563,
+        "R": 650.1162248579448,
+        "V0": 122.50509034261631,
+        "V1": -16.254820571915843,
+        "Z": 5.653867828121172
+      },
+      "stand": {
+        "bu_beginn_monat": null,
+        "mp": {
+          "bu_rente": 11900.0,
+          "n": 20,
+          "sex": "F",
+          "tafel_aktiv": "DAV1997_TAA",
+          "tafel_i": "DAV1997_I",
+          "tafel_ri": "DAV1997_RI",
+          "tafel_ti": "DAV1997_TI",
+          "x": 37,
+          "zins": 0.009,
+          "zuschlag": 0.05
+        },
+        "produkt": "bu",
+        "zustand": "aktiv"
+      }
+    }
+  ],
+  "vorfaelle": [
+    {
+      "id": "62000004",
+      "monat": 180,
+      "soll": {
+        "C_ak": 0.0,
+        "H": 129654.0,
+        "J": 0.0,
+        "V_nach": 0.0,
+        "V_vor": 129654.0
+      },
+      "stand": {
+        "bausteine": [
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 0,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0008,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 15,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 112000.0,
+              "t": 12,
+              "tafel": "DAV2008_T",
+              "x": 48,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 112000.0,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 3,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 12,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 5600.0,
+              "t": 9,
+              "tafel": "DAV2008_T",
+              "x": 51,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 5600.0,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 5,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 10,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 5880.0,
+              "t": 7,
+              "tafel": "DAV2008_T",
+              "x": 53,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 5880.0,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 11,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 4,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 6174.0,
+              "t": 1,
+              "tafel": "DAV2008_T",
+              "x": 59,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 6174.0,
+            "zuschlag": 0.0
+          }
+        ],
+        "grund_mp": {
+          "alpha": 0.025,
+          "beta1": 0.025,
+          "gamma1": 0.0008,
+          "gamma2": 0.00125,
+          "gamma3": 0.0025,
+          "min_alter_flex": 60,
+          "min_rlz_flex": 5,
+          "n": 15,
+          "policy_fee": 30.0,
+          "ratzu_zw12": 0.05,
+          "ratzu_zw2": 0.02,
+          "ratzu_zw4": 0.03,
+          "sex": "F",
+          "stoab_max": 150.0,
+          "stoab_min": 50.0,
+          "stoab_satz": 0.01,
+          "sum_insured": 112000.0,
+          "t": 12,
+          "tafel": "DAV2008_T",
+          "x": 48,
+          "zillmer_dauer": 5,
+          "zins": 0.0175,
+          "zw": 12
+        },
+        "pex_jahr": null,
+        "produkt": "klv",
+        "stoab_je_baustein": false,
+        "tku_umfang": "alle_bausteine"
+      },
+      "vorgang": {
+        "art": "ABL",
+        "erhoehung": null,
+        "reduktion": null
+      }
+    },
+    {
+      "id": "62000024",
+      "monat": 180,
+      "soll": {
+        "C_ak": 0.0,
+        "H": 35735.88375,
+        "J": 13615.274118475765,
+        "V_nach": 0.0,
+        "V_vor": 22120.609631524236
+      },
+      "stand": {
+        "bausteine": [
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 0,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0008,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 25,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 28000.0,
+              "t": 20,
+              "tafel": "DAV2008_T",
+              "x": 48,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 28000.0,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 4,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 21,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 1400.0,
+              "t": 16,
+              "tafel": "DAV2008_T",
+              "x": 52,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 1400.0,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 7,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 18,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 1470.0,
+              "t": 13,
+              "tafel": "DAV2008_T",
+              "x": 55,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 1470.0,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 8,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 17,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 1543.5,
+              "t": 12,
+              "tafel": "DAV2008_T",
+              "x": 56,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 1543.5,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 9,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 16,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 1620.675,
+              "t": 11,
+              "tafel": "DAV2008_T",
+              "x": 57,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 1620.675,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 11,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 14,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 1701.7087500000002,
+              "t": 9,
+              "tafel": "DAV2008_T",
+              "x": 59,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 1701.7087500000002,
+            "zuschlag": 0.0
+          }
+        ],
+        "grund_mp": {
+          "alpha": 0.025,
+          "beta1": 0.025,
+          "gamma1": 0.0008,
+          "gamma2": 0.00125,
+          "gamma3": 0.0025,
+          "min_alter_flex": 60,
+          "min_rlz_flex": 5,
+          "n": 25,
+          "policy_fee": 30.0,
+          "ratzu_zw12": 0.05,
+          "ratzu_zw2": 0.02,
+          "ratzu_zw4": 0.03,
+          "sex": "M",
+          "stoab_max": 150.0,
+          "stoab_min": 50.0,
+          "stoab_satz": 0.01,
+          "sum_insured": 40000.0,
+          "t": 20,
+          "tafel": "DAV2008_T",
+          "x": 48,
+          "zillmer_dauer": 5,
+          "zins": 0.0175,
+          "zw": 12
+        },
+        "pex_jahr": null,
+        "produkt": "klv",
+        "stoab_je_baustein": false,
+        "tku_umfang": "alle_bausteine"
+      },
+      "vorgang": {
+        "art": "TOD",
+        "erhoehung": null,
+        "reduktion": null
+      }
+    },
+    {
+      "id": "62000027",
+      "monat": 180,
+      "soll": {
+        "C_ak": 167.7163471772605,
+        "H": 0.0,
+        "J": -5.059064278611913e-12,
+        "V_nach": 87857.78687987341,
+        "V_vor": 88025.50322705068
+      },
+      "stand": {
+        "bausteine": [
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 0,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0008,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 20,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 106000.0,
+              "t": 20,
+              "tafel": "DAV2008_T",
+              "x": 54,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 4
+            },
+            "s_bfr": null,
+            "vs": 106000.0,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 2,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 18,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 5300.0,
+              "t": 18,
+              "tafel": "DAV2008_T",
+              "x": 56,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 4
+            },
+            "s_bfr": null,
+            "vs": 5300.0,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 6,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 14,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 5565.0,
+              "t": 14,
+              "tafel": "DAV2008_T",
+              "x": 60,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 4
+            },
+            "s_bfr": null,
+            "vs": 5565.0,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 7,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 13,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 5843.25,
+              "t": 13,
+              "tafel": "DAV2008_T",
+              "x": 61,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 4
+            },
+            "s_bfr": null,
+            "vs": 5843.25,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 8,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 12,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 6135.4125,
+              "t": 12,
+              "tafel": "DAV2008_T",
+              "x": 62,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 4
+            },
+            "s_bfr": null,
+            "vs": 6135.4125,
+            "zuschlag": 0.0
+          }
+        ],
+        "grund_mp": {
+          "alpha": 0.025,
+          "beta1": 0.025,
+          "gamma1": 0.0008,
+          "gamma2": 0.00125,
+          "gamma3": 0.0025,
+          "min_alter_flex": 60,
+          "min_rlz_flex": 5,
+          "n": 20,
+          "policy_fee": 30.0,
+          "ratzu_zw12": 0.05,
+          "ratzu_zw2": 0.02,
+          "ratzu_zw4": 0.03,
+          "sex": "F",
+          "stoab_max": 150.0,
+          "stoab_min": 50.0,
+          "stoab_satz": 0.01,
+          "sum_insured": 106000.0,
+          "t": 20,
+          "tafel": "DAV2008_T",
+          "x": 54,
+          "zillmer_dauer": 5,
+          "zins": 0.0175,
+          "zw": 4
+        },
+        "pex_jahr": null,
+        "produkt": "klv",
+        "stoab_je_baustein": false,
+        "tku_umfang": "alle_bausteine"
+      },
+      "vorgang": {
+        "art": "ERH",
+        "erhoehung": {
+          "alpha": 0.025,
+          "beta1": 0.025,
+          "gamma1": 0.0,
+          "gamma2": 0.00125,
+          "gamma3": 0.0025,
+          "min_alter_flex": 60,
+          "min_rlz_flex": 5,
+          "n": 5,
+          "policy_fee": 30.0,
+          "ratzu_zw12": 0.05,
+          "ratzu_zw2": 0.02,
+          "ratzu_zw4": 0.03,
+          "sex": "F",
+          "stoab_max": 150.0,
+          "stoab_min": 50.0,
+          "stoab_satz": 0.01,
+          "sum_insured": 6442.1831250000005,
+          "t": 5,
+          "tafel": "DAV2008_T",
+          "x": 69,
+          "zillmer_dauer": 5,
+          "zins": 0.0175,
+          "zw": 4
+        },
+        "reduktion": null
+      }
+    },
+    {
+      "id": "62000073",
+      "monat": 180,
+      "soll": {
+        "C_ak": 0.0,
+        "H": 38087.800292488806,
+        "J": -96.99232552664762,
+        "V_nach": 0.0,
+        "V_vor": 38184.79261801545
+      },
+      "stand": {
+        "bausteine": [
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ],
+              [
+                4,
+                0.6,
+                0.07942628021415922
+              ]
+            ],
+            "erh_jahr": 0,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0008,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 25,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 73000.0,
+              "t": 20,
+              "tafel": "DAV2008_T",
+              "x": 34,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 49598.11845563362,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 5,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 20,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 2479.9059227816815,
+              "t": 15,
+              "tafel": "DAV2008_T",
+              "x": 39,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 2479.9059227816815,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 8,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 17,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 2603.9012189207656,
+              "t": 12,
+              "tafel": "DAV2008_T",
+              "x": 42,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 2603.9012189207656,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 11,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 14,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 2734.096279866804,
+              "t": 9,
+              "tafel": "DAV2008_T",
+              "x": 45,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 2734.096279866804,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 13,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 12,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 2870.8010938601437,
+              "t": 7,
+              "tafel": "DAV2008_T",
+              "x": 47,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 2870.8010938601437,
+            "zuschlag": 0.0
+          }
+        ],
+        "grund_mp": {
+          "alpha": 0.025,
+          "beta1": 0.025,
+          "gamma1": 0.0008,
+          "gamma2": 0.00125,
+          "gamma3": 0.0025,
+          "min_alter_flex": 60,
+          "min_rlz_flex": 5,
+          "n": 25,
+          "policy_fee": 30.0,
+          "ratzu_zw12": 0.05,
+          "ratzu_zw2": 0.02,
+          "ratzu_zw4": 0.03,
+          "sex": "F",
+          "stoab_max": 150.0,
+          "stoab_min": 50.0,
+          "stoab_satz": 0.01,
+          "sum_insured": 73000.0,
+          "t": 20,
+          "tafel": "DAV2008_T",
+          "x": 34,
+          "zillmer_dauer": 5,
+          "zins": 0.0175,
+          "zw": 12
+        },
+        "pex_jahr": null,
+        "produkt": "klv",
+        "stoab_je_baustein": false,
+        "tku_umfang": "alle_bausteine"
+      },
+      "vorgang": {
+        "art": "STO",
+        "erhoehung": null,
+        "reduktion": null
+      }
+    },
+    {
+      "id": "62000084",
+      "monat": 168,
+      "soll": {
+        "C_ak": 0.0,
+        "H": 0.0,
+        "J": 14.29749800391437,
+        "V_nach": 26505.744458206194,
+        "V_vor": 26491.44696020228
+      },
+      "stand": {
+        "bausteine": [
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ],
+              [
+                1,
+                0.6,
+                0.027234530726235842
+              ],
+              [
+                5,
+                0.36,
+                0.1070889937921522
+              ]
+            ],
+            "erh_jahr": 0,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0008,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 15,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 51000.0,
+              "t": 15,
+              "tafel": "DAV2008_T",
+              "x": 40,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 23821.53868339976,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ],
+              [
+                1,
+                0.6,
+                0.03712349246093427
+              ]
+            ],
+            "erh_jahr": 4,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 11,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 1599.4480533519015,
+              "t": 11,
+              "tafel": "DAV2008_T",
+              "x": 44,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 1019.0459297614062,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 5,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 10,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 1242.0292306580586,
+              "t": 10,
+              "tafel": "DAV2008_T",
+              "x": 45,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 1242.0292306580586,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 6,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 9,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 1304.1306921909616,
+              "t": 9,
+              "tafel": "DAV2008_T",
+              "x": 46,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 1304.1306921909616,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 11,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 4,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "F",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 1369.3372268005096,
+              "t": 4,
+              "tafel": "DAV2008_T",
+              "x": 51,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 1369.3372268005096,
+            "zuschlag": 0.0
+          }
+        ],
+        "grund_mp": {
+          "alpha": 0.025,
+          "beta1": 0.025,
+          "gamma1": 0.0008,
+          "gamma2": 0.00125,
+          "gamma3": 0.0025,
+          "min_alter_flex": 60,
+          "min_rlz_flex": 5,
+          "n": 15,
+          "policy_fee": 30.0,
+          "ratzu_zw12": 0.05,
+          "ratzu_zw2": 0.02,
+          "ratzu_zw4": 0.03,
+          "sex": "F",
+          "stoab_max": 150.0,
+          "stoab_min": 50.0,
+          "stoab_satz": 0.01,
+          "sum_insured": 51000.0,
+          "t": 15,
+          "tafel": "DAV2008_T",
+          "x": 40,
+          "zillmer_dauer": 5,
+          "zins": 0.0175,
+          "zw": 12
+        },
+        "pex_jahr": null,
+        "produkt": "klv",
+        "stoab_je_baustein": false,
+        "tku_umfang": "alle_bausteine"
+      },
+      "vorgang": {
+        "art": "PEX",
+        "erhoehung": null,
+        "reduktion": null
+      }
+    },
+    {
+      "id": "62000138",
+      "monat": 168,
+      "soll": {
+        "C_ak": 0.0,
+        "H": 0.0,
+        "J": 55.61697876168182,
+        "V_nach": 125377.89828853364,
+        "V_vor": 125322.28130977196
+      },
+      "stand": {
+        "bausteine": [
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 0,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0008,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 20,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 113000.0,
+              "t": 15,
+              "tafel": "DAV2008_T",
+              "x": 43,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 113000.0,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 1,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 19,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 5650.0,
+              "t": 14,
+              "tafel": "DAV2008_T",
+              "x": 44,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 5650.0,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 2,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 18,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 5932.5,
+              "t": 13,
+              "tafel": "DAV2008_T",
+              "x": 45,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 5932.5,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 3,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 17,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 6229.125,
+              "t": 12,
+              "tafel": "DAV2008_T",
+              "x": 46,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 6229.125,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 5,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 15,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 6540.58125,
+              "t": 10,
+              "tafel": "DAV2008_T",
+              "x": 48,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 6540.58125,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 7,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 13,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 6867.6103125,
+              "t": 8,
+              "tafel": "DAV2008_T",
+              "x": 50,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 6867.6103125,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 13,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 7,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 7210.990828125,
+              "t": 2,
+              "tafel": "DAV2008_T",
+              "x": 56,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 7210.990828125,
+            "zuschlag": 0.0
+          }
+        ],
+        "grund_mp": {
+          "alpha": 0.025,
+          "beta1": 0.025,
+          "gamma1": 0.0008,
+          "gamma2": 0.00125,
+          "gamma3": 0.0025,
+          "min_alter_flex": 60,
+          "min_rlz_flex": 5,
+          "n": 20,
+          "policy_fee": 30.0,
+          "ratzu_zw12": 0.05,
+          "ratzu_zw2": 0.02,
+          "ratzu_zw4": 0.03,
+          "sex": "M",
+          "stoab_max": 150.0,
+          "stoab_min": 50.0,
+          "stoab_satz": 0.01,
+          "sum_insured": 113000.0,
+          "t": 15,
+          "tafel": "DAV2008_T",
+          "x": 43,
+          "zillmer_dauer": 5,
+          "zins": 0.0175,
+          "zw": 12
+        },
+        "pex_jahr": null,
+        "produkt": "klv",
+        "stoab_je_baustein": false,
+        "tku_umfang": "alle_bausteine"
+      },
+      "vorgang": {
+        "art": "RED",
+        "erhoehung": null,
+        "reduktion": {
+          "anteil": 0.6,
+          "art": "RED",
+          "jahr": 14,
+          "verfahren": "prospektiv"
+        }
+      }
+    },
+    {
+      "id": "62000178",
+      "monat": 156,
+      "soll": {
+        "C_ak": 0.0,
+        "H": 5121.600776900394,
+        "J": -22.38131742512269,
+        "V_nach": 12002.624886759533,
+        "V_vor": 17146.60698108505
+      },
+      "stand": {
+        "bausteine": [
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 0,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0008,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 25,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 26000.0,
+              "t": 20,
+              "tafel": "DAV2008_T",
+              "x": 53,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 26000.0,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 1,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 24,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 1300.0,
+              "t": 19,
+              "tafel": "DAV2008_T",
+              "x": 54,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 1300.0,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 6,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 19,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 1365.0,
+              "t": 14,
+              "tafel": "DAV2008_T",
+              "x": 59,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 1365.0,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 7,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 18,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 1433.25,
+              "t": 13,
+              "tafel": "DAV2008_T",
+              "x": 60,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 1433.25,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 10,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 15,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 1504.9125000000001,
+              "t": 10,
+              "tafel": "DAV2008_T",
+              "x": 63,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 1504.9125000000001,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 11,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 14,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 1580.158125,
+              "t": 9,
+              "tafel": "DAV2008_T",
+              "x": 64,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 1580.158125,
+            "zuschlag": 0.0
+          },
+          {
+            "abschnitte": [
+              [
+                0,
+                1.0,
+                0.0
+              ]
+            ],
+            "erh_jahr": 12,
+            "mp": {
+              "alpha": 0.025,
+              "beta1": 0.025,
+              "gamma1": 0.0,
+              "gamma2": 0.00125,
+              "gamma3": 0.0025,
+              "min_alter_flex": 60,
+              "min_rlz_flex": 5,
+              "n": 13,
+              "policy_fee": 30.0,
+              "ratzu_zw12": 0.05,
+              "ratzu_zw2": 0.02,
+              "ratzu_zw4": 0.03,
+              "sex": "M",
+              "stoab_max": 150.0,
+              "stoab_min": 50.0,
+              "stoab_satz": 0.01,
+              "sum_insured": 1659.16603125,
+              "t": 8,
+              "tafel": "DAV2008_T",
+              "x": 65,
+              "zillmer_dauer": 5,
+              "zins": 0.0175,
+              "zw": 12
+            },
+            "s_bfr": null,
+            "vs": 1659.16603125,
+            "zuschlag": 0.0
+          }
+        ],
+        "grund_mp": {
+          "alpha": 0.025,
+          "beta1": 0.025,
+          "gamma1": 0.0008,
+          "gamma2": 0.00125,
+          "gamma3": 0.0025,
+          "min_alter_flex": 60,
+          "min_rlz_flex": 5,
+          "n": 25,
+          "policy_fee": 30.0,
+          "ratzu_zw12": 0.05,
+          "ratzu_zw2": 0.02,
+          "ratzu_zw4": 0.03,
+          "sex": "M",
+          "stoab_max": 150.0,
+          "stoab_min": 50.0,
+          "stoab_satz": 0.01,
+          "sum_insured": 26000.0,
+          "t": 20,
+          "tafel": "DAV2008_T",
+          "x": 53,
+          "zillmer_dauer": 5,
+          "zins": 0.0175,
+          "zw": 12
+        },
+        "pex_jahr": null,
+        "produkt": "klv",
+        "stoab_je_baustein": false,
+        "tku_umfang": "alle_bausteine"
+      },
+      "vorgang": {
+        "art": "TKU",
+        "erhoehung": null,
+        "reduktion": {
+          "anteil": 0.7,
+          "art": "TKU",
+          "jahr": 13,
+          "verfahren": "teilkuendigung"
+        }
+      }
+    },
+    {
+      "id": "112000350",
+      "monat": 180,
+      "soll": {
+        "C_ak": 0.0,
+        "H": 0.0,
+        "J": 2298.0887261311736,
+        "V_nach": 0.0,
+        "V_vor": -2298.0887261311736
+      },
+      "stand": {
+        "bu_beginn_monat": null,
+        "mp": {
+          "bu_rente": 14900.0,
+          "n": 16,
+          "sex": "F",
+          "tafel_aktiv": "DAV1997_TAA",
+          "tafel_i": "DAV1997_I",
+          "tafel_ri": "DAV1997_RI",
+          "tafel_ti": "DAV1997_TI",
+          "x": 51,
+          "zins": 0.0175,
+          "zuschlag": 0.05
+        },
+        "produkt": "bu",
+        "zustand": "aktiv"
+      },
+      "vorgang": {
+        "art": "TOD",
+        "erhoehung": null,
+        "reduktion": null
+      }
+    },
+    {
+      "id": "112000352",
+      "monat": 180,
+      "soll": {
+        "C_ak": 0.0,
+        "H": 0.0,
+        "J": 0.0,
+        "V_nach": 0.0,
+        "V_vor": 0.0
+      },
+      "stand": {
+        "bu_beginn_monat": null,
+        "mp": {
+          "bu_rente": 19300.0,
+          "n": 15,
+          "sex": "F",
+          "tafel_aktiv": "DAV1997_TAA",
+          "tafel_i": "DAV1997_I",
+          "tafel_ri": "DAV1997_RI",
+          "tafel_ti": "DAV1997_TI",
+          "x": 37,
+          "zins": 0.0175,
+          "zuschlag": 0.05
+        },
+        "produkt": "bu",
+        "zustand": "aktiv"
+      },
+      "vorgang": {
+        "art": "ABL",
+        "erhoehung": null,
+        "reduktion": null
+      }
+    },
+    {
+      "id": "112000355",
+      "monat": 180,
+      "soll": {
+        "C_ak": 0.0,
+        "H": 0.0,
+        "J": 56929.14571401473,
+        "V_nach": 56408.52839658298,
+        "V_vor": -520.6173174317546
+      },
+      "stand": {
+        "bu_beginn_monat": null,
+        "mp": {
+          "bu_rente": 12600.0,
+          "n": 20,
+          "sex": "M",
+          "tafel_aktiv": "DAV1997_TAA",
+          "tafel_i": "DAV1997_I",
+          "tafel_ri": "DAV1997_RI",
+          "tafel_ti": "DAV1997_TI",
+          "x": 37,
+          "zins": 0.0175,
+          "zuschlag": 0.05
+        },
+        "produkt": "bu",
+        "zustand": "aktiv"
+      },
+      "vorgang": {
+        "art": "INV",
+        "erhoehung": null,
+        "reduktion": null
+      }
+    },
+    {
+      "id": "122000012",
+      "monat": 120,
+      "soll": {
+        "C_ak": 0.0,
+        "H": 0.0,
+        "J": -107321.6409757353,
+        "V_nach": 122.50509034261631,
+        "V_vor": 107444.14606607791
+      },
+      "stand": {
+        "bu_beginn_monat": 60,
+        "mp": {
+          "bu_rente": 11900.0,
+          "n": 20,
+          "sex": "F",
+          "tafel_aktiv": "DAV1997_TAA",
+          "tafel_i": "DAV1997_I",
+          "tafel_ri": "DAV1997_RI",
+          "tafel_ti": "DAV1997_TI",
+          "x": 37,
+          "zins": 0.009,
+          "zuschlag": 0.05
+        },
+        "produkt": "bu",
+        "zustand": "bu"
+      },
+      "vorgang": {
+        "art": "REA",
+        "erhoehung": null,
+        "reduktion": null
+      }
+    }
+  ]
+}

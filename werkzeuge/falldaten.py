@@ -685,9 +685,9 @@ def kernstand(fall: Path) -> Optional[Dict[str, Any]]:
     zuletzt abgenommenen Kernstand geaendert hat, und was die Zeichnung
     NICHT deckt (ADR-018, Nachtrag 2026-10-01).
 
-    Die Regression steht hier so, wie der Beleg sie fuehrt — als benannte
-    Ausnahme, solange das Werkzeug fehlt, woertlich aus
-    ``models.kernabnahme``; nie als Urteil.
+    Die historische Ausnahme bleibt woertlich erkennbar. Ein neuer Beleg
+    zeigt Vertrags-/Punktmenge und Unterschiede; die Darstellung faellt
+    selbst kein Abnahmeurteil.
     """
     from rechner_pipeline.models import kernabnahme as ka
 
@@ -704,8 +704,10 @@ def kernstand(fall: Path) -> Optional[Dict[str, Any]]:
         regression = ka.ANZEIGE_REGRESSION
     elif isinstance(r, dict):
         regression = (f"Regression: {r.get('vertraege_geprueft')} von "
-                      f"{r.get('vertraege_gesamt')} Vertraegen durchgerechnet, "
-                      f"{len(r.get('abweichungen') or [])} Abweichung(en)")
+                      f"{r.get('vertraege_gesamt')} Bestand/Police-Paaren durchgerechnet, "
+                      f"{r.get('punkte_geprueft')} Punkte, "
+                      f"{len(r.get('abweichungen') or [])} Abweichung(en), "
+                      f"groesste numerische Abweichung {r.get('groesste_abweichung')}")
     else:
         regression = "Regression: kein Beleg"
     return {

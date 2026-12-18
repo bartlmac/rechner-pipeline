@@ -8,12 +8,12 @@
 # Ein Fall, der das Zielsystem geaendert hat, braucht zwei Staende des
 # Codebaums: Die Linie der Welt wird auf dem Stand abgenommen, den der Fall
 # vorgefunden hat; nachgefahren wird auf dem Stand, den er hinterlassen hat —
-# dem Stand dieses Baums. Den ersten nennt das Paket (Datei STAND, Zeile
+# dem Nachfahrcommit des Pakets. Beide nennt das Paket (Datei STAND, Zeilen
 # VOR=<commit>; paket_bauen.sh liest ihn aus der Linie des festgehaltenen
 # Falls). Das Skript legt ihn als eigenen Baum in die Welt (<welt>/baum-vor,
 # ein Klon dieses Baums auf dem Commit), stellt die Welt darauf auf
 # (welt_aufstellen.sh) und faehrt danach das Paket auf diesem Baum nach
-# (fall_nachfahren.sh).
+# (fall_nachfahren.sh) im getrennten Baum <welt>/baum-nach.
 #
 # Wiederholbar: Steht die Welt schon (welt_aufstellen.sh hat "WELT STEHT"
 # protokolliert), faehrt derselbe Aufruf nur noch das Paket weiter, hinter dem letzten
@@ -45,11 +45,14 @@ WELT="$(realpath -m "$WELT")"; PAKET="$(realpath -m "$PAKET")"
 BAUM="$(realpath -m "${BAUM:-$HIER/../..}")"
 PY="${PYTHON:-$BAUM/.venv/bin/python}"
 VORBAUM="$WELT/baum-vor"
+NACHBAUM="$WELT/baum-nach"
 [ -d "$BAUM/src/rechner_pipeline" ] || halt "$BAUM ist kein Codebaum dieses Repositorys"
 [ -x "$PY" ] || halt "Interpreter $PY fehlt — die Umgebung des Baums einrichten oder PYTHON setzen"
 [ -f "$PAKET/rezept.sh" ] && [ -f "$PAKET/SHA256SUMS" ] || halt "$PAKET ist kein Paket"
 [ -z "$(git -C "$BAUM" status --porcelain)" ] || halt "der Codebaum $BAUM ist nicht sauber"
 case "$WELT/" in "$BAUM"/*) halt "die Welt liegt nicht im Codebaum" ;; esac
+bindung="$(PYTHONPATH="$HIER/../../src" "$PY" "$HIER/paketstand.py" "$PAKET" --baum "$BAUM")" || exit 2
+read -r VOR NACH KERNSTAND_SHA256 PAKET_SHA <<< "$bindung"
 
 # Eine Welt steht, wenn welt_aufstellen.sh sein letztes Wort geschrieben hat:
 # Die vier Erstabnahmen allein genuegen nicht — nach der letzten wird noch der
@@ -57,22 +60,27 @@ case "$WELT/" in "$BAUM"/*) halt "die Welt liegt nicht im Codebaum" ;; esac
 steht() { grep -q '^WELT STEHT: ' "$WELT/aufstellen.log" 2>/dev/null; }
 
 if steht; then
+  [ -f "$WELT/nachfahrbindung" ] && [ "$(cat "$WELT/nachfahrbindung")" = "$PAKET_SHA $VOR $NACH $KERNSTAND_SHA256" ] \
+    || halt "die stehende Welt gehoert zu einer anderen Paketbindung"
+  PYTHONPATH="$HIER/../../src" "$PY" "$HIER/paketstand.py" "$PAKET" --baum "$BAUM" --laufbaum "$NACHBAUM" --vorbaum "$VORBAUM" >/dev/null || exit 2
+  [ "$(git -C "$VORBAUM" rev-parse HEAD)" = "$VOR" ] && [ -z "$(git -C "$VORBAUM" status --porcelain)" ] \
+    || halt "der Vorbaum der Welt wurde veraendert"
+  PAKET="$(PYTHONPATH="$HIER/../../src" "$PY" "$HIER/paketstand.py" "$PAKET" --baum "$BAUM" --einfrieren "$WELT" --paket-sha256 "$PAKET_SHA")" || exit 2
   echo "Die Welt $WELT steht schon — das Paket wird weitergefahren."
 else
   [ ! -e "$WELT" ] || halt "$WELT liegt schon, ist aber keine aufgestellte Welt — ansehen; fuer einen neuen Versuch ein anderes Verzeichnis nennen"
-  VOR="$(sed -n 's/^VOR=\([0-9a-f]\{40\}\)$/\1/p' "$PAKET/STAND" 2>/dev/null | head -1)"
-  [ -n "$VOR" ] || halt "das Paket nennt den Stand nicht, auf dem die Linie seines Falls abgenommen wurde ($PAKET/STAND, Zeile VOR=<commit>) — die Welt von Hand aufstellen (welt_aufstellen.sh), dann fall_nachfahren.sh"
-  git -C "$BAUM" cat-file -e "$VOR^{commit}" 2>/dev/null \
-    || halt "den Stand $VOR des Pakets kennt dieser Codebaum nicht — das Paket gehoert zu einer anderen Geschichte des Repositorys"
-  git -C "$BAUM" merge-base --is-ancestor "$VOR" HEAD \
-    || halt "der Stand $VOR des Pakets ist kein Vorfahr dieses Baums — nachgefahren wird auf einem Stand, der aus ihm hervorgegangen ist"
   mkdir -p "$WELT" || exit 1
+  # Stand und Rezept stammen vor dem ersten Weltkommando aus derselben Kopie.
+  PAKET="$(PYTHONPATH="$HIER/../../src" "$PY" "$HIER/paketstand.py" "$PAKET" --baum "$BAUM" --einfrieren "$WELT" --paket-sha256 "$PAKET_SHA")" || exit 2
   git clone --quiet --no-checkout "$BAUM" "$VORBAUM" && git -C "$VORBAUM" checkout --quiet -b vor-dem-fall "$VOR" \
     || halt "der Baum auf dem Stand vor dem Fall liess sich nicht anlegen ($VORBAUM)"
   echo "Stand vor dem Fall: ${VOR:0:12} als eigener Baum unter $VORBAUM"
+  git clone --quiet --no-checkout "$BAUM" "$NACHBAUM" && git -C "$NACHBAUM" checkout --quiet --detach "$NACH" \
+    || halt "der Baum auf dem Nachfahrstand liess sich nicht anlegen ($NACHBAUM)"
+  printf '%s %s %s %s\n' "$PAKET_SHA" "$VOR" "$NACH" "$KERNSTAND_SHA256" > "$WELT/nachfahrbindung" || exit 1
   BAUM="$VORBAUM" PYTHON="$PY" SCHLUESSEL="${SCHLUESSEL:-$HOME/.plv-schluessel/$(basename "$WELT")}" \
-    bash "$HIER/welt_aufstellen.sh" "$WELT" || exit 1
+    bash "$NACHBAUM/werkzeuge/welt/welt_aufstellen.sh" "$WELT" || exit 1
 fi
 
-echo "Stand des Falls: $(git -C "$BAUM" rev-parse --short=12 HEAD) ($BAUM)"
-BAUM="$BAUM" PYTHON="$PY" exec bash "$HIER/fall_nachfahren.sh" "$WELT" "$PAKET" "${HALT_BEI[@]}"
+echo "Stand des Falls: $NACH ($NACHBAUM)"
+BAUM="$NACHBAUM" PYTHON="$PY" exec bash "$HIER/fall_nachfahren.sh" "$WELT" "$PAKET" "${HALT_BEI[@]}"

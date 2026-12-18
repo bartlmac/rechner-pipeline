@@ -77,7 +77,9 @@ from tests.freigabe_testschluessel import (
 )
 from tests.test_betrieb_uebernahme import STICHTAG, _fall, _mit_config
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
+from tests.kernregression_testhelfer import pruefbaum
+
+REPO_ROOT = pruefbaum(Path(__file__).resolve().parents[1])
 SRC = REPO_ROOT / "src" / "rechner_pipeline"
 TESTS = REPO_ROOT / "tests"
 

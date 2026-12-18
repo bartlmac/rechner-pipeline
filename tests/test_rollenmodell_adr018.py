@@ -26,7 +26,9 @@ from tests.e2e_fixture import bereite_pk1_fall
 from tests.zeichnung_fixture import linie_args, AGENT, VA, auftrag_args, ordnung_schreiben, schluessel_anlegen
 from tests.zeichnung_fixture import VORSTAND_SCHLUESSEL_DATEI
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
+from tests.kernregression_testhelfer import pruefbaum
+
+REPO_ROOT = pruefbaum(Path(__file__).resolve().parents[1])
 
 
 @pytest.fixture()

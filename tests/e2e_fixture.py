@@ -31,7 +31,9 @@ from rechner_pipeline.quellen.vorverdichtung import verzeichnis_der_generation
 from rechner_pipeline.spez.erzeugen import baue_spez
 from rechner_pipeline.spez.validierung import speichere_spez
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
+from tests.kernregression_testhelfer import pruefbaum
+
+REPO_ROOT = pruefbaum(Path(__file__).resolve().parents[1])
 FIXTURE_PFAD = REPO_ROOT / "tests" / "fixtures" / "pk1_am4_minimal" / "fixture.json"
 O3_GENERATION = "klv/tg2012"
 

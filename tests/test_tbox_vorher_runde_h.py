@@ -32,7 +32,9 @@ from rechner_pipeline.ontologie import tbox
 from tests.test_erstabnahme_linie import _fall_mit_linie, _zeichne_in_linie
 from tests.zeichnung_fixture import annahme_args
 
-REPO = Path(__file__).resolve().parents[1]
+from tests.kernregression_testhelfer import pruefbaum
+
+REPO = pruefbaum(Path(__file__).resolve().parents[1])
 
 
 def _vorlage(fall: Path, vorher_linie: Path):

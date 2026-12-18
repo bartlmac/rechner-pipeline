@@ -212,7 +212,7 @@ class Barwertpaesse:
         Bis Kern 3.17.0 fiel er dort auf 1.0 zurueck: Ein herabgesetzter
         Baustein, der kuerzer laeuft als die Zillmerdauer, trug am Jahrestag
         ``n`` den Rest ungekuerzt, und der Rueckkaufswert des letzten
-        Vertragsjahres lag zu hoch (Pruefrunde G, Fund G01; Tarifplan KLV 7.1:
+        Vertragsjahres lag zu hoch (Tarifplan KLV 7.1:
         der fortgefuehrte Teil traegt ``c`` des Rests an JEDEM Jahrestag).
         Ein leeres Profil ist der unveraenderte Vertrag (Faktor 1.0)."""
         if not self.ak or a < 0:

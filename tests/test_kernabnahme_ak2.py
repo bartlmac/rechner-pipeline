@@ -49,7 +49,9 @@ from rechner_pipeline.models import standabnahme as sa
 from rechner_pipeline.models.belegrollen import belegrollen
 from tests.zeichnung_fixture import RECHENKERN, annahme_args, zeichne_kernstand
 
-REPO = Path(__file__).resolve().parents[1]
+from tests.kernregression_testhelfer import pruefbaum
+
+REPO = pruefbaum(Path(__file__).resolve().parents[1])
 SRC = REPO / "src" / "rechner_pipeline"
 
 #: Woerter, mit denen ein Artefakt eine Regression als gelaufen ausgaebe.
@@ -140,8 +142,7 @@ def test_a_m4_ohne_a_k2_wird_verweigert_und_mit_a_k2_angenommen(tmp_path):
     assert am4["pflichtbelege"]["kernstand"] == [ak2.summary["snapshot_sha256"]]
     eintrag = am4["standabnahmen"]["kernstand"]
     assert eintrag["weg"] == sa.ABNAHME_IM_FALL
-    assert eintrag["anzeige"] == (sa.anzeige_im_fall("A-K2", ak2.summary["snapshot_sha256"])
-                                  + "; " + ka.ANZEIGE_REGRESSION)
+    assert eintrag["anzeige"] == sa.anzeige_im_fall("A-K2", ak2.summary["snapshot_sha256"])
     assert mit.summary["standabnahmen"] == am4["standabnahmen"]
     # Der T-Box-Stand: die A-O1-Annahme, die die Fall-Fixture zeichnet
     # (zeichne_tboxstand); die Basislinie (Weg c) ist mit der Erstabnahme
@@ -207,7 +208,7 @@ def test_a_m4_haelt_die_gepinnten_belege_gegen_den_festen_ort(tmp_path):
         "--begruendung", "eine andere Vorlage"]).exit_code == 0
     am4 = _am4(fall)
     assert am4.exit_code != 0
-    assert "nicht die Fassung, die A-K2 pinnt" in am4.errors[0]["message"], am4.errors
+    assert "Laufledger bindet andere Eingaben: abgeleitet/kern/aenderung.json" in am4.errors[0]["message"], am4.errors
 
 
 # --------------------------------------------------------------------------- #
@@ -215,7 +216,9 @@ def test_a_m4_haelt_die_gepinnten_belege_gegen_den_festen_ort(tmp_path):
 # --------------------------------------------------------------------------- #
 
 
-def test_a_k2_fuehrt_die_ausnahme_woertlich_in_beleg_sicht_snapshot_und_ledger(tmp_path):
+def test_historische_ausnahme_bleibt_woertlich_in_beleg_sicht_snapshot_und_ledger(tmp_path, monkeypatch):
+    # Nur die fruehere Regel fuer die historische Darstellungsprobe.
+    monkeypatch.setattr(ka, "REGRESSION_AUSNAHME_ERLAUBT", True)
     fall = _tariffall(tmp_path)
     ergebnis = zeichne_kernstand(fall, REPO)
     regression = json.loads((fall / ka.REGRESSION_RELATIV).read_text(encoding="utf-8"))
@@ -256,13 +259,14 @@ def _regressionstexte(fall: Path, ak2, am4) -> dict:
     }
 
 
-def test_kein_artefakt_der_kette_nennt_die_regression_bestanden(tmp_path):
+def test_kein_artefakt_der_historischen_ausnahmekette_nennt_die_regression_bestanden(tmp_path, monkeypatch):
     """(a) des Auftrags: Die Ausnahme ist kein Ergebnis — nirgends.
 
     Positivkontrolle: Der Detektor findet das Wort in einem Text, der die
     Regression als bestanden fuehrte."""
     assert ERGEBNISWORTE.search('{"regression": "bestanden"}')
     assert ERGEBNISWORTE.search("Regression: ok")
+    monkeypatch.setattr(ka, "REGRESSION_AUSNAHME_ERLAUBT", True)
     fall = _tariffall(tmp_path)
     ak2 = zeichne_kernstand(fall, REPO)
     am4 = _am4(fall)
@@ -292,7 +296,8 @@ def _belege(tmp_path: Path):
     ({"grundlage": "keine"}, "grundlage muss"),
     ({"kern_sha256": "e" * 64}, "anderen Uebergang"),
 ])
-def test_die_ausnahme_nimmt_nichts_anderes_unvollstaendiges_an(tmp_path, abweichend, erwartet):
+def test_historische_ausnahme_nimmt_nichts_anderes_unvollstaendiges_an(tmp_path, monkeypatch, abweichend, erwartet):
+    monkeypatch.setattr(ka, "REGRESSION_AUSNAHME_ERLAUBT", True)
     fall, aenderung = _belege(tmp_path)
     daten = {**kernstand_belegen.regressionsausnahme(aenderung), **abweichend}
     pfad = fall / ka.REGRESSION_RELATIV
@@ -310,6 +315,7 @@ def test_ohne_die_konstante_nimmt_weder_a_k2_noch_a_m4_die_ausnahme_an(tmp_path,
 
     Mutationsprobe: in _pruefe_regressionsausnahme die Abfrage der Konstante
     entfernen -> beide Annahmen gehen durch -> rot."""
+    monkeypatch.setattr(ka, "REGRESSION_AUSNAHME_ERLAUBT", True)
     fall = _tariffall(tmp_path)
     zeichne_kernstand(fall, REPO)
     monkeypatch.setattr(ka, "REGRESSION_AUSNAHME_ERLAUBT", False)
@@ -332,7 +338,7 @@ def _echte_regression(aenderung: dict, **abweichend) -> dict:
     return daten
 
 
-def test_solange_es_kein_werkzeug_gibt_ist_jedes_ergebnis_eine_behauptung(tmp_path):
+def test_historische_regel_ohne_werkzeug_verweigert_ergebnisbehauptungen(tmp_path, monkeypatch):
     """Pruefrunde G (G10, als Haertung gebaut; Entscheid des Maintainers):
     Bis zu ihrem Werkzeug ist die Regression eine benannte AUSNAHME, nie
     "bestanden". Ein handgeschriebener Ergebnis-Beleg — formal stimmig,
@@ -342,7 +348,7 @@ def test_solange_es_kein_werkzeug_gibt_ist_jedes_ergebnis_eine_behauptung(tmp_pa
 
     Rot vor dem Fix: ``[]``. Mutationsprobe: die Abfrage der Konstante im
     Ergebnis-Zweig von ``pruefe_kernregression`` entfernen -> rot."""
-    assert ka.REGRESSION_AUSNAHME_ERLAUBT is True
+    monkeypatch.setattr(ka, "REGRESSION_AUSNAHME_ERLAUBT", True)
     fall, aenderung = _belege(tmp_path)
     sauber = {**aenderung, "git": {**aenderung["git"], "dirty": "nein"}}
     pfad = fall / ka.REGRESSION_RELATIV
@@ -356,22 +362,19 @@ def test_solange_es_kein_werkzeug_gibt_ist_jedes_ergebnis_eine_behauptung(tmp_pa
     assert pruefe_kernregression(pfad, fall, aenderung=aenderung) == []
 
 
-def test_ein_echter_regressionsbeleg_wird_nach_der_alten_regel_geprueft(tmp_path, monkeypatch):
-    """(c) des Auftrags: Stichprobe, Bindung, sauberer Arbeitsbaum. Der
-    Ergebnis-Zweig gilt erst, wenn die Konstante kippt (es ein Werkzeug
-    gibt) — der Test stellt sie ausdruecklich um (Pruefrunde G, G10)."""
-    monkeypatch.setattr(ka, "REGRESSION_AUSNAHME_ERLAUBT", False)
+def test_zaehler_und_formal_richtige_differenzen_allein_sind_keine_regression(tmp_path):
+    """Die fruehere Zaehlerpruefung ersetzt keinen echten Lauf."""
+    assert ka.REGRESSION_AUSNAHME_ERLAUBT is False
     fall, aenderung = _belege(tmp_path)
     sauber = {**aenderung, "git": {**aenderung["git"], "dirty": "nein"}}
     pfad = fall / ka.REGRESSION_RELATIV
     pfad.write_text(json.dumps(_echte_regression(sauber)), encoding="utf-8")
-    assert pruefe_kernregression(pfad, fall, aenderung=sauber) == []
+    assert pruefe_kernregression(pfad, fall, aenderung=sauber, repo_root=REPO)
     pfad.write_text(json.dumps(_echte_regression(sauber, vertraege_geprueft=2)), encoding="utf-8")
-    assert any("Stichprobe" in f for f in pruefe_kernregression(pfad, fall, aenderung=sauber))
+    assert pruefe_kernregression(pfad, fall, aenderung=sauber, repo_root=REPO)
     schmutzig = {**aenderung, "git": {**aenderung["git"], "dirty": "ja"}}
     pfad.write_text(json.dumps(_echte_regression(schmutzig)), encoding="utf-8")
-    assert any("nicht reproduzierbar" in f
-               for f in pruefe_kernregression(pfad, fall, aenderung=schmutzig))
+    assert pruefe_kernregression(pfad, fall, aenderung=schmutzig, repo_root=REPO)
     assert ka.ausnahmen_fuer(_echte_regression(sauber)) == {}
 
 
@@ -443,8 +446,9 @@ def test_waechter_ein_produzent_laesst_die_ausnahme_nicht_stehen():
 
 def test_waechter_stand_heute():
     """Messung des Stands, damit die beiden Waechter nicht leer laufen."""
-    assert ka.REGRESSION_AUSNAHME_ERLAUBT is True
-    assert _regressionsproduzenten(SRC) == set()
+    assert ka.REGRESSION_AUSNAHME_ERLAUBT is False
+    assert _regressionsproduzenten(SRC) == {"qa/kernregression.py"}
+    assert (SRC / "gates/kernregression_lauf.py").is_file()
 
 
 # --------------------------------------------------------------------------- #
@@ -630,9 +634,10 @@ def test_die_darstellung_verlangt_jeden_entscheid_den_a_m4_verlangt():
     assert falldaten.erwartete_entscheide(None) == falldaten.erwartete_entscheide("bestand")
 
 
-def test_die_darstellung_zeigt_den_stand_des_falls(tmp_path):
+def test_die_darstellung_zeigt_den_historischen_stand_des_falls(tmp_path, monkeypatch):
     """Fallbericht und Modell fuehren je Gegenstand die Anzeige des
     A-M4-Snapshots woertlich."""
+    monkeypatch.setattr(ka, "REGRESSION_AUSNAHME_ERLAUBT", True)
     fall = _tariffall(tmp_path)
     zeichne_kernstand(fall, REPO)
     assert _am4(fall).exit_code == 0
@@ -648,7 +653,8 @@ def test_die_darstellung_zeigt_den_stand_des_falls(tmp_path):
     assert "A-O1" in html and erwartet in html and ka.ANZEIGE_REGRESSION in html
 
 
-def test_die_darstellung_fuehrt_die_ausnahme_woertlich(tmp_path):
+def test_die_darstellung_fuehrt_die_historische_ausnahme_woertlich(tmp_path, monkeypatch):
+    monkeypatch.setattr(ka, "REGRESSION_AUSNAHME_ERLAUBT", True)
     fall = _tariffall(tmp_path)
     zeichne_kernstand(fall, REPO)
     falldaten = _werkzeug("falldaten")

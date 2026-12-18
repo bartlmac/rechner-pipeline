@@ -777,6 +777,27 @@ INVENTAR = {
     "gates/migrationssuite_lauf.py": (1, 9, 0),
     "kern/beitragsreduktion.py": (1, 0, 0),
     "kern/korrekturschicht.py": (1, 0, 0),
+    # BU-Zerlegung: terminale Vorfälle des Produkts (Endzustand tot).
+    # Die Menge deckt sämtliche gemessenen terminalen Produktfälle ab;
+    # wächst sie, müssen Dispatch und Ratsche in test_zerlegung_vorfaelle
+    # gemeinsam den neuen Endzustand und seine fehlende Folgerate belegen.
+    "kern/produkte/bu_zerlegung.py": (1, 0, 0),
+    # Frühe Eingangsprüfung: je Produkt genau die ausführbaren Vorfallarten.
+    # Die Ratsche test_eingangsarten_sind_genau_die_erfolgreich_ausgefuehrten_vorfallarten
+    # vergleicht beide Mengen mit positiv ausgeführten Dispatches. Bei einer
+    # neuen Art müssen Eingang, Produktanschluss und Positivfälle gemeinsam wachsen.
+    "kern/zerlegung_eingaben.py": (2, 0, 0),
+    # KLV-Zerlegung: terminale Vorfälle, Reduktionsvorgänge, bausteinweise
+    # Endleistungen und gemeinsame Rückkaufszahlungen sind vier vollständige
+    # Verhaltensklassen. Die Zerlegungstests leiten sie aus ausgeführten
+    # Vorfällen und Messreferenzen ab. Bei Wachstum fehlt sonst ein Dispatch,
+    # eine lokale Auszahlung oder deren Zuordnung zum richtigen Baustein.
+    "kern/produkte/klv_zerlegung.py": (4, 1, 0),
+    # Zerlegungsfassade: sämtliche Vorfälle mit Reduktions-Zusatzdaten.
+    # Die Produktanschlüsse bestimmen die Menge durch erfolgreiche Aufrufe;
+    # ein neuer solcher Vorfall wird sonst vor dem Produktdispatch abgewiesen.
+    # test_zerlegung_vorfaelle hält diese Wache gegen das Produktverhalten.
+    "kern/zerlegung.py": (1, 0, 0),
     "models/bestand.py": (12, 2, 14),
     # T-Box 0.2.0 (Entwurf, ADR-024): der Katalog der Geschaeftsvorfaelle und
     # die Vertrags-/Migrationsvokabeln SPIEGELN die Mengen des Datenmodells;

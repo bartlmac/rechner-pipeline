@@ -1,0 +1,348 @@
+{
+  "faelle": [
+    {
+      "abgedeckt": true,
+      "art": "intervall",
+      "fall": "I00-62000004-j14",
+      "werte": {
+        "C": 162.0675,
+        "Hv": 0,
+        "P": 0,
+        "R": 0,
+        "V0": 127586.14612407854,
+        "V1": 129654,
+        "Z": 2229.9213759213794
+      }
+    },
+    {
+      "abgedeckt": true,
+      "art": "intervall",
+      "fall": "I01-62000024-j14",
+      "werte": {
+        "C": 354.5027968382186,
+        "Hv": 0,
+        "P": 2192.4391557350577,
+        "R": 174.5205836506223,
+        "V0": 20073.739528252867,
+        "V1": 22120.60963152423,
+        "Z": 383.4543280251208
+      }
+    },
+    {
+      "abgedeckt": true,
+      "art": "intervall",
+      "fall": "I02-62000027-j14",
+      "werte": {
+        "C": 613.384303270594,
+        "Hv": 0,
+        "P": 7160.0787703402175,
+        "R": 590.2305830868473,
+        "V0": 80544.93581316377,
+        "V1": 88025.50322705062,
+        "Z": 1524.103529904084
+      }
+    },
+    {
+      "abgedeckt": true,
+      "art": "intervall",
+      "fall": "I03-62000027-j15",
+      "werte": {
+        "C": 718.079496028589,
+        "Hv": 0,
+        "P": 8572.961471080847,
+        "R": 629.2300706370729,
+        "V0": 87857.78687987335,
+        "V1": 96758.41048924983,
+        "Z": 1674.9717049611986
+      }
+    },
+    {
+      "abgedeckt": false,
+      "art": "intervall",
+      "fall": "I04-62000073-j14",
+      "grund": "Herabsetzung/Teilkuendigung in den Abschnitten oder Zuschlag eines Bausteins"
+    },
+    {
+      "abgedeckt": false,
+      "art": "intervall",
+      "fall": "I05-62000084-j13",
+      "grund": "Herabsetzung/Teilkuendigung in den Abschnitten oder Zuschlag eines Bausteins"
+    },
+    {
+      "abgedeckt": false,
+      "art": "intervall",
+      "fall": "I06-62000084-j14",
+      "grund": "Herabsetzung/Teilkuendigung in den Abschnitten oder Zuschlag eines Bausteins"
+    },
+    {
+      "abgedeckt": true,
+      "art": "intervall",
+      "fall": "I07-62000138-j13",
+      "werte": {
+        "C": 1266.8783688542112,
+        "Hv": 0,
+        "P": 13604.19716395894,
+        "R": 185.81438011743145,
+        "V0": 111012.1609983983,
+        "V1": 125322.2813097719,
+        "Z": 2158.6158963863036
+      }
+    },
+    {
+      "abgedeckt": false,
+      "art": "intervall",
+      "fall": "I08-62000138-j14",
+      "grund": "Herabsetzung/Teilkuendigung in den Abschnitten oder Zuschlag eines Bausteins"
+    },
+    {
+      "abgedeckt": true,
+      "art": "intervall",
+      "fall": "I09-62000178-j12",
+      "werte": {
+        "C": 397.6766624323342,
+        "Hv": 0,
+        "P": 2409.7732740526812,
+        "R": 333.2488060427062,
+        "V0": 15167.122835188262,
+        "V1": 17146.606981085097,
+        "Z": 300.6363403191505
+      }
+    },
+    {
+      "abgedeckt": true,
+      "art": "intervall",
+      "fall": "I10-62000178-j13",
+      "werte": {
+        "C": 344.5236637026346,
+        "Hv": 0,
+        "P": 1752.9912918368764,
+        "R": 238.36014679484882,
+        "V0": 12002.624886759493,
+        "V1": 13407.42648710955,
+        "Z": 234.6941190106411
+      }
+    },
+    {
+      "abgedeckt": true,
+      "art": "intervall",
+      "fall": "I11-112000350-j14",
+      "werte": {
+        "C": 114.904436306559,
+        "Hv": 0,
+        "P": 2412.99316243773,
+        "R": 1082.07856958101,
+        "V0": -3493.18470308465,
+        "V1": -2298.08872613117,
+        "Z": -20.9141795966859
+      }
+    },
+    {
+      "abgedeckt": true,
+      "art": "intervall",
+      "fall": "I12-112000351-j14",
+      "werte": {
+        "C": 0,
+        "Hv": 11400,
+        "P": 0,
+        "R": -1456.44789026672,
+        "V0": 115700.831543497,
+        "V1": 107582.543985775,
+        "Z": 1825.2645520112
+      }
+    },
+    {
+      "abgedeckt": true,
+      "art": "intervall",
+      "fall": "I13-112000351-j15",
+      "werte": {
+        "C": 0,
+        "Hv": 11400,
+        "P": 0,
+        "R": -1359.74067238042,
+        "V0": 107582.543985775,
+        "V1": 99225.4791779068,
+        "Z": 1683.19451975107
+      }
+    },
+    {
+      "abgedeckt": true,
+      "art": "intervall",
+      "fall": "I14-112000352-j14",
+      "werte": {
+        "C": 22.7941031885636,
+        "Hv": 0,
+        "P": 478.676166959836,
+        "R": 0,
+        "V0": -455.882063771272,
+        "V1": 0,
+        "Z": 0
+      }
+    },
+    {
+      "abgedeckt": true,
+      "art": "intervall",
+      "fall": "I15-112000355-j14",
+      "werte": {
+        "C": 21.9164901578357,
+        "Hv": 0,
+        "P": 460.246293314548,
+        "R": 544.763555306117,
+        "V0": -414.598856842843,
+        "V1": -520.617317431754,
+        "Z": 0.415291560492716
+      }
+    },
+    {
+      "abgedeckt": true,
+      "art": "intervall",
+      "fall": "I16-112000355-j15",
+      "werte": {
+        "C": 0,
+        "Hv": 12600,
+        "P": 0,
+        "R": -2177.92456438181,
+        "V0": 56408.528396583,
+        "V1": 46753.102207905,
+        "Z": 766.649246940202
+      }
+    },
+    {
+      "abgedeckt": true,
+      "art": "intervall",
+      "fall": "I17-122000012-j9",
+      "werte": {
+        "C": 0,
+        "Hv": 11900,
+        "P": 0,
+        "R": -2825.9312762567,
+        "V0": 115585.04934571,
+        "V1": 107444.146066078,
+        "Z": 933.165444111388
+      }
+    },
+    {
+      "abgedeckt": true,
+      "art": "intervall",
+      "fall": "I18-122000012-j10",
+      "werte": {
+        "C": 25.2851223057646,
+        "Hv": 0,
+        "P": 530.987568421056,
+        "R": 650.116224857945,
+        "V0": 122.505090342616,
+        "V1": -16.2548205719158,
+        "Z": 5.65386782812117
+      }
+    },
+    {
+      "abgedeckt": true,
+      "art": "vorfall",
+      "fall": "V00-62000004-ABL-m180",
+      "werte": {
+        "C_ak": 0,
+        "H": 129654,
+        "J": 0,
+        "V_nach": 0,
+        "V_vor": 129654
+      }
+    },
+    {
+      "abgedeckt": true,
+      "art": "vorfall",
+      "fall": "V01-62000024-TOD-m180",
+      "werte": {
+        "J": 13615.274118475765
+      }
+    },
+    {
+      "abgedeckt": false,
+      "art": "vorfall",
+      "fall": "V02-62000027-ERH-m180",
+      "grund": "Erhoehung als Vorfall nicht gebaut"
+    },
+    {
+      "abgedeckt": false,
+      "art": "vorfall",
+      "fall": "V03-62000073-STO-m180",
+      "grund": "Rueckkauf/Stornoabzug nicht gebaut"
+    },
+    {
+      "abgedeckt": false,
+      "art": "vorfall",
+      "fall": "V04-62000084-PEX-m168",
+      "grund": "Herabsetzung/Teilkuendigung in den Abschnitten oder Zuschlag eines Bausteins"
+    },
+    {
+      "abgedeckt": false,
+      "art": "vorfall",
+      "fall": "V05-62000138-RED-m168",
+      "grund": "Herabsetzung nicht gebaut"
+    },
+    {
+      "abgedeckt": false,
+      "art": "vorfall",
+      "fall": "V06-62000178-TKU-m156",
+      "grund": "Teilkuendigung nicht gebaut"
+    },
+    {
+      "abgedeckt": true,
+      "art": "vorfall",
+      "fall": "V07-112000350-TOD-m180",
+      "werte": {
+        "J": 2298.08872613117
+      }
+    },
+    {
+      "abgedeckt": true,
+      "art": "vorfall",
+      "fall": "V08-112000352-ABL-m180",
+      "werte": {
+        "C_ak": 0,
+        "H": 0,
+        "J": 0,
+        "V_nach": 0,
+        "V_vor": 0
+      }
+    },
+    {
+      "abgedeckt": true,
+      "art": "vorfall",
+      "fall": "V09-112000355-INV-m180",
+      "werte": {
+        "C_ak": 0,
+        "H": 0,
+        "J": 56929.1457140147,
+        "V_nach": 56408.528396583,
+        "V_vor": -520.617317431754
+      }
+    },
+    {
+      "abgedeckt": true,
+      "art": "vorfall",
+      "fall": "V10-122000012-REA-m120",
+      "werte": {
+        "C_ak": 0,
+        "H": 0,
+        "J": -107321.640975735,
+        "V_nach": 122.505090342616,
+        "V_vor": 107444.146066078
+      }
+    }
+  ],
+  "herkunft": {
+    "datum": "2026-12-03",
+    "eingaben_datei": "zerlegung_abnahmefaelle.json",
+    "eingaben_sha256": "e3988eec9239a51fd35b913e332df3e6ff97a5beb5ab87263419385a793afcad",
+    "ergebnisquelle": "plv/mathematik/referenzrechner/referenzrechner-beitragszerlegung.xlsx",
+    "ergebnisquelle_sha256": "2664f97568fcea27a3631fd0702fb4f1e266d54a16838038abeddbf11c240107",
+    "excel_datei": "referenzrechner-beitragszerlegung.xlsx",
+    "excel_sha256": "2664f97568fcea27a3631fd0702fb4f1e266d54a16838038abeddbf11c240107",
+    "neuberechnung": "LibreOffice headless",
+    "wertfeld": "faelle[].werte"
+  },
+  "schema_version": 1,
+  "toleranz": {
+    "absolut_eur": 1e-06,
+    "relativ": 1e-09
+  }
+}

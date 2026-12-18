@@ -27,7 +27,8 @@ from typing import Tuple
 #: Verankerungsrolle als vorgezogenes Stueck von Stufe 3; 0.5.0 die
 #: Bestandsdateien und Laufmanifeste der Stufe 3; 0.6.0 die
 #: Bestandspruefung der Stufe 4.
-VERTRAG_VERSION = "0.6.0"
+#: 0.7.0 ergaenzt die Stichtagssicht fuer das unabhaengige Regressionsinventar.
+VERTRAG_VERSION = "0.7.0"
 
 
 def zerlege(version: str) -> Tuple[int, int, int]:

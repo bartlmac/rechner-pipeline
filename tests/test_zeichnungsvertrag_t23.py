@@ -40,7 +40,9 @@ from tests.e2e_fixture import bereite_pk1_fall
 from tests.test_kette_und_vorbedingungen import fall_mit_fragmenten, merge_cli  # noqa: F401
 from tests.zeichnung_fixture import VA, auftrag_args, ordnung_schreiben, schluessel_anlegen
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
+from tests.kernregression_testhelfer import pruefbaum
+
+REPO_ROOT = pruefbaum(Path(__file__).resolve().parents[1])
 SHA = "a" * 64
 ALT = {"rolle": VA, "ordnung_sha256": SHA}
 NEU_MENSCH = {**ALT, "schluesselklasse": "mensch"}

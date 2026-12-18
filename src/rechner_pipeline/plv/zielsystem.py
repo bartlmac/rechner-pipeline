@@ -33,7 +33,7 @@ class PLV:
     """Die PLV als Zielsystem."""
 
     name = "plv"
-    vertragsversion = "0.6.0"
+    vertragsversion = "0.7.0"
 
     def faehigkeiten(self) -> FrozenSet[str]:
         return frozenset(_FAEHIGKEITEN)

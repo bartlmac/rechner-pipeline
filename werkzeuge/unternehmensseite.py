@@ -1069,7 +1069,7 @@ SKILL_STAND = {
     "dokumentiere-system": "dd8e77752879",
     "entwickle-im-zielsystem": "8bd93dd16a9f",
     "extrahiere-quellfragment": "37cbab51537b",
-    "integriere-migrationsinkrement": "5cea17af20d4",
+    "integriere-migrationsinkrement": "c5161d498201",
     "migrationsfall-durchfuehren": "eaf6a7f37bda",
     "pruefe-migrationscontrolling": "033076a96618",
     "teste-adversarial": "eb4971a657b2",

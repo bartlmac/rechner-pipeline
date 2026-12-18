@@ -23,7 +23,9 @@ from rechner_pipeline.gates import (
 from rechner_pipeline.gates._common import Eingangsbindung
 from tests.test_baldrian2_e2e import gefahrener_fall
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
+from tests.kernregression_testhelfer import pruefbaum
+
+REPO_ROOT = pruefbaum(Path(__file__).resolve().parents[1])
 
 
 def _aufruf_aus_beleg(modul, beleg: dict, fall: Path, *, ohne_schicht: bool):

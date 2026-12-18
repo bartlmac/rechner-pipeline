@@ -24,6 +24,20 @@ from rechner_pipeline.models.schemas import GateLedgerEntry
 from rechner_pipeline.gates import _common
 
 
+@pytest.mark.parametrize("argv, erwartet", [
+    (["--lin", "ziel"], ["--linie", "ziel"]),
+    (["--lin=ziel=a"], ["--linie=ziel=a"]),
+    (["--fall=ziel"], ["--fall=ziel"]),
+    (["--fallq=quelle"], ["--fallquelle=quelle"]),
+    (["--fa=ziel"], ["--fa=ziel"]),
+    (["--erfunden=ziel"], ["--erfunden=ziel"]),
+    (["--", "wert", "-l"], ["--", "wert", "-l"]),
+])
+def test_langoptionen_nur_eindeutig_und_ohne_wertaenderung(argv, erwartet):
+    optionen = ["--linie", "--fall", "--fallquelle"]
+    assert _common.normalisiere_langoptionen(argv, optionen) == erwartet
+
+
 # --------------------------------------------------------------------------- #
 # Fix 1 — write_gate_ledger round-trip
 # --------------------------------------------------------------------------- #
