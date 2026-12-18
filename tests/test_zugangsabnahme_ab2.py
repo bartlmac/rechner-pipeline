@@ -1078,7 +1078,9 @@ def test_die_cli_schreibt_den_beleg_an_den_festen_ort(tmp_path):
 # --------------------------------------------------------------------------- #
 
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
+from tests.kernregression_testhelfer import pruefbaum
+
+REPO_ROOT = pruefbaum(Path(__file__).resolve().parents[1])
 
 
 @pytest.fixture()

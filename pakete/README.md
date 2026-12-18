@@ -41,7 +41,7 @@ Die Haltepunkte von `baldrian-klv-tg2015-fall3`, in ihrer Reihenfolge:
 | `erarbeitet/` | was im Fall die Agenten erarbeitet haben und kein Kommando erzeugt: die Fragmente der Extraktion, die Übersetzungsvorschrift für den Bestandsabzug, der Abzugsabgleich |
 | `nachlieferung/` | was die abgebende Gesellschaft im Lauf des Falls auf Rückfrage geliefert hat, und Festlegungen der übernehmenden |
 | `ERWARTUNG` | Prüfsummen der Ergebnisse, die beim Nachfahren byte-gleich entstehen müssen |
-| `STAND` | der Commit, auf dem die Welt vor dem Fall aufgestellt wird |
+| `STAND` | `VOR` für den Weltaufbau, `NACH` für die historische Nachfahrt, `KERNSTAND_SHA256` für deren vollständigen Kernstand |
 | `SHA256SUMS` | die Prüfsummen des Pakets selbst |
 
 Ein Paket trägt keine Schlüssel, keine Zeichnungen und keine Ablage. Die
@@ -71,12 +71,21 @@ hinweg.
 
 ## Auf welchem Stand
 
-`STAND` nennt den Commit vor dem Fall. Die Routine stellt die Welt auf ihm
-auf und fährt den Fall auf dem Stand des Baums nach. Der Baum muss dazu Kern
-und Tarifwerk so tragen wie der festgehaltene Fall; ein Test hält das fest
-(`tests/test_pakete.py`). Ändert sich einer der beiden Gegenstände, ist das
-Paket auf dem neuen Stand nicht mehr nachfahrbar und wird neu festgehalten
-(ADR-027).
+`STAND` nennt den Commit vor dem Fall und den eigenen Nachfahrcommit
+mit dem Fingerabdruck des Kernstands. Die Routine verwendet getrennte
+Codebäume für beide Stände. Fehlende Commits blockieren den Lauf. Eine
+Regression vergleicht die Fallergebnisse mit dem aktuellen Kern; neue
+Kernänderungen verschieben den historischen Nachfahrstand nicht. Nur
+tatsächlich geänderte Fallergebnisse führen nach menschlicher Entscheidung
+zum Neufesthalten (ADR-027, Nachtrag 03.12.2026). Die Ergebnisprüfsummen
+bleiben bei einer bloßen Ergänzung der Paketbindung unverändert.
+
+Die Standard-Suite prüft die schnellen Bindungen. Nachfahrt und Kernregression
+laufen auf Anforderung: `PLV_TEST_NACHFAHRWELT` nennt eine vollständig
+nachgefahrene Wegwerf-Welt, `PLV_TEST_VOLLNACHFAHRT=1` fordert einen neuen
+vollständigen Aufbau an. Sonst erscheint der schwere Test mit Grund als
+übersprungen. Der manuelle CI-Lauf heißt `Paketnachfahrt auf Anforderung`.
+Die Kernabnahme A-K2 verlangt weiterhin den Regressionsbeleg des Werkzeugs.
 
 ## Die Pakete
 
@@ -94,3 +103,11 @@ Abschnitt „Das Paket bauen“ in
 [werkzeuge/welt/README.md](../werkzeuge/welt/README.md) beschreibt es. Im
 Repository liegt ein Paket nur, wenn es seinen Prüfsummen entspricht und
 keine Datei darüber hinaus trägt.
+
+Die heutige Kernabnahme verwendet zusätzlich die tatsächliche
+Einzelvertragsregression aus `werkzeuge/welt/kernregression.sh` auf einer
+explizit gewählten Datenbasis. Ihre Mechanik und Grenzen beschreibt
+[werkzeuge/welt/README.md](../werkzeuge/welt/README.md#kernregression-und-paketbindung-adr-027).
+Die Paketsuite hält historische Fingerabdrücke gegen den gebundenen NACH-
+Commit. Sie verlangt für den heutigen Stand den numerischen Vergleich und
+ändert dazu weder `ERWARTUNG` noch das historische Rezept.

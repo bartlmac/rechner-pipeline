@@ -57,7 +57,9 @@ from tests.test_baldrian2_e2e import (  # noqa: F401  (Modul-Fixture)
     gefahrener_fall,
 )
 
-REPO = Path(__file__).resolve().parents[1]
+from tests.kernregression_testhelfer import pruefbaum
+
+REPO = pruefbaum(Path(__file__).resolve().parents[1])
 GATES = REPO / "src" / "rechner_pipeline" / "gates"
 SRC = REPO / "src" / "rechner_pipeline"
 

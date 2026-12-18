@@ -3,7 +3,9 @@ name: integriere-migrationsinkrement
 description: >-
   CI discipline for code changes to the target system during a running
   portfolio migration (ADR-007): small node-bound increments on short-lived
-  branches, landing only with the full suite green including every open and closed case's frozen reference values, human merge/acceptance. Trigger when a migration
+  branches, landing only with the full suite green including every open and closed case's frozen reference values, human merge/acceptance.
+  Standard suite checks package bindings; replay and kernel regression run on request;
+  A-K2 requires the tool's regression evidence. Trigger when a migration
   requires a code change (kernel, transformation catalog, valuation API)
   or when integrating any increment while one or more migration cases are
   open. Skip for: the content of the change itself
@@ -55,8 +57,9 @@ knotengebundener Inkremente, nie ein langlebiger Branch.
   ...`). Jeder offene Fall verweist danach neu (`stand_belegen verweisen
   --linie linie`); eine Änderung, die ein Fall erzwingt, zeichnet die
   Rolle im Fall. Vor dem Merge gehört die Abnahme des Inkrements zur
-  menschlichen Abnahme; die Regression von A-K2 steht bis zu ihrem
-  Werkzeug als benannte Ausnahme darin, nie als bestanden.
+  menschlichen Abnahme; die Regression von A-K2 stammt aus dem echten Regressionsproduzenten
+  und seinem erfolgreichen letzten Laufledger. Die frühere Werkzeugausnahme
+  bleibt ausschließlich im gebundenen Code historischer Pakete.
 
 ## Ablauf je Inkrement
 
@@ -89,3 +92,38 @@ knotengebundener Inkremente, nie ein langlebiger Branch.
   Koordination.
 - Ein Merge-Konflikt auf dem Trunk betrifft fremde Knoten.
 - Zwei offene Fälle beanspruchen denselben Knoten.
+
+## Kernregression und Paketbindung (ADR-027)
+
+Die Standard-Suite prüft die schnellen Paketbindungen. Nachfahrt und
+Kernregression laufen auf Anforderung: `PLV_TEST_NACHFAHRWELT` nennt eine
+vollständig nachgefahrene Wegwerf-Welt, `PLV_TEST_VOLLNACHFAHRT=1` fordert
+einen neuen vollständigen Aufbau an. Sonst bleibt der schwere Test sichtbar
+mit Grund übersprungen. Der manuelle CI-Lauf heißt
+`Paketnachfahrt auf Anforderung`. Die Kernabnahme A-K2 verlangt weiterhin
+den Regressionsbeleg des Werkzeugs.
+
+Vor A-K2 zwei saubere, ganze lokale Codebäume bereitstellen. ALT ist bei
+einer Nachfahrwelt der NACH-Commit ihres Pakets. NEU ist der vorgeschlagene
+Stand. Beide verwenden dieselbe Umgebung und dieselben eingefrorenen Daten.
+Das Werkzeug zeichnet nichts; die Auswahl des maßgeblichen Bestands und jede
+fachliche Grenze bleiben beim Menschen.
+
+```bash
+PYTHON=.venv/bin/python bash werkzeuge/welt/kernregression.sh \
+  --alt-baum /tmp/welt/lauf/baum-nach --neu-baum "$PWD" \
+  --welt /tmp/welt/lauf \
+  --fallquelle /tmp/welt/lauf/baum-nach/faelle/baldrian-klv-tg2015-fall3 \
+  --linie /tmp/kernvorlage --out /tmp/kernregression \
+  --stichtag 2026-01-01 --stichtag 2026-06-30 \
+  --konvention monatsgenau --begruendung "Vorgeschlagenes Kerninkrement"
+```
+
+Für ein geliefertes Bestandsabbild statt `--welt` und `--fallquelle` die
+beiden Argumente `--bestand /tmp/lieferung` und `--config /tmp/bestand.toml`
+angeben. Optional kann dieselbe ausdrücklich benannte Fallquelle zusätzlich
+ihre vier historischen QA-Aufträge liefern. Ausgabeordner müssen neu sein.
+Jede Abweichung und jeder Fehler hält den äußeren Lauf an. Ein Fehler vor
+Ende des Producers hinterlässt einen roten Laufledger. Keine Datei unter
+`eingang/` oder `entscheide/` wird geschrieben; der Vorschlag liegt unter
+`abgeleitet/kern/` des genannten Fall- oder Linienbereichs.

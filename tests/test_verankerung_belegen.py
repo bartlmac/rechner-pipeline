@@ -130,7 +130,7 @@ def test_mehrzellige_spez_verlangt_merkmale():
 
 
 def _wrapper_datei(tmp_path: Path, *, kaputt: str = "",
-                   policen: tuple[int, ...] = (7000001,)) -> Path:
+                   policen: tuple[int, ...] = (7000001,), repo_root: Path = REPO_ROOT) -> Path:
     fall = tmp_path / "fall"
     anlegen(fall, scope="bestand")
     (fall / "abgeleitet" / "schichten").mkdir(parents=True)
@@ -141,7 +141,7 @@ def _wrapper_datei(tmp_path: Path, *, kaputt: str = "",
     lege_spez(fall, _spez_einzellig().zellen[0].model_point)
     pfad = fall / "abgeleitet" / "schichten" / "verankerung_schichten.json"
     assert erzeuge_schichtbeleg([
-        "--fall", str(fall), "--repo-root", str(REPO_ROOT),
+        "--fall", str(fall), "--repo-root", str(repo_root),
         "--generation", "klv/tg2015", "--out", str(pfad),
     ]) == 0
     beleg = json.loads(pfad.read_text(encoding="utf-8"))

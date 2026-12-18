@@ -123,11 +123,12 @@ does not extend source access, gate authority, or mandate/write rights.
   `kern` package, the frozen reference values, the
   Grundsatzdokumentation) and the Tarifwerk (`plv/tarifplaene`, the
   portfolio configs) are signed (A-K2, A-T1). A recorded case replays
-  only on a tree that carries them as recorded
-  (`tests/test_pakete.py`). Touching one of them — even a docstring in
-  `kern/` — is a change of the target system: it needs an acceptance in
-  the line, and the package has to be recorded again. Do not do it as a
-  side effect.
+  on its own recorded commit (`tests/test_pakete.py`, ADR-027 addendum
+  2026-12-03). Touching one of them — even a docstring in `kern/` — is a
+  change of the target system and needs acceptance in the line. Regression
+  proves the recorded case's results unchanged on the current kernel;
+  record the package again only when those results actually change and
+  the human has decided the change. Do not do it as a side effect.
 - **Layer map** (import allowlist enforced by
   `python -m rechner_pipeline.ontologie.code_karte`):
   `quellen -> ontologie -> spez -> kern -> bestand -> qa -> gates`.
@@ -169,6 +170,13 @@ does not extend source access, gate authority, or mandate/write rights.
 - **Parallel migrations share one kernel trunk** (ADR-007): code
   changes during a migration are small node-bound increments; landing
   requires the full suite green including every case's frozen reference values.
+
+- The standard suite checks the fast package bindings. Full historical replay
+  and kernel regression run on request: set `PLV_TEST_NACHFAHRWELT` to a prepared
+  disposable world or `PLV_TEST_VOLLNACHFAHRT=1` to build one. Otherwise the heavy
+  test is visibly skipped with its reason. The manual CI workflow is
+  `Paketnachfahrt auf Anforderung`; A-K2 still requires the tool's regression
+  evidence. The standard CI keeps full Git history for the fast bindings.
 
 ## Common Commands
 
@@ -364,9 +372,12 @@ does not extend source access, gate authority, or mandate/write rights.
   without it. A failing case ends with the signed CASE ABORT A-M5
   (presented with `gates.fall_belegen abbruch`, signed by the programme
   lead with the right the mandate gives it); afterwards nothing in the
-  case can be signed (ADR-026). Until the
-  regression tool exists, the A-K2 regression record is the named
-  EXCEPTION "nicht gefahren, Werkzeug noch nicht erstellt", never a pass.
+  case can be signed (ADR-026). Since 2026-12-03, the A-K2 regression record is
+  produced by `gates.kernregression_lauf`
+  from two complete package exports and an independently reconstructed
+  portfolio inventory. New acceptances require that record and the last
+  successful run ledger. The historical exception remains readable in its
+  pinned code state; it is not produced for new acceptances.
   During a running migration (from the signed case order A-M6 to the
   migration acceptance A-M4 or the case abort A-M5) `agent/rechenkern` may
   change the kernel: temporarily for check calculations or permanently as

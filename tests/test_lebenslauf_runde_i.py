@@ -52,7 +52,9 @@ from tests.zeichnung_fixture import (
     zeichne_tboxstand,
 )
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
+from tests.kernregression_testhelfer import pruefbaum
+
+REPO_ROOT = pruefbaum(Path(__file__).resolve().parents[1])
 SRC = REPO_ROOT / "src" / "rechner_pipeline"
 STICHTAG = dt.date(2026, 1, 1)
 

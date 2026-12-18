@@ -144,7 +144,7 @@ def erhoehungs_scheibe(
       der ZWEITEN Lieferung ("eigenständiger Baustein mit eigener
       Wertermittlung").
 
-    Das Merkmal hat KEINE Vorgabe (Pruefrunde I, Fund I14; Kern 3.20.0): Jeder
+    Das Merkmal hat KEINE Vorgabe (Kern 3.20.0): Jeder
     Aufrufer nennt die Regel aus dem Tarifwerk, das er ohnehin haelt
     (``scheiben_mit_gamma1``). Mit der Vorgabe rechnete die Migrationssuite die
     Scheibe eines Erhoehungs-Geschaeftsvorfalls zwischen den Stichtagen immer
@@ -162,7 +162,7 @@ def erhoehungs_scheibe(
 
 def pruefe_scheibenjahre(grund_mp: ModelPoint, scheiben: Sequence[Tuple[int, object]]) -> None:
     """Die Jahresgrenze der Erhoehung fuer jede Scheibe — an JEDEM Eingang des
-    Kerns, der Erhoehungsscheiben entgegennimmt (Pruefrunde I, Fund I12).
+    Kerns, der Erhoehungsscheiben entgegennimmt.
 
     Die Regel steht an einer Stelle (``beitragsreduktion.pruefe_vorgangsjahr``,
     Tarifplan KLV 7.3: ``0 < jahr < t`` der Grundversicherung); hier wird sie

@@ -34,7 +34,9 @@ from rechner_pipeline.models import anker as ak
 from tests.test_betrieb_seite import _ablage
 from tests.test_betrieb_uebernahme import STICHTAG, _beleg_neu, _fall, _kleine_config
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
+from tests.kernregression_testhelfer import pruefbaum
+
+REPO_ROOT = pruefbaum(Path(__file__).resolve().parents[1])
 sys.path.insert(0, str(REPO_ROOT / "werkzeuge"))
 import falldaten as fd  # noqa: E402
 

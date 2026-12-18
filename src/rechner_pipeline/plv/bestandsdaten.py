@@ -40,6 +40,14 @@ class PLVBestandsdaten:
 
         return write_portfolio(tabelle, pfad, exklusiv=exklusiv)
 
+    def stichtagssicht(self, stamm: Any, historie: Any, stichtag: date) -> Any:
+        from rechner_pipeline.bestand.fuehrung import bestand_am
+
+        try:
+            return bestand_am(stamm, historie, stichtag)
+        except ValueError as exc:
+            raise BestandsdatenFehler(str(exc)) from exc
+
     def rollen_dateien(self) -> Mapping[str, str]:
         from rechner_pipeline.bestand.manifest import ROLLEN_DATEIEN
 

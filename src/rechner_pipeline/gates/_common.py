@@ -69,6 +69,7 @@ __all__ = [
     "GateArgumentParser",
     "GateCliContract",
     "parse_gate_args",
+    "normalisiere_langoptionen",
     "emit_json",
     "emit_result",
     "get_logger",
@@ -512,6 +513,26 @@ class GateArgumentParser(argparse.ArgumentParser):
 
     def error(self, message: str) -> None:
         raise GateArgumentError(message, contract=self.gate_contract)
+
+
+def normalisiere_langoptionen(argv: List[str], optionen: Iterable[str]) -> List[str]:
+    """Eindeutige Langoptionen auch nach einem fruehen Parserfehler erkennen.
+
+    Die Namen stammen aus den oeffentlichen Actions der Argumentregistrierung.
+    Die private Tupelform von argparse ist zwischen Patchversionen verschieden.
+    Unbekannte und mehrdeutige Praefixe bleiben unveraendert; ein exakter Name
+    hat Vorrang vor laengeren Namen. Werte nach '=' bleiben unveraendert.
+    """
+    namen = set(optionen)
+    normalisiert = []
+    for token in argv:
+        name, gleich, wert = token.partition("=")
+        if name.startswith("--") and name != "--" and name not in namen:
+            treffer = [option for option in namen if option.startswith(name)]
+            if len(treffer) == 1:
+                token = treffer[0] + gleich + wert
+        normalisiert.append(token)
+    return normalisiert
 
 
 def _argv_option(argv: List[str], dest: str) -> Optional[str]:

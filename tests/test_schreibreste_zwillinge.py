@@ -42,7 +42,9 @@ from rechner_pipeline.models import ordnungslinie as ol
 from rechner_pipeline.models import standabnahme as sa
 from tests.zeichnung_fixture import VORSTAND_SCHLUESSEL_DATEI, erklaerung_args, linie_anlegen
 
-REPO = Path(__file__).resolve().parents[1]
+from tests.kernregression_testhelfer import pruefbaum
+
+REPO = pruefbaum(Path(__file__).resolve().parents[1])
 SRC = REPO / "src" / "rechner_pipeline"
 
 

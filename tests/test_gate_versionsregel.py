@@ -20,7 +20,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 GATE_DOKUMENT = REPO_ROOT / "docs/architektur/gate-vertrag-und-versionen.md"
-ZEILE = re.compile(r"^\| ((?:[PA]-[A-Z0-9]+|P9)(?:-Vorlage)?) \(Version `([^`]+)`\) \| `gates\.([a-z_]+)` \|")
+ZEILE = re.compile(r"^\| ((?:[PA]-[A-Z0-9]+|P9)(?:-Vorlage|-Regression)?) \(Version `([^`]+)`\) \| `gates\.([a-z_]+)` \|")
 
 
 def _dokumentierte_versionen():
@@ -53,10 +53,23 @@ def test_schichtpflicht_hebt_die_abnahmevorlagen_aber_nicht_p9():
 
     assert aktuartest.GATE_VERSION == "6.0.0"
     assert abnahmebericht.GATE_VERSION == "14.0.0"
-    assert gate_entscheid.GATE_VERSION == "5.0.0"
+    from rechner_pipeline.models.schemas import P9_GATE_VERSION_JE_SCHEMA
+
+    assert P9_GATE_VERSION_JE_SCHEMA[10] == "5.0.0"
     dokument = GATE_DOKUMENT.read_text(encoding="utf-8")
     assert "`6.0.0`: Im Bestands-Scope verweigert der Lauf eine vorhandene Verankerung" in dokument
     assert "`14.0.0`: Im Bestands-Scope verlangen Migrationssuite und Führungsprobe" in dokument
+
+
+def test_echter_regressionsvertrag_hebt_p9_und_kernstandvorlage_an():
+    from rechner_pipeline.gates import gate_entscheid, kernstand_belegen, kernregression_lauf
+    from rechner_pipeline.models import kernabnahme, schemas
+
+    assert kernabnahme.REGRESSION_AUSNAHME_ERLAUBT is False
+    assert kernstand_belegen.GATE_VERSION == "3.0.0"
+    assert kernregression_lauf.GATE_VERSION == "1.0.0"
+    assert gate_entscheid.GATE_VERSION == "6.0.0"
+    assert schemas.P9_SNAPSHOT_SCHEMA_VERSION == 11
 
 
 def test_die_regel_steht_bei_adr_skill_und_gate_dokument():
