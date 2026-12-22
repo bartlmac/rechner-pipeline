@@ -25,7 +25,8 @@ ihn ab und zeichnet seinen Entscheid.
 
 Der festgeschriebene Bestand zu einem Monatsersten. Er wird einmal
 geschrieben und danach nie überschrieben. Berichte rechnen jederzeit neu,
-Abschlüsse nicht.
+Abschlüsse nicht. Der Finanzabschluss des
+[Rechnungswesens](#rechnungswesen) ist davon zu unterscheiden.
 
 ### Agent
 
@@ -62,6 +63,15 @@ Pull Request ein und dockt an einem [Landeplatz](#landeplatz) an
 
 Geht ein Stand der [Ablage](#ablage) nach außen, zum Beispiel für die
 Vorzeigeseite, zeichnet der Betrieb die Auslieferung (`A-B1`).
+
+### Cashflow
+
+Die zeitliche Folge von Zahlungen. Das Cashflow-System der PLV hat eine
+eigene Schicht; bisher ist nur eine Summenprobe gebaut. Seine späteren
+Rechenwerke lesen Bestand und Produktdokumentation als Daten. Der
+Code liegt in `src/rechner_pipeline/cashflow/`, getrennt von Spezifikation
+und Konfiguration in `plv/cashflow/`
+([ADR-033](adr-033-cashflow-und-rechnungswesen.md)).
 
 ### Code Owner und Maintainer Office
 
@@ -150,7 +160,10 @@ Landeplatz importiert den übrigen Code nicht und wird von ihm nicht
 importiert; eine [Wache](#wache) prüft beides. Der erste Landeplatz nimmt
 die Rechenwerke der Cashflow-Modelle auf
 ([ADR-007](adr-007-parallele-migrationen-ein-kern.md), Nachtrag vom
-10.11.2026).
+10.11.2026). Seit [ADR-033](adr-033-cashflow-und-rechnungswesen.md)
+liegt der Cashflow-Code in seiner eigenen Schicht unter
+`src/rechner_pipeline/cashflow/`. Spezifikation und Konfiguration bleiben
+in `plv/cashflow/`.
 
 ### Laufende Migration
 
@@ -251,6 +264,14 @@ den Rechenkern nicht. Beide zusammen sind die zwei Rechenkerne aus
 [ADR-007](adr-007-parallele-migrationen-ein-kern.md) (Nachtrag vom
 10.11.2026).
 
+### Rechnungswesen
+
+Die Buchung gelieferter Werte und ihr Zusammenführen zum Finanzabschluss.
+In der PLV ist dafür bisher nur ein Gerüst vorhanden: `plv_soll/` für den
+lesenden Export, `plv_finanzdaten/` für Dateiverträge und `finanzen/` für
+Buchung und Abschluss. Kostenmeldungen kommen später von getrennten
+Bereichen ([ADR-033](adr-033-cashflow-und-rechnungswesen.md)).
+
 ### Regie
 
 Die Spielleitung einer [Vorführung](#vorführung): Drehbücher und die
@@ -279,6 +300,14 @@ Agent (`agent`) oder der Tageslauf des Betriebs (`betrieb`). In der
 Vorführung tragen die menschlichen Rollen die Klasse `simulation`, und
 jeder Beleg sagt das
 ([ADR-018](adr-018-rollenmodell-und-schluesselklassen.md)).
+
+### Soll-Export
+
+Die vorgesehene lesende Schicht `plv_soll/` der PLV. Sie soll Mengen und
+Soll-Rechnung aus Kern und Bestandsführung als Dateien liefern. Sie
+verändert deren Eingaben nicht und enthält keine eigenen Tarifformeln.
+Bisher besteht nur das Gerüst
+([ADR-033](adr-033-cashflow-und-rechnungswesen.md)).
 
 ### Spez
 

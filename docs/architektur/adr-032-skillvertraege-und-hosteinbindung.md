@@ -46,6 +46,29 @@ die berichteten Befunde sind keine hier reproduzierte Nutzungsanalyse.
   Agentenrollen melden ihren Bedarf. Ein Entwicklermandat oder Sitzungswechsel
   hebt das Agentenschreibverbot fuer die T-Box waehrend einer Migration nicht auf.
 
+### Begruendung der Werkzeuglisten (Nachtrag 2026-12-03)
+
+**Belegt:** Die [Rechenkernrolle](../../.agents/agents/rechenkern.md)
+nennt `Read, Grep, Glob, Bash, Write, Edit, Skill` ausdruecklich; alle
+fuenf [Rollendefinitionen](../../.agents/agents/) enthalten `Grep` und
+`Glob`. Die Vorzeigeseite liest diese Listen aus den Definitionen;
+fehlt die Liste, zeigt sie alle Werkzeuge an
+([Ausleser](../../werkzeuge/falldaten.py),
+[Regressionen](../../tests/test_werkzeuge.py)). Das belegt die Darstellung
+im Repository, nicht die wirksamen Rechte eines Hosts.
+
+**Begruendung (Wertung):** Die feste Liste macht den benoetigten
+Werkzeugumfang der Rechenkernrolle pruefbar: lesen und suchen,
+deterministische Pruefkommandos ausfuehren, mandatierte Aenderungen
+schreiben und Pflichtskills laden. Sie passt damit zum Entwicklungsauftrag
+der Rolle und den Grenzen aus
+[ADR-018](adr-018-rollenmodell-und-schluesselklassen.md).
+`Grep` und `Glob` bleiben fuer alle Rollen sinnvoll, um innerhalb der
+benannten erlaubten Unterlagen Fundstellen und Dateipfade zu bestimmen.
+Der [Aufgabenvertrag](../../AGENTS.md#agent-task-and-handoff-contract-adr-032)
+begrenzt weiterhin jeden Zugriff; die Werkzeugliste eroeffnet weder
+weitere Quellen noch Schreibrechte oder menschliche Gatebefugnisse.
+
 ## Folgen und Nachweise
 
 Vertrag und Ladeanweisung sind Prozessregeln, keine technische

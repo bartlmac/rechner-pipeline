@@ -2,8 +2,8 @@
 name: author-rechner-toolbox-gate
 description: >-
   Author OR review a deterministic toolbox gate command (python -m rechner_pipeline.gates.<cmd>)
-  for the agentic-rechner-pipeline. Trigger when adding/editing a gate (e.g. conventions/G3,
-  algebraic/G6, roundtrip/G7) or any command that must obey the §3.3 single-JSON-stdout contract,
+  for the agentic-rechner-pipeline. Trigger when adding/editing a gate (e.g. abox_merge/P-Q2.zusammenfuehrung,
+  generation_golden/P-K1.generations-golden-master) or any command that must obey the §3.3 single-JSON-stdout contract,
   emit a §6.8.2 .gate.json ledger, and use standard exit codes — and when an existing gate's
   contract is to be reviewed read-only against these rules (gate contract review, no write
   mandate). Additive to entwickle-im-zielsystem; loading this skill grants no write mandate.
@@ -30,7 +30,7 @@ from rechner_pipeline.gates._common import (
     add_request_json_arg, read_request_json, merge_request_into_args,
     run_command, begin_gate_ledger_attempt, finalize_gate_ledger, utc_now,
 )
-COMMAND = "conventions"; GATE = "G3.architecture-conventions"; GATE_VERSION = "1.0.0"
+COMMAND = "abox_merge"; GATE = "P-Q2.zusammenfuehrung"; GATE_VERSION = "0.1.0"
 
 def main(argv: Optional[List[str]] = None) -> ToolboxResult:
     started_at = utc_now()
@@ -50,7 +50,7 @@ def main(argv: Optional[List[str]] = None) -> ToolboxResult:
     def _finalize(result: ToolboxResult) -> ToolboxResult:
         return finalize_gate_ledger(result)  # atomic; write failure -> INTERNAL
 
-    if not args.generated_dir:              # usage problems -> Exit.USAGE (2)
+    if not args.fall:                       # usage problems -> Exit.USAGE (2)
         return _finalize(build_result(command=COMMAND, gate=GATE, gate_version=GATE_VERSION,
                                       exit_code=Exit.USAGE, errors=[{"code":"usage","message":"..."}],
                                       repair_hints=["..."]))
@@ -90,8 +90,8 @@ Two-step and BLOCKING (ADR-008/ToDo 10.12 — the old best-effort contract is vo
 ## Hard gotchas (one line each)
 - `ExportManifest` must be built from `Path`, not `str`, or `to_dict()` mixes `/` and `\` (byte-compat break) — never round-trip a string-built manifest.
 - `--info-dir` MUST live under `--repo-root` — else the confined child's expectation reads are blocked (`confinement_failure`, exit 30), not a clear usage error.
-- `golden_master` runs G2 (`qa.security.scan_python_paths`) STATICALLY over `*.py` BEFORE executing any kernel; a violation → refuse, exit 21. A new gate that executes generated code must do the same.
-- `_eq4` compares to 4 decimals (absolute) — hides relative drift on small actuarial values, so G6 (algebraic) is load-bearing; never treat a green G5 as proof of relative accuracy.
+- `abox_merge` (`P-Q2.zusammenfuehrung`) refuses to overwrite an A-Box with resolved discrepancies unless `--ueberschreiben` is explicit; preserve this protection when changing the command.
+- `qa.golden_master._eq4` compares values rounded to four decimal places; a green `generation_golden` (`P-K1.generations-golden-master`) is not proof of relative accuracy for small actuarial values.
 - Clean/stage output dirs before a run (remove stale `*_compressed.csv`/`*_scalar.json`/`*_table_values.csv` derived files) so a re-run can't glob a stale artifact.
 - Scalar names match case-sensitive, NO separator normalization; only table columns get leniency (strip `_`/space/`.`, still case-sensitive).
 

@@ -35,7 +35,7 @@ Reihenfolge der Tabellen ist keine Nummerierung.
 | Ebene | Was | Ordner |
 |---|---|---|
 | System | das Migrationssystem, die gemeinsamen Datenverträge, die Rollen der Agenten, die Werkzeuge für den Live-Lauf eines Falls und die Vorlage des Migrationskonzepts | `src/rechner_pipeline` (gates, ontologie, spez, quellen, qa, models, zielsystem, fall.py), `.claude/`, `.agents/`, `system/` |
-| Objekt PLV | die übernehmende Gesellschaft: Rechenkern, Bestandsführung, Tagesbetrieb, ihre Parametrierung und Fachdokumente, das Image ihrer Laufzeit und ihr Auftritt | `src/rechner_pipeline` (kern, bestand, betrieb, plv), `plv/` |
+| Objekt PLV | die übernehmende Gesellschaft: Rechenkern, Bestandsführung, Tagesbetrieb, Cashflow und das Gerüst des Rechnungswesens, ihre Parametrierung und Fachdokumente, das Image ihrer Laufzeit und ihr Auftritt | `src/rechner_pipeline` (kern, bestand, betrieb, plv, cashflow, plv_soll, plv_finanzdaten, finanzen), `plv/` |
 | Objekt Baldrian bzw. Migration | die abgebende Gesellschaft: ihre Lieferungen, die Falldatei der Vorführung, die Berichte zu den Fällen | `migrationen/baldrian/` |
 | Simulation | Modell und Betrieb der Simulation. Modell: Verteilungen, das Erzeugen von Geschäftsvorfällen und Neugeschäft (die Module, die die Schichtenkarte der Simulation zuordnet: `bestand/generator.py`, `stochastik.py`, `ereignisse.py`, `cli_fortschreibung.py`, `betrieb/neugeschaeft.py`), das Quellsystem der Baldrian. Betrieb: eine Welt aufstellen, einen Fall nachfahren, die Seite bauen. | `werkzeuge/`, die genannten Module in `src/rechner_pipeline` |
 | Laufzeit-Artefakte | was beim Laufen entsteht; im Repository nur, was das Nachfahren eines Falls braucht | `pakete/` |
@@ -189,9 +189,11 @@ Die Rechenwerke der Cashflow-Modelle gehören zum Objekt PLV und sind eng
 auf die PLV abgestimmt, wie in der Praxis: Sie lesen die
 Produktdokumentation und den Bestand der PLV als Daten, und ihre Ergebnisse
 werden mit den Abschlüssen der PLV verglichen. Den Rechenkern der
-Bestandsführung nutzen sie nicht. Ihr Landeplatz ist `plv/cashflow/`, zum
-Jahresende ein eigenes Paket der PLV. Die Einordnung in die Ebenen steht im
-Abschnitt „Einordnung“ von `plv/cashflow/README.md`.
+Bestandsführung nutzen sie nicht. Seit
+[ADR-033](adr-033-cashflow-und-rechnungswesen.md) liegt ihr Code als eigene
+Schicht in `src/rechner_pipeline/cashflow/`; Spezifikation und Konfiguration
+bleiben in `plv/cashflow/`. Die Einordnung in die Ebenen steht im Abschnitt
+„Einordnung“ von `plv/cashflow/README.md`.
 
 Für die Zusammenarbeit gilt dasselbe: Anwendungsgruppen arbeiten im selben
 Repository und bringen ihre Arbeit per Pull Request ein. Auch die
@@ -199,3 +201,12 @@ Rechenwerke der Cashflow-Modelle landen im selben Repository und auf dem
 einen Hauptzweig. Die Arbeit an Excel nach Python läuft bis zum Seminar am
 27.11.2026 vorübergehend getrennt und wird bis Mitte Dezember 2026 per Pull
 Request zusammengeführt.
+
+## Nachtrag 2026-12-02 (ADR-033)
+
+Die Tabelle nennt jetzt die eigene Cashflow-Schicht und die drei leeren
+Schichten des Rechnungswesens. Code liegt unter `src/`, Spezifikation,
+Konfiguration und Bereichsbeschreibungen unter `plv/`. Simulationswerkzeuge
+hängen an der PLV als Ganzem und liegen unter `werkzeuge/`. Die Trennung
+bleibt logisch, durch Vertrag und Wache; eine physische Paketteilung ist
+nicht beschlossen. Der Vertrag des KI-Systems zu Cashflow fehlt weiterhin.
