@@ -93,6 +93,7 @@ entsteht aus der [Vorlage](adr-vorlage.md).
 | [028](adr-028-ordnung-nach-ebenen.md) | Das Repository ist nach Ebenen geordnet: System, Objekt PLV, Objekt Baldrian bzw. Migration, Simulation, Laufzeit-Artefakte | gilt; die abgenommenen Gegenstände ziehen später um |
 | [030](adr-030-zielvertrag-der-plv.md) | Das Tool spricht das Zielsystem über einen versionierten Vertrag an (`zielsystem/`); die PLV erfüllt ihn außerhalb des Kerns (`plv/`), die alten Kanten schrumpfen je Stufe | gilt für die Stufen 0 bis 2; Stufen 0 bis 2 umgesetzt |
 | [032](adr-032-skillvertraege-und-hosteinbindung.md) | Aufgabenvertraege, phasenweise Skilllektüre und native Hostadapter mit expliziter lokaler Uebergabe | vorgeschlagen; Hostnachweise offen |
+| [033](adr-033-herdr-orchestrierung.md) | Die Programmleitung steuert Fachsitzungen über Herdr mit lokalen Übergaben nach ADR-032 | vorgeschlagen, [separater Laufnachweis](adr-033-laufnachweis-fall3.md) |
 
 Ältere Dokumente und Belege nennen Gates teils noch mit früheren Kennungen
 (`G-2` statt `A-M4`, `O3` statt `P-K1`). Die Zuordnung steht im Register in
