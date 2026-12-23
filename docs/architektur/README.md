@@ -30,6 +30,7 @@ Stelle arbeitet, die sie regeln.
 | [Beitragszerlegung: Eingangsprüfung](beitragszerlegung-eingangspruefung.md) | was die lokale Beitragszerlegung des Rechenkerns an ihren Eingaben prüft, bevor sie bewertet; der Grundsatz steht in der Grundsatzdokumentation 4.4 | gilt |
 | [Landkarte](landkarte.md) | Schichten, Knoten und Module als Diagramme, aus dem Code erzeugt | erzeugt |
 | [Migrations-Pipeline v0.1](migrations-pipeline-v01.md) | die Ontologie als Schnittstelle zwischen den Stufen; dazu der erste Fall TG2012 nach TG2015 | teilweise überholt; der Kopf des Dokuments nennt die überholten Abschnitte |
+| [T-Box für Cashflow-Modelle](tbox-cashflow-entwurf.md) | erster Begriffs- und Schemaentwurf aus der fachlichen Modellbeschreibung: Eingaben, Modellteile, Ergebnisse und Aggregation | Vorschlag zur fachlichen Besprechung; keine ausführbare Schemaänderung |
 
 ## Entscheidungen
 
