@@ -107,7 +107,8 @@ does not extend source access, gate authority, or mandate/write rights.
   `src/rechner_pipeline` (`gates`, `ontologie`, `spez`, `quellen`, `qa`,
   `models`, `fall.py`), the agent roles under `.claude/` and `.agents/`,
   and `system/` (live-run tools, migration-concept template). The PLV
-  object: `kern`, `bestand`, `betrieb` and `plv/` (signed documents,
+  object: `kern`, `bestand`, `betrieb`, `cashflow`, `plv_soll`,
+  `plv_finanzdaten`, `finanzen` and `plv/` (signed documents,
   configs, runtime image, website sources). The
   Baldrian object, i.e. the migration: `migrationen/baldrian/`
   (deliveries, case file, reports). Simulation: `werkzeuge/` (world

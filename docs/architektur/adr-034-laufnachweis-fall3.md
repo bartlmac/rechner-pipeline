@@ -1,6 +1,6 @@
 # Fall 3 mit Herdr
 
-**Entscheidungsvorlage für den Maintainer zu [Issue #71](https://github.com/bartlmac/rechner-pipeline/issues/71) und [ADR-033](adr-033-herdr-orchestrierung.md)**
+**Entscheidungsvorlage für den Maintainer zu [Issue #71](https://github.com/bartlmac/rechner-pipeline/issues/71) und [ADR-034](adr-034-herdr-orchestrierung.md)**
 
 **Der Fall ist vor A-M4 angehalten.** Die Programmleitung hat die vier
 Fachrollen über Herdr koordiniert. Alle 16 Ergebnisse wurden verglichen.
@@ -8,52 +8,31 @@ Sechs sind bytegleich, die zehn Abweichungen sind erklärt. Für die
 834 migrierten Verträge wurde im gemeinsamen Prüfbereich keine fachliche
 Wertabweichung festgestellt. Eine Migrationsfreigabe liegt nicht vor.
 
-## Entscheidung des Maintainers
+## Stand nach den geänderten Kriterien
 
-Empfehlung: Den Ablauf mit Herdr anhand der unten belegten Übergaben
-bewerten und #71 offen lassen. Für eine Fortsetzung ist zu entscheiden,
-ob die Beschaffung der verbindlichen Mindestwerte und der vollständige
-Nachweis für die Korrekturschicht gesondert beauftragt werden sollen.
-Die fachliche Abnahme verbleibt beim zuständigen Menschen.
+Der Maintainer hat am 22.12.2026 die [Kriterien für #71](https://github.com/bartlmac/rechner-pipeline/issues/71#issuecomment-7954719064)
+angepasst. Für die Beurteilung von Herdr reicht der Lauf bis zum ersten
+Gate, das aus Gründen außerhalb von Herdr offenbleibt. Über den Einsatz
+von Herdr entscheidet der Maintainer.
 
-| Kriterium | Erreichter Stand |
-|---|---|
-| Delegation in einer Wegwerf-Welt | Bis zur A-M4-Vorlage belegt, vier Fachrollen, ein lokaler Gegenlauf |
-| Menschliche Zeichnungshoheit | Neun manuelle Annahmen dokumentiert. Keine Agentenzeichnung gemeldet |
-| Alle Gates grün | Offen. A-M4 zurückgestellt, Zugang mit A-B2 ausstehend. Kein Abbruch A-M5 |
-| Referenzvergleich | 16 von 16 geprüft, zehn Einzelursachen unten |
-| Versionen | Client, Server, Harness, Commit und Modellkennungen dokumentiert. Genaue Modellrevisionen teilweise offen |
-| Pull Request und Pflichtprüfungen | Ausstehend. Der erfolgreiche PDF-Einzeltest ergibt keinen grünen Gesamtlauf |
+| Nr. | Kriterium | Nachweis |
+|---|---|---|
+| 1 | ADR-Entwurf | [ADR-034](adr-034-herdr-orchestrierung.md) ist vorgeschlagen und behandelt die sieben Punkte aus #71. |
+| 2 | Fall 3 mit Herdr | Alle Gates vor A-M4 bestanden. Die Programmleitung koordinierte vier Fachrollen in einer Wegwerf-Welt mit Testschlüsseln. Der Grund für den Halt folgt unten. |
+| 3 | Menschliche Abnahmen | Die Tabelle [Menschliche Annahmen](#menschliche-annahmen) nennt für alle neun Zeichnungen Gate, menschliche Rolle und Snapshot-Prüfsumme. |
+| 4 | Vergleich mit ERWARTUNG | Der [SHA-256-Vergleich](#vergleich-der-16-ergebnisse) umfasst alle 16 Dateien und erklärt jede der zehn Abweichungen. |
+| 5 | Versionen | [Aufbau und Reichweite](#aufbau-und-reichweite) nennt Commit, Herdr-Client und -Server, Harness, Modellangaben und die Grenzen der Revisionsermittlung. |
+| 6 | Ersatzweg ohne Herdr | Der [Gegenlauf zu F3-ISO-01](#beispiel-f3-iso-01) verwendete dieselbe lokale Probe und lieferte eine bytegleiche Ergebnisdatei. |
+| 7 | Reichweite | Die Änderungen zu #71 beschränken sich auf `docs/architektur/`. Die RPC-Ausnahme bleibt ein Vorschlag. `AGENTS.md` gilt unverändert. |
+| 8 | Pull Request | Konfliktfreiheit, grüne Pflichtprüfungen und der Vermerk `Closes #71` sind am aktuellen Stand von [PR #127](https://github.com/bartlmac/rechner-pipeline/pull/127) zu prüfen. |
 
 ## Warum der Lauf vor A-M4 hält
 
-Bei 414 Verträgen mit negativem Korrekturfaktor fehlt für die Restlaufzeit
-von einem bis 21 Jahren der Nachweis, dass Basiswert plus Korrektur an
-jedem Prüfzeitpunkt den Mindestwert erreicht. Die Korrektur beträgt
-höchstens 0,02 EUR je Vertrag. Eine Unterschreitung ist weder nachgewiesen
-noch ausgeschlossen. Auch die Sonderfälle wiederholte Teilkündigung,
-Teilkündigung nach Beitragsfreistellung, Kappung und einmaliger
-Schichtverbrauch sind nicht vollständig abgedeckt.
-
-Für die Fortsetzung braucht das Aktuariat zustandsgerechte Basisverläufe,
-verbindliche Mindestwertreihen und einen Vollständigkeitsabgleich des
-Prüfrasters. [pruefe_floor](https://github.com/bartlmac/rechner-pipeline/blob/245d893/src/rechner_pipeline/kern/korrekturschicht.py#L463-L484)
-vergleicht nur bis zum Ende der kürzesten Reihe. Der Testfallkatalog
-wurde mit diesen Lücken bestätigt. Die bestandene Migrationssuite prüft
-zwei Stichtage und beantwortet die Frage für den gesamten Pfad nicht.
-
-**Einordnung des historischen Falls.** Schon am 02.10.2026 verlangte die
-[Grundsatzdokumentation 9.10](https://github.com/bartlmac/rechner-pipeline/blob/6aa7c14/docs/mathematik/grundsatzdokumentation.md#L608-L616)
-die pfadweise Prüfung. [Abschnitt 9.16](https://github.com/bartlmac/rechner-pipeline/blob/6aa7c14/docs/mathematik/grundsatzdokumentation.md#L814-L821)
-schloss eine Abweichung bei den Untergrenzen aus. Das gilt auch im
-[Teststand](https://github.com/bartlmac/rechner-pipeline/blob/245d893/plv/mathematik/grundsatzdokumentation.md#L690-L701).
-Die [damalige PLV-Festlegung](https://github.com/bartlmac/rechner-pipeline/blob/c863e45/pakete/baldrian-klv-tg2015-fall3/nachlieferung/festlegung-plv-tarifplan-migration-klv-tg2015.md#L41-L44)
-ließ die Schutzregeln ausdrücklich offen. Das [ursprüngliche Rezept](https://github.com/bartlmac/rechner-pipeline/blob/c863e45/pakete/baldrian-klv-tg2015-fall3/rezept.sh#L286)
-übernimmt die damalige Annahme und nennt als Ausnahme die Kernregression.
-Der [technische Belegvertrag](https://github.com/bartlmac/rechner-pipeline/blob/6aa7c14/src/rechner_pipeline/gates/gate_entscheid.py#L34-L55)
-forderte keinen eigenen Untergrenzenbeleg. Das erklärt die technische
-Möglichkeit der Annahme. Ob es außerhalb des Pakets einen fachlichen
-Nachweis gab, bleibt offen. Daraus folgt keine Ausnahme für diesen Lauf.
+Für 414 Verträge fehlt der Nachweis, dass die Korrekturschicht die
+Untergrenze über die gesamte Restlaufzeit einhält. Die bestandene
+Migrationssuite deckt zwei Stichtage ab. Deshalb steht die Entscheidung
+von `mensch/aktuariat` über A-M4 aus. Die Untergrenzenprüfung und die
+Einordnung der historischen Annahme behandelt [Issue #128](https://github.com/bartlmac/rechner-pipeline/issues/128).
 
 ## Aufbau und Reichweite
 
@@ -65,8 +44,8 @@ Nachweis gab, bleibt offen. Daraus folgt keine Ausnahme für diesen Lauf.
   Codex CLI 0.179.0. Hauptsitzung `w1:p1` im Tab `w1:t1`,
   `b5a20a21451b23e6`. Eigenangabe der
   Programmleitung GPT-6. Die Fachsitzungen zeigten GPT-6.3-Astra,
-  Katalogkennung `gpt-6.3-astra`. Eine genauere Modellrevision je Sitzung
-  ist nicht durchgängig belegt. Kein Modellvergleich.
+  Katalogkennung `gpt-6.3-astra`. Aus diesen Angaben lässt sich die genaue
+  Modellrevision nicht für jede Sitzung ermitteln. Kein Modellvergleich.
 - Der Maintainer erlaubte der Programmleitung die lokale Herdr-Steuerung
   für diesen Lauf. Die Regel zum Schließen eigener Fach-Panes kam während
   des Laufs hinzu. Der Entwurf bleibt vorgeschlagen.

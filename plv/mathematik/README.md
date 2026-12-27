@@ -7,6 +7,7 @@ Umsetzung.
 | Dokument | Inhalt |
 |---|---|
 | [Grundsatzdokumentation](grundsatzdokumentation.md) | Mathematik und Numerik des Rechenkerns für alle Produkte: Zustandsraum, Thiele-Rekursion, Rechnungsgrundlagen, Numerik; in Abschnitt 9 der Migrationszugang mit Korrekturschicht |
+| [Referenzrechner](referenzrechner/README.md) | Tabellenkalkulation zur tariflichen Beitragszerlegung für Kapitallebens- und Berufsunfähigkeitsversicherung; gehört wie die Tarifpläne zur Dokumentation des Zielsystems, ist aber nicht Teil von Kernstand oder Tarifwerk |
 
 ## Einordnung
 

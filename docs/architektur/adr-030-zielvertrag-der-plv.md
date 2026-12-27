@@ -474,3 +474,13 @@ und einen fremden Journalverweis.
   Entscheid vom 22.10.2026 nicht in diesem Umfang;
 - eine Änderung am Rechenkern oder an seinen Referenzwerten;
 - die Vertragsversion in den Belegen der Gates (eigener Entscheid).
+
+## Nachtrag 2026-12-02 (ADR-033)
+
+Die eigene Cashflow-Schicht sowie das Gerüst aus `plv_soll/`,
+`plv_finanzdaten/` und `finanzen/` gehören zur PLV
+([ADR-033](adr-033-cashflow-und-rechnungswesen.md)). Dieser Ausbau fügt
+weder eine Fähigkeit zum Zielvertrag hinzu noch eine erlaubte Kante vom
+KI-System zur PLV. Insbesondere fehlt weiterhin ein eigener Vertrag
+zwischen KI-System und Cashflow. Die Dateiverträge des Rechnungswesens
+liegen im Objekt und erweitern nicht `models/`.
