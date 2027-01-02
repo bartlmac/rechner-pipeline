@@ -17,6 +17,13 @@ repository. Deep-dive: `ONBOARDING.md`, architecture and ADRs in
   credential-reading paths to generated code.
 - Do not use RPC calls. The portable baseline is local files plus plain
   shell commands; do not add MCP/RPC workflow paths.
+  The sole exception under [ADR-034](docs/architektur/adr-034-herdr-orchestrierung.md#erlaubnis-für-lokale-herdr-rpc)
+  allows only `agent/programmleitung` to use the local Herdr CLI and
+  session socket within its own workspace. It may open panes and start
+  specialist sessions, send task references and follow-up questions,
+  read session status and handoffs. Once the work is complete, it may
+  close only the specialist panes it opened. Access to other sessions, remote
+  access and operating human approval dialogs are prohibited.
 - Do not reinvent established mechanisms; prefer the existing toolbox,
   gate, and skill patterns.
 - Tests before every commit (full suite), named staging (never

@@ -94,7 +94,7 @@ entsteht aus der [Vorlage](adr-vorlage.md).
 | [030](adr-030-zielvertrag-der-plv.md) | Das Tool spricht das Zielsystem über einen versionierten Vertrag an (`zielsystem/`); die PLV erfüllt ihn außerhalb des Kerns (`plv/`), die alten Kanten schrumpfen je Stufe | gilt für die Stufen 0 bis 2; Stufen 0 bis 2 umgesetzt |
 | [032](adr-032-skillvertraege-und-hosteinbindung.md) | Aufgabenvertraege, phasenweise Skilllektüre und native Hostadapter mit expliziter lokaler Uebergabe | vorgeschlagen; Hostnachweise offen |
 | [033](adr-033-cashflow-und-rechnungswesen.md) | Cashflow erhält eine eigene Schicht; Soll-Export, Finanzdatenverträge und Buchung erhalten ein leeres Gerüst | gilt |
-| [034](adr-034-herdr-orchestrierung.md) | Die Programmleitung steuert Fachsitzungen über Herdr mit lokalen Übergaben nach ADR-032 | vorgeschlagen, [separater Laufnachweis](adr-034-laufnachweis-fall3.md) |
+| [034](adr-034-herdr-orchestrierung.md) | Die Programmleitung steuert Fachsitzungen über Herdr mit lokalen Übergaben nach ADR-032 | gilt, [separater Laufnachweis](adr-034-laufnachweis-fall3.md) |
 
 Ältere Dokumente und Belege nennen Gates teils noch mit früheren Kennungen
 (`G-2` statt `A-M4`, `O3` statt `P-K1`). Die Zuordnung steht im Register in
