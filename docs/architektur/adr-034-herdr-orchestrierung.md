@@ -1,8 +1,8 @@
 # ADR-034: Orchestrierung von Migrationsfällen mit Herdr
 
-- **Status** vorgeschlagen
+- **Status** angenommen am 2026-12-29 (Maintainer)
 - **Datum** Dezember 2026
-- **Entscheider** Maintainer, Entscheidung offen
+- **Entscheider** Maintainer
 
 ## Kontext
 
@@ -14,11 +14,10 @@ und an den vorgesehenen Stellen entscheiden können, ohne Nachrichten
 zwischen Terminals weiterzureichen. Der [Laufnachweis für Fall 3](adr-034-laufnachweis-fall3.md)
 zeigt die Übergaben und den Halt vor A-M4.
 
-## Vorgeschlagene Entscheidung
+## Entscheidung
 
-Wir empfehlen **Herdr als optionale Prozesssteuerung durch die
-Programmleitung**, wenn Fachrollen in getrennten, sichtbaren Terminals
-arbeiten sollen. Der Mensch
+Die Programmleitung darf **Herdr zur Prozesssteuerung** einsetzen, wenn
+Fachrollen in getrennten, sichtbaren Terminals arbeiten sollen. Der Mensch
 startet die Hauptsitzung. `agent/programmleitung` startet und überwacht
 die Fachsitzungen und prüft ihre Rückgaben. Herdr verwaltet die Prozesse.
 Der Harness führt das Modell und seine Werkzeuge.
@@ -33,7 +32,7 @@ Haltepunkte ergeben sich aus dem [Fallverfahren](../../.agents/skills/migrations
 
 ### Erlaubnis für lokale Herdr-RPC
 
-Die vorgeschlagene Ausnahme vom [RPC-Verbot](../../AGENTS.md#working-agreements)
+Die Ausnahme vom [RPC-Verbot](../../AGENTS.md#working-agreements)
 gilt ausschließlich für `agent/programmleitung`. Über die lokale Herdr-CLI
 und den Sitzungssocket darf sie im eigenen Arbeitsbereich
 
@@ -43,10 +42,8 @@ und den Sitzungssocket darf sie im eigenen Arbeitsbereich
 - selbst geöffnete Fach-Panes nach Abschluss schließen.
 
 Fremde Sitzungen, Fernzugriffe und die Bedienung menschlicher
-Freigabedialoge sind ausgeschlossen. Solange die Ausnahme in den
-geltenden Arbeitsregeln fehlt, dokumentiere vor dem Einsatz die
-ausdrückliche Freigabe des Maintainers für den Lauf. Fehlt diese
-Freigabe, verwende den lokalen Ersatzweg.
+Freigabedialoge sind ausgeschlossen. Als lokaler Ersatzweg bleibt die
+[Dateiübergabe ohne Herdr](#alternativen) verfügbar.
 
 ### Zugriffsgrenzen
 
@@ -143,9 +140,9 @@ Dateien.
 
 | Weg | Wann er sich eignet | Konsequenz für die Programmleitung |
 |---|---|---|
-| Herdr | Menschen sollen die Fachprozesse in eigenen Panes verfolgen können. | Die Programmleitung übernimmt Start, Zuordnung und Abschluss. Sie braucht die lokale RPC-Freigabe. |
+| Herdr | Menschen sollen die Fachprozesse in eigenen Panes verfolgen können. | Die Programmleitung übernimmt Start, Zuordnung und Abschluss. |
 | Native Delegation im Harness | Der Host unterstützt nachweislich Rollenladen, Zugriffsgrenzen und Rückgaben in der eingesetzten Version. | Die Programmleitung verwendet die Sitzungsnachweise des Harness. Sichtbare Panes sind dabei nicht garantiert. |
-| Lokale Dateiübergabe ohne Herdr | Portabler Ersatzweg bei fehlender Freigabe oder fehlender Hostunterstützung. | Der Mensch startet die Fachsitzung und übergibt denselben Auftrag. Die Programmleitung prüft die lokale Rückgabe. |
+| Lokale Dateiübergabe ohne Herdr | Portabler Ersatzweg bei fehlender Hostunterstützung. | Der Mensch startet die Fachsitzung und übergibt denselben Auftrag. Die Programmleitung prüft die lokale Rückgabe. |
 
 ## Offene Modelle
 

@@ -160,9 +160,9 @@ und in den Bedienfolgen von
 Ein Harness ist das Werkzeug, das ein Sprachmodell aufruft und ihm je nach
 Einstellung Dateien und Werkzeuge bereitstellt. Herdr kann mehrere
 Agentensitzungen koordinieren; für den hier beschriebenen Verbindungstest ist
-es nicht erforderlich. Der konkrete Einsatz in einem Migrationslauf wird noch in
-[Issue #71](https://github.com/bartlmac/rechner-pipeline/issues/71)
-ausgearbeitet. Ein offenes Modell kann auf
+es nicht erforderlich. [ADR-034](docs/architektur/adr-034-herdr-orchestrierung.md)
+regelt, wie die Programmleitung Herdr optional in einem Migrationslauf
+einsetzen darf. Ein offenes Modell kann auf
 einem eigenen Inferenzserver laufen; der Modellname allein sagt weder, wo die
 Daten verarbeitet werden, noch ob das Modell für eine Aufgabe geeignet ist.
 Die Agenten schlagen vor; fachliche Widersprüche und Abnahmen entscheiden
